@@ -1,35 +1,58 @@
 {
   "types": {
-    "Q13367": "film",
-    "Q6022": "tv",
-    "Q13121": "person",
-    "Q2404": "group",
-    "Q323": "book",
-    "Q2742": "book",
-    "Q46661": "book",
-    "Q47731": "book",
-    "Q2031": "play",
-    "Q2407": "album",
-    "Q2259": "song",
-    "Q6194": "song",
-    "Q47692": "work",
-    "Q1025": "work",
-    "Q48432": "composition",
-    "Q48444": "work",
-    "Q47641": "work",
-    "Q9210": "work",
-    "Q6116": "work",
-    "Q47518": "work",
-    "Q47517": "work"
+    "Q145": "film",
+    "Q140": "tv",
+    "Q144": "person",
+    "Q137": "group",
+    "Q133": "book",
+    "Q139": "book",
+    "Q152": "book",
+    "Q149": "book",
+    "Q135": "play",
+    "Q138": "album",
+    "Q136": "song",
+    "Q142": "song",
+    "Q148": "work",
+    "Q134": "work",
+    "Q150": "composition",
+    "Q151": "work",
+    "Q153": "work",
+    "Q143": "work",
+    "Q141": "work",
+    "Q147": "work",
+    "Q146": "work"
   },
   "fit": {
-    "book": ["literature"],
-    "film": ["film", "animation"],
-    "tv": ["television", "animation"],
-    "album": ["music"],
-    "song": ["music"],
-    "group": ["music"],
-    "play": ["theatre", "musical-theatre", "drama", "opera"],
-    "artwork": ["visual-arts", "crafts", "sacred-art"]
+    "book": [
+      "literature"
+    ],
+    "film": [
+      "film",
+      "animation"
+    ],
+    "tv": [
+      "television",
+      "animation"
+    ],
+    "album": [
+      "music"
+    ],
+    "song": [
+      "music"
+    ],
+    "group": [
+      "music"
+    ],
+    "play": [
+      "theatre",
+      "musical-theatre",
+      "drama",
+      "opera"
+    ],
+    "artwork": [
+      "visual-arts",
+      "crafts",
+      "sacred-art"
+    ]
   }
 }

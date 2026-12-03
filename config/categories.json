@@ -1,3061 +1,3062 @@
 {
- "root": {
-  "item": "Q48362",
-  "names": {
-   "en": "Seeds of the Word",
-   "it": "Semi del Verbo",
-   "es": "Semillas de la Palabra",
-   "fr": "Semences du Verbe",
-   "de": "Samen des Wortes",
-   "pt": "Sementes do Verbo"
-  },
-  "definition": {
-   "en": "Everything Semina Verbi covers: the expressions of human culture, from the arts to the sciences, and the Gospel themes they carry."
-  }
- },
- "themes_root": {
-  "item": "Q48381",
-  "names": {
-   "en": "Gospel themes",
-   "it": "Temi evangelici",
-   "es": "Temas evangélicos",
-   "fr": "Thèmes évangéliques",
-   "de": "Themen des Evangeliums",
-   "pt": "Temas evangélicos"
-  },
-  "definition": {
-   "en": "Themes of the Gospel and of Christian life that a work explores, grouped after the Catechism of the Catholic Church."
-  }
- },
- "fields": [
-  {
-   "key": "arts",
-   "item": "Q47734",
-   "names": {
-    "en": "Arts",
-    "it": "Arti",
-    "es": "Artes",
-    "fr": "Arts",
-    "de": "Kunst",
-    "pt": "Artes"
-   },
-   "definition": {
-    "en": "Creative practices and their works, following UNESCO's cultural domains: literature, the performing, visual and audiovisual arts, architecture, crafts, cultural heritage and gastronomy."
-   },
-   "children": [
-    {
-     "key": "literature",
-     "item": "Q47735",
-     "names": {
-      "en": "Literature",
-      "it": "Letteratura",
-      "es": "Literatura",
-      "fr": "Littérature",
-      "de": "Literatur",
-      "pt": "Literatura"
-     },
-     "definition": {
-      "en": "Written and oral works of imagination and of artful prose, in any language. Studies about literature belong under Literary studies."
-     },
-     "children": [
-      {
-       "key": "poetry",
-       "item": "Q47736",
-       "names": {
-        "en": "Poetry",
-        "it": "Poesia",
-        "es": "Poesía",
-        "fr": "Poésie",
-        "de": "Lyrik",
-        "pt": "Poesia"
-       },
-       "definition": {
-        "en": "Works in verse: lyric, epic, dramatic and sacred poetry, hymns and song lyrics read as poems."
-       }
-      },
-      {
-       "key": "novels",
-       "item": "Q47737",
-       "names": {
-        "en": "Novels",
-        "it": "Romanzi",
-        "es": "Novelas",
-        "fr": "Romans",
-        "de": "Romane",
-        "pt": "Romances"
-       },
-       "definition": {
-        "en": "Book-length works of narrative prose fiction."
-       }
-      },
-      {
-       "key": "short-fiction",
-       "item": "Q47738",
-       "names": {
-        "en": "Short stories",
-        "it": "Racconti",
-        "es": "Cuentos",
-        "fr": "Nouvelles",
-        "de": "Kurzgeschichten",
-        "pt": "Contos"
-       },
-       "definition": {
-        "en": "Short narrative prose fiction: short stories, novellas, tales and fables."
-       }
-      },
-      {
-       "key": "drama",
-       "item": "Q47739",
-       "names": {
-        "en": "Drama",
-        "it": "Drammaturgia",
-        "es": "Dramaturgia",
-        "fr": "Œuvres dramatiques",
-        "de": "Dramatik",
-        "pt": "Dramaturgia"
-       },
-       "definition": {
-        "en": "Plays and other dramatic works as written texts. Their staging belongs under Theatre."
-       }
-      },
-      {
-       "key": "essays",
-       "item": "Q47740",
-       "names": {
-        "en": "Essays",
-        "it": "Saggistica",
-        "es": "Ensayos",
-        "fr": "Essais",
-        "de": "Essays",
-        "pt": "Ensaios"
-       },
-       "definition": {
-        "en": "Non-fiction prose of literary value: essays, letters, memoirs, autobiographies, spiritual writings published as literature."
-       }
-      },
-      {
-       "key": "childrens-literature",
-       "item": "Q47741",
-       "names": {
-        "en": "Children's literature",
-        "it": "Letteratura per ragazzi",
-        "es": "Literatura infantil",
-        "fr": "Littérature d'enfance et de jeunesse",
-        "de": "Kinder- und Jugendliteratur",
-        "pt": "Literatura infantojuvenil"
-       },
-       "definition": {
-        "en": "Literature written for children and young readers, in any form."
-       }
-      }
-     ]
+  "root": {
+    "item": "Q48362",
+    "names": {
+      "en": "Seeds of the Word",
+      "it": "Semi del Verbo",
+      "es": "Semillas de la Palabra",
+      "fr": "Semences du Verbe",
+      "de": "Samen des Wortes",
+      "pt": "Sementes do Verbo"
     },
+    "definition": {
+      "en": "Everything Semina Verbi covers: the expressions of human culture, from the arts to the sciences, and the Gospel themes they carry."
+    }
+  },
+  "themes_root": {
+    "item": "Q48381",
+    "names": {
+      "en": "Gospel themes",
+      "it": "Temi evangelici",
+      "es": "Temas evangélicos",
+      "fr": "Thèmes évangéliques",
+      "de": "Themen des Evangeliums",
+      "pt": "Temas evangélicos"
+    },
+    "definition": {
+      "en": "Themes of the Gospel and of Christian life that a work explores, grouped after the Catechism of the Catholic Church."
+    }
+  },
+  "fields": [
     {
-     "key": "performing-arts",
-     "item": "Q47742",
-     "names": {
-      "en": "Performing arts",
-      "it": "Arti dello spettacolo",
-      "es": "Artes escénicas",
-      "fr": "Arts du spectacle",
-      "de": "Darstellende Kunst",
-      "pt": "Artes cênicas"
-     },
-     "definition": {
-      "en": "Arts performed live before an audience: music, theatre, dance and their combined forms."
-     },
-     "children": [
-      {
-       "key": "music",
-       "item": "Q47743",
-       "names": {
-        "en": "Music",
-        "it": "Musica",
-        "es": "Música",
-        "fr": "Musique",
-        "de": "Musik",
-        "pt": "Música"
-       },
-       "definition": {
-        "en": "Musical works, songs, albums and performers. Studies about music belong under Musicology."
-       },
-       "children": [
+      "key": "arts",
+      "item": "Q6",
+      "names": {
+        "en": "Arts",
+        "it": "Arti",
+        "es": "Artes",
+        "fr": "Arts",
+        "de": "Kunst",
+        "pt": "Artes"
+      },
+      "definition": {
+        "en": "Creative practices and their works, following UNESCO's cultural domains: literature, the performing, visual and audiovisual arts, architecture, crafts, cultural heritage and gastronomy."
+      },
+      "children": [
         {
-         "key": "classical-music",
-         "item": "Q47744",
-         "names": {
-          "en": "Classical music",
-          "it": "Musica classica",
-          "es": "Música clásica",
-          "fr": "Musique classique",
-          "de": "Klassische Musik",
-          "pt": "Música clássica"
-         },
-         "definition": {
-          "en": "Art music of the Western tradition and its concert repertoire: symphonies, chamber music, concertos, art songs."
-         }
+          "key": "literature",
+          "item": "Q7",
+          "names": {
+            "en": "Literature",
+            "it": "Letteratura",
+            "es": "Literatura",
+            "fr": "Littérature",
+            "de": "Literatur",
+            "pt": "Literatura"
+          },
+          "definition": {
+            "en": "Written and oral works of imagination and of artful prose, in any language. Studies about literature belong under Literary studies."
+          },
+          "children": [
+            {
+              "key": "poetry",
+              "item": "Q8",
+              "names": {
+                "en": "Poetry",
+                "it": "Poesia",
+                "es": "Poesía",
+                "fr": "Poésie",
+                "de": "Lyrik",
+                "pt": "Poesia"
+              },
+              "definition": {
+                "en": "Works in verse: lyric, epic, dramatic and sacred poetry, hymns and song lyrics read as poems."
+              }
+            },
+            {
+              "key": "novels",
+              "item": "Q9",
+              "names": {
+                "en": "Novels",
+                "it": "Romanzi",
+                "es": "Novelas",
+                "fr": "Romans",
+                "de": "Romane",
+                "pt": "Romances"
+              },
+              "definition": {
+                "en": "Book-length works of narrative prose fiction."
+              }
+            },
+            {
+              "key": "short-fiction",
+              "item": "Q10",
+              "names": {
+                "en": "Short stories",
+                "it": "Racconti",
+                "es": "Cuentos",
+                "fr": "Nouvelles",
+                "de": "Kurzgeschichten",
+                "pt": "Contos"
+              },
+              "definition": {
+                "en": "Short narrative prose fiction: short stories, novellas, tales and fables."
+              }
+            },
+            {
+              "key": "drama",
+              "item": "Q11",
+              "names": {
+                "en": "Drama",
+                "it": "Drammaturgia",
+                "es": "Dramaturgia",
+                "fr": "Œuvres dramatiques",
+                "de": "Dramatik",
+                "pt": "Dramaturgia"
+              },
+              "definition": {
+                "en": "Plays and other dramatic works as written texts. Their staging belongs under Theatre."
+              }
+            },
+            {
+              "key": "essays",
+              "item": "Q12",
+              "names": {
+                "en": "Essays",
+                "it": "Saggistica",
+                "es": "Ensayos",
+                "fr": "Essais",
+                "de": "Essays",
+                "pt": "Ensaios"
+              },
+              "definition": {
+                "en": "Non-fiction prose of literary value: essays, letters, memoirs, autobiographies, spiritual writings published as literature."
+              }
+            },
+            {
+              "key": "childrens-literature",
+              "item": "Q13",
+              "names": {
+                "en": "Children's literature",
+                "it": "Letteratura per ragazzi",
+                "es": "Literatura infantil",
+                "fr": "Littérature d'enfance et de jeunesse",
+                "de": "Kinder- und Jugendliteratur",
+                "pt": "Literatura infantojuvenil"
+              },
+              "definition": {
+                "en": "Literature written for children and young readers, in any form."
+              }
+            }
+          ]
         },
         {
-         "key": "sacred-music",
-         "item": "Q47931",
-         "names": {
-          "en": "Sacred music",
-          "it": "Musica sacra",
-          "es": "Música sacra",
-          "fr": "Musique sacrée",
-          "de": "Geistliche Musik",
-          "pt": "Música sacra"
-         },
-         "definition": {
-          "en": "Music for worship or on religious texts: chant, masses, oratorios, hymns, gospel and contemporary Christian music."
-         }
+          "key": "performing-arts",
+          "item": "Q14",
+          "names": {
+            "en": "Performing arts",
+            "it": "Arti dello spettacolo",
+            "es": "Artes escénicas",
+            "fr": "Arts du spectacle",
+            "de": "Darstellende Kunst",
+            "pt": "Artes cênicas"
+          },
+          "definition": {
+            "en": "Arts performed live before an audience: music, theatre, dance and their combined forms."
+          },
+          "children": [
+            {
+              "key": "music",
+              "item": "Q15",
+              "names": {
+                "en": "Music",
+                "it": "Musica",
+                "es": "Música",
+                "fr": "Musique",
+                "de": "Musik",
+                "pt": "Música"
+              },
+              "definition": {
+                "en": "Musical works, songs, albums and performers. Studies about music belong under Musicology."
+              },
+              "children": [
+                {
+                  "key": "classical-music",
+                  "item": "Q16",
+                  "names": {
+                    "en": "Classical music",
+                    "it": "Musica classica",
+                    "es": "Música clásica",
+                    "fr": "Musique classique",
+                    "de": "Klassische Musik",
+                    "pt": "Música clássica"
+                  },
+                  "definition": {
+                    "en": "Art music of the Western tradition and its concert repertoire: symphonies, chamber music, concertos, art songs."
+                  }
+                },
+                {
+                  "key": "sacred-music",
+                  "item": "Q172",
+                  "names": {
+                    "en": "Sacred music",
+                    "it": "Musica sacra",
+                    "es": "Música sacra",
+                    "fr": "Musique sacrée",
+                    "de": "Geistliche Musik",
+                    "pt": "Música sacra"
+                  },
+                  "definition": {
+                    "en": "Music for worship or on religious texts: chant, masses, oratorios, hymns, gospel and contemporary Christian music."
+                  }
+                },
+                {
+                  "key": "popular-music",
+                  "item": "Q17",
+                  "names": {
+                    "en": "Popular music",
+                    "it": "Musica leggera",
+                    "es": "Música popular",
+                    "fr": "Musique populaire",
+                    "de": "Populäre Musik",
+                    "pt": "Música popular"
+                  },
+                  "definition": {
+                    "en": "Commercial music of mass audiences: pop, rock, folk-rock, country, singer-songwriters, soundtracks released as songs."
+                  }
+                },
+                {
+                  "key": "folk-music",
+                  "item": "Q18",
+                  "names": {
+                    "en": "Folk music",
+                    "it": "Musica popolare tradizionale",
+                    "es": "Música folclórica",
+                    "fr": "Musique traditionnelle",
+                    "de": "Volksmusik",
+                    "pt": "Música folclórica"
+                  },
+                  "definition": {
+                    "en": "Traditional music transmitted within a people or region."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "theatre",
+              "item": "Q173",
+              "names": {
+                "en": "Theatre",
+                "it": "Teatro",
+                "es": "Teatro",
+                "fr": "Théâtre",
+                "de": "Theater",
+                "pt": "Teatro"
+              },
+              "definition": {
+                "en": "The staging and performance of plays and theatrical shows. Plays as texts belong under Drama."
+              }
+            },
+            {
+              "key": "dance",
+              "item": "Q174",
+              "names": {
+                "en": "Dance",
+                "it": "Danza",
+                "es": "Danza",
+                "fr": "Danse",
+                "de": "Tanz",
+                "pt": "Dança"
+              },
+              "definition": {
+                "en": "Dance works and forms: ballet, modern dance, folk and liturgical dance."
+              }
+            },
+            {
+              "key": "musical-theatre",
+              "item": "Q100",
+              "names": {
+                "en": "Musical theatre",
+                "it": "Teatro musicale",
+                "es": "Teatro musical",
+                "fr": "Comédie musicale",
+                "de": "Musical",
+                "pt": "Teatro musical"
+              },
+              "definition": {
+                "en": "Stage musicals combining songs, spoken dialogue and dance."
+              }
+            },
+            {
+              "key": "opera",
+              "item": "Q178",
+              "names": {
+                "en": "Opera",
+                "it": "Opera lirica",
+                "es": "Ópera",
+                "fr": "Opéra",
+                "de": "Oper",
+                "pt": "Ópera"
+              },
+              "definition": {
+                "en": "Staged works sung throughout with orchestra: opera, operetta, and their libretti as staged works."
+              }
+            }
+          ]
         },
         {
-         "key": "popular-music",
-         "item": "Q47746",
-         "names": {
-          "en": "Popular music",
-          "it": "Musica leggera",
-          "es": "Música popular",
-          "fr": "Musique populaire",
-          "de": "Populäre Musik",
-          "pt": "Música popular"
-         },
-         "definition": {
-          "en": "Commercial music of mass audiences: pop, rock, folk-rock, country, singer-songwriters, soundtracks released as songs."
-         }
+          "key": "visual-arts",
+          "item": "Q19",
+          "names": {
+            "en": "Visual arts",
+            "it": "Arti visive",
+            "es": "Artes visuales",
+            "fr": "Arts visuels",
+            "de": "Bildende Kunst",
+            "pt": "Artes visuais"
+          },
+          "definition": {
+            "en": "Arts that produce works to be seen: painting, sculpture, drawing, printmaking, photography."
+          },
+          "children": [
+            {
+              "key": "painting",
+              "item": "Q20",
+              "names": {
+                "en": "Painting",
+                "it": "Pittura",
+                "es": "Pintura",
+                "fr": "Peinture",
+                "de": "Malerei",
+                "pt": "Pintura"
+              },
+              "definition": {
+                "en": "Works of paint applied to a surface, by technique."
+              },
+              "children": [
+                {
+                  "key": "fresco",
+                  "item": "Q104",
+                  "names": {
+                    "en": "Fresco",
+                    "it": "Affresco",
+                    "es": "Fresco",
+                    "fr": "Fresque",
+                    "de": "Fresko",
+                    "pt": "Afresco"
+                  },
+                  "definition": {
+                    "en": "Painting on fresh plaster, including church and palace cycles."
+                  }
+                },
+                {
+                  "key": "oil-painting",
+                  "item": "Q115",
+                  "names": {
+                    "en": "Oil painting",
+                    "it": "Pittura ad olio",
+                    "es": "Pintura al óleo",
+                    "fr": "Peinture à l'huile",
+                    "de": "Ölmalerei",
+                    "pt": "Pintura a óleo"
+                  },
+                  "definition": {
+                    "en": "Painting with oil-based paints, on canvas or panel."
+                  }
+                },
+                {
+                  "key": "watercolor",
+                  "item": "Q109",
+                  "names": {
+                    "en": "Watercolor",
+                    "it": "Acquerello",
+                    "es": "Acuarela",
+                    "fr": "Aquarelle",
+                    "de": "Aquarellmalerei",
+                    "pt": "Aquarela"
+                  },
+                  "definition": {
+                    "en": "Painting with water-soluble pigments on paper."
+                  }
+                },
+                {
+                  "key": "icon-painting",
+                  "item": "Q101",
+                  "names": {
+                    "en": "Icon painting",
+                    "it": "Iconografia sacra",
+                    "es": "Iconografía",
+                    "fr": "Iconographie",
+                    "de": "Ikonenmalerei",
+                    "pt": "Iconografia"
+                  },
+                  "definition": {
+                    "en": "Painted sacred images of the Eastern and Western Christian traditions, especially icons on panel."
+                  }
+                },
+                {
+                  "key": "cave-painting",
+                  "item": "Q105",
+                  "names": {
+                    "en": "Cave painting",
+                    "it": "Pittura rupestre",
+                    "es": "Pintura rupestre",
+                    "fr": "Art pariétal",
+                    "de": "Höhlenmalerei",
+                    "pt": "Pintura rupestre"
+                  },
+                  "definition": {
+                    "en": "Prehistoric painting and engraving on rock surfaces."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "sculpture",
+              "item": "Q21",
+              "names": {
+                "en": "Sculpture",
+                "it": "Scultura",
+                "es": "Escultura",
+                "fr": "Sculpture",
+                "de": "Bildhauerei",
+                "pt": "Escultura"
+              },
+              "definition": {
+                "en": "Three-dimensional works carved, modelled or cast, in any material."
+              }
+            },
+            {
+              "key": "drawing",
+              "item": "Q22",
+              "names": {
+                "en": "Drawing",
+                "it": "Disegno",
+                "es": "Dibujo",
+                "fr": "Dessin",
+                "de": "Zeichnung",
+                "pt": "Desenho"
+              },
+              "definition": {
+                "en": "Works made by drawing on a surface with dry or wet media."
+              },
+              "children": [
+                {
+                  "key": "charcoal-drawing",
+                  "item": "Q116",
+                  "names": {
+                    "en": "Charcoal drawing",
+                    "it": "Disegno a carboncino",
+                    "es": "Dibujo al carbón",
+                    "fr": "Dessin au fusain",
+                    "de": "Kohlezeichnung",
+                    "pt": "Desenho a carvão"
+                  },
+                  "definition": {
+                    "en": "Drawings made with charcoal."
+                  }
+                },
+                {
+                  "key": "pencil-drawing",
+                  "item": "Q117",
+                  "names": {
+                    "en": "Pencil drawing",
+                    "it": "Disegno a matita",
+                    "es": "Dibujo a lápiz",
+                    "fr": "Dessin au crayon",
+                    "de": "Bleistiftzeichnung",
+                    "pt": "Desenho a lápis"
+                  },
+                  "definition": {
+                    "en": "Drawings made with graphite or coloured pencils."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "printmaking",
+              "item": "Q23",
+              "names": {
+                "en": "Printmaking",
+                "it": "Incisione",
+                "es": "Grabado",
+                "fr": "Estampe",
+                "de": "Druckgrafik",
+                "pt": "Gravura"
+              },
+              "definition": {
+                "en": "Works printed from a matrix: engraving, etching, woodcut, lithography."
+              },
+              "children": [
+                {
+                  "key": "engraving",
+                  "item": "Q24",
+                  "names": {
+                    "en": "Engraving",
+                    "it": "Incisione a bulino",
+                    "es": "Grabado a buril",
+                    "fr": "Gravure au burin",
+                    "de": "Kupferstich",
+                    "pt": "Gravura a buril"
+                  },
+                  "definition": {
+                    "en": "Prints from lines cut into a plate or block."
+                  }
+                },
+                {
+                  "key": "etching",
+                  "item": "Q25",
+                  "names": {
+                    "en": "Etching",
+                    "it": "Acquaforte",
+                    "es": "Aguafuerte",
+                    "fr": "Eau-forte",
+                    "de": "Radierung",
+                    "pt": "Água-forte"
+                  },
+                  "definition": {
+                    "en": "Prints from lines bitten into a metal plate by acid."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "photography",
+              "item": "Q26",
+              "names": {
+                "en": "Photography",
+                "it": "Fotografia",
+                "es": "Fotografía",
+                "fr": "Photographie",
+                "de": "Fotografie",
+                "pt": "Fotografia"
+              },
+              "definition": {
+                "en": "Photographic works and photographers, by genre or technique."
+              },
+              "children": [
+                {
+                  "key": "bw-photography",
+                  "item": "Q106",
+                  "names": {
+                    "en": "Black-and-white photography",
+                    "it": "Fotografia in bianco e nero",
+                    "es": "Fotografía en blanco y negro",
+                    "fr": "Photographie en noir et blanc",
+                    "de": "Schwarzweißfotografie",
+                    "pt": "Fotografia em preto e branco"
+                  },
+                  "definition": {
+                    "en": "Photographs in monochrome."
+                  }
+                },
+                {
+                  "key": "hdr-photography",
+                  "item": "Q118",
+                  "names": {
+                    "en": "HDR photography",
+                    "it": "Fotografia HDR",
+                    "es": "Fotografía HDR",
+                    "fr": "Photographie HDR",
+                    "de": "HDR-Fotografie",
+                    "pt": "Fotografia HDR"
+                  },
+                  "definition": {
+                    "en": "Photographs made with high-dynamic-range technique."
+                  }
+                },
+                {
+                  "key": "landscape-photography",
+                  "item": "Q27",
+                  "names": {
+                    "en": "Landscape photography",
+                    "it": "Fotografia di paesaggio",
+                    "es": "Fotografía de paisaje",
+                    "fr": "Photographie de paysage",
+                    "de": "Landschaftsfotografie",
+                    "pt": "Fotografia de paisagem"
+                  },
+                  "definition": {
+                    "en": "Photographs whose subject is natural or built landscape."
+                  }
+                },
+                {
+                  "key": "portrait-photography",
+                  "item": "Q28",
+                  "names": {
+                    "en": "Portrait photography",
+                    "it": "Fotografia di ritratto",
+                    "es": "Fotografía de retrato",
+                    "fr": "Portrait photographique",
+                    "de": "Porträtfotografie",
+                    "pt": "Fotografia de retrato"
+                  },
+                  "definition": {
+                    "en": "Photographs whose subject is a person or group."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "comics",
+              "item": "Q29",
+              "names": {
+                "en": "Comics",
+                "it": "Fumetto",
+                "es": "Historieta",
+                "fr": "Bande dessinée",
+                "de": "Comic",
+                "pt": "Histórias em quadrinhos"
+              },
+              "definition": {
+                "en": "Sequential art telling a story in drawn panels: comic strips, comic books, graphic novels, manga."
+              }
+            }
+          ]
         },
         {
-         "key": "folk-music",
-         "item": "Q47747",
-         "names": {
-          "en": "Folk music",
-          "it": "Musica popolare tradizionale",
-          "es": "Música folclórica",
-          "fr": "Musique traditionnelle",
-          "de": "Volksmusik",
-          "pt": "Música folclórica"
-         },
-         "definition": {
-          "en": "Traditional music transmitted within a people or region."
-         }
+          "key": "crafts",
+          "item": "Q93",
+          "names": {
+            "en": "Crafts and decorative arts",
+            "it": "Arti decorative",
+            "es": "Artes decorativas",
+            "fr": "Arts décoratifs",
+            "de": "Kunsthandwerk",
+            "pt": "Artes decorativas"
+          },
+          "definition": {
+            "en": "Applied and decorative arts producing crafted objects: ceramics, glass, mosaic, textiles, metalwork, calligraphy."
+          },
+          "children": [
+            {
+              "key": "ceramics",
+              "item": "Q30",
+              "names": {
+                "en": "Ceramic art",
+                "it": "Arte ceramica",
+                "es": "Cerámica artística",
+                "fr": "Céramique",
+                "de": "Keramik",
+                "pt": "Arte cerâmica"
+              },
+              "definition": {
+                "en": "Pottery, porcelain and other fired-clay works."
+              }
+            },
+            {
+              "key": "glass-art",
+              "item": "Q31",
+              "names": {
+                "en": "Glass art",
+                "it": "Arte vetraria",
+                "es": "Arte en vidrio",
+                "fr": "Art du verre",
+                "de": "Glaskunst",
+                "pt": "Arte em vidro"
+              },
+              "definition": {
+                "en": "Works made of or in glass."
+              },
+              "children": [
+                {
+                  "key": "glassblowing",
+                  "item": "Q119",
+                  "names": {
+                    "en": "Glassblowing",
+                    "it": "Vetro soffiato",
+                    "es": "Vidrio soplado",
+                    "fr": "Verre soufflé",
+                    "de": "Glasbläserei",
+                    "pt": "Vidro soprado"
+                  },
+                  "definition": {
+                    "en": "Objects formed by blowing molten glass."
+                  }
+                },
+                {
+                  "key": "stained-glass",
+                  "item": "Q32",
+                  "names": {
+                    "en": "Stained glass",
+                    "it": "Vetro colorato",
+                    "es": "Vitral",
+                    "fr": "Vitrail",
+                    "de": "Glasmalerei",
+                    "pt": "Vitral"
+                  },
+                  "definition": {
+                    "en": "Coloured glass windows and panels, in churches and elsewhere."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "mosaic",
+              "item": "Q33",
+              "names": {
+                "en": "Mosaic",
+                "it": "Mosaico",
+                "es": "Mosaico",
+                "fr": "Mosaïque",
+                "de": "Mosaik",
+                "pt": "Mosaico"
+              },
+              "definition": {
+                "en": "Images made of small pieces of stone, glass or ceramic set in a surface."
+              }
+            },
+            {
+              "key": "tapestry",
+              "item": "Q175",
+              "names": {
+                "en": "Tapestry",
+                "it": "Arazzo",
+                "es": "Tapiz",
+                "fr": "Tapisserie",
+                "de": "Bildwirkerei",
+                "pt": "Tapeçaria"
+              },
+              "definition": {
+                "en": "Woven textile images and other textile arts such as embroidery."
+              }
+            },
+            {
+              "key": "goldsmithing",
+              "item": "Q176",
+              "names": {
+                "en": "Goldsmithing",
+                "it": "Oreficeria",
+                "es": "Orfebrería",
+                "fr": "Orfèvrerie",
+                "de": "Goldschmiedekunst",
+                "pt": "Ourivesaria"
+              },
+              "definition": {
+                "en": "Works in gold, silver and precious metals, including liturgical vessels and reliquaries."
+              }
+            },
+            {
+              "key": "calligraphy",
+              "item": "Q120",
+              "names": {
+                "en": "Calligraphy and illumination",
+                "it": "Calligrafia e miniatura",
+                "es": "Caligrafía e iluminación",
+                "fr": "Calligraphie et enluminure",
+                "de": "Kalligrafie und Buchmalerei",
+                "pt": "Caligrafia e iluminura"
+              },
+              "definition": {
+                "en": "Artistic lettering and the decoration of manuscripts."
+              }
+            }
+          ]
+        },
+        {
+          "key": "architecture",
+          "item": "Q34",
+          "names": {
+            "en": "Architecture",
+            "it": "Architettura",
+            "es": "Arquitectura",
+            "fr": "Architecture",
+            "de": "Architektur",
+            "pt": "Arquitetura"
+          },
+          "definition": {
+            "en": "Buildings and the art of designing them, by type and style. The engineering of structures belongs under Civil engineering."
+          },
+          "children": [
+            {
+              "key": "sacred-architecture",
+              "item": "Q107",
+              "names": {
+                "en": "Sacred architecture",
+                "it": "Architettura sacra",
+                "es": "Arquitectura sacra",
+                "fr": "Architecture religieuse",
+                "de": "Sakralarchitektur",
+                "pt": "Arquitetura sacra"
+              },
+              "definition": {
+                "en": "Churches, cathedrals, monasteries, shrines and other places of worship."
+              }
+            },
+            {
+              "key": "landscape-architecture",
+              "item": "Q35",
+              "names": {
+                "en": "Landscape architecture",
+                "it": "Architettura del paesaggio",
+                "es": "Arquitectura del paisaje",
+                "fr": "Architecture du paysage",
+                "de": "Landschaftsarchitektur",
+                "pt": "Arquitetura paisagística"
+              },
+              "definition": {
+                "en": "Gardens, parks and designed landscapes."
+              }
+            }
+          ]
+        },
+        {
+          "key": "design",
+          "item": "Q36",
+          "names": {
+            "en": "Design",
+            "it": "Design",
+            "es": "Diseño",
+            "fr": "Design",
+            "de": "Design",
+            "pt": "Design"
+          },
+          "definition": {
+            "en": "The design of objects and visual communication."
+          },
+          "children": [
+            {
+              "key": "graphic-design",
+              "item": "Q37",
+              "names": {
+                "en": "Graphic design",
+                "it": "Grafica",
+                "es": "Diseño gráfico",
+                "fr": "Graphisme",
+                "de": "Grafikdesign",
+                "pt": "Design gráfico"
+              },
+              "definition": {
+                "en": "Visual communication by typography, images and layout."
+              }
+            },
+            {
+              "key": "industrial-design",
+              "item": "Q38",
+              "names": {
+                "en": "Industrial design",
+                "it": "Disegno industriale",
+                "es": "Diseño industrial",
+                "fr": "Design industriel",
+                "de": "Industriedesign",
+                "pt": "Design industrial"
+              },
+              "definition": {
+                "en": "The design of mass-produced objects."
+              }
+            }
+          ]
+        },
+        {
+          "key": "audiovisual-media",
+          "item": "Q121",
+          "names": {
+            "en": "Audiovisual and interactive media",
+            "it": "Media audiovisivi e interattivi",
+            "es": "Medios audiovisuales e interactivos",
+            "fr": "Médias audiovisuels et interactifs",
+            "de": "Audiovisuelle und interaktive Medien",
+            "pt": "Mídias audiovisuais e interativas"
+          },
+          "definition": {
+            "en": "Works made to be watched, heard or played on a screen or broadcast: film, television, radio, animation, video games."
+          },
+          "children": [
+            {
+              "key": "film",
+              "item": "Q39",
+              "names": {
+                "en": "Film",
+                "it": "Cinematografia",
+                "es": "Cine",
+                "fr": "Cinéma",
+                "de": "Film",
+                "pt": "Cinema"
+              },
+              "definition": {
+                "en": "Motion pictures released as films, and filmmakers. Genres are not categories; they go in the infobox."
+              },
+              "children": [
+                {
+                  "key": "feature-films",
+                  "item": "Q113",
+                  "names": {
+                    "en": "Feature films",
+                    "it": "Lungometraggi",
+                    "es": "Largometrajes",
+                    "fr": "Longs métrages",
+                    "de": "Spielfilme",
+                    "pt": "Longas-metragens"
+                  },
+                  "definition": {
+                    "en": "Fiction films of full length."
+                  }
+                },
+                {
+                  "key": "short-films",
+                  "item": "Q40",
+                  "names": {
+                    "en": "Short films",
+                    "it": "Cortometraggi",
+                    "es": "Cortometrajes",
+                    "fr": "Courts métrages",
+                    "de": "Kurzfilme",
+                    "pt": "Curtas-metragens"
+                  },
+                  "definition": {
+                    "en": "Films of short length."
+                  }
+                },
+                {
+                  "key": "documentary-films",
+                  "item": "Q41",
+                  "names": {
+                    "en": "Documentary films",
+                    "it": "Film documentari",
+                    "es": "Documentales",
+                    "fr": "Films documentaires",
+                    "de": "Dokumentarfilme",
+                    "pt": "Documentários"
+                  },
+                  "definition": {
+                    "en": "Non-fiction films."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "television",
+              "item": "Q42",
+              "names": {
+                "en": "Television",
+                "it": "Televisione",
+                "es": "Televisión",
+                "fr": "Télévision",
+                "de": "Fernsehen",
+                "pt": "Televisão"
+              },
+              "definition": {
+                "en": "Television series, miniseries, sitcoms and programmes. Genres are not categories."
+              }
+            },
+            {
+              "key": "radio",
+              "item": "Q43",
+              "names": {
+                "en": "Radio",
+                "it": "Radio",
+                "es": "Radio",
+                "fr": "Radio",
+                "de": "Hörfunk",
+                "pt": "Rádio"
+              },
+              "definition": {
+                "en": "Radio programmes and dramas."
+              }
+            },
+            {
+              "key": "animation",
+              "item": "Q44",
+              "names": {
+                "en": "Animation",
+                "it": "Animazione",
+                "es": "Animación",
+                "fr": "Animation",
+                "de": "Animation",
+                "pt": "Animação"
+              },
+              "definition": {
+                "en": "Animated films and series, by any technique."
+              }
+            },
+            {
+              "key": "video-games",
+              "item": "Q4",
+              "names": {
+                "en": "Video games",
+                "it": "Videogiochi",
+                "es": "Videojuegos",
+                "fr": "Jeux vidéo",
+                "de": "Videospiele",
+                "pt": "Jogos eletrônicos"
+              },
+              "definition": {
+                "en": "Interactive games played on a screen, and their makers."
+              }
+            }
+          ]
+        },
+        {
+          "key": "heritage",
+          "item": "Q45",
+          "names": {
+            "en": "Cultural heritage",
+            "it": "Patrimonio culturale",
+            "es": "Patrimonio cultural",
+            "fr": "Patrimoine culturel",
+            "de": "Kulturerbe",
+            "pt": "Patrimônio cultural"
+          },
+          "definition": {
+            "en": "Inherited tangible and intangible culture: monuments, traditions, festivals, folklore and symbols of peoples."
+          },
+          "children": [
+            {
+              "key": "monuments",
+              "item": "Q122",
+              "names": {
+                "en": "Monuments and historic sites",
+                "it": "Monumenti e siti storici",
+                "es": "Monumentos y sitios históricos",
+                "fr": "Monuments et sites historiques",
+                "de": "Denkmäler und historische Stätten",
+                "pt": "Monumentos e sítios históricos"
+              },
+              "definition": {
+                "en": "Historic buildings, sites and memorials as heritage."
+              }
+            },
+            {
+              "key": "cultural-traditions",
+              "item": "Q123",
+              "names": {
+                "en": "Cultural traditions",
+                "it": "Tradizioni culturali",
+                "es": "Tradiciones culturales",
+                "fr": "Traditions culturelles",
+                "de": "Kulturelle Traditionen",
+                "pt": "Tradições culturais"
+              },
+              "definition": {
+                "en": "Customs, rites and practices handed down within a culture."
+              }
+            },
+            {
+              "key": "festivals",
+              "item": "Q46",
+              "names": {
+                "en": "Festivals",
+                "it": "Feste e festival",
+                "es": "Fiestas y festivales",
+                "fr": "Fêtes et festivals",
+                "de": "Feste und Festivals",
+                "pt": "Festas e festivais"
+              },
+              "definition": {
+                "en": "Recurring celebrations, popular feasts and festivals."
+              }
+            },
+            {
+              "key": "folklore",
+              "item": "Q124",
+              "names": {
+                "en": "Folklore and mythology",
+                "it": "Folclore e mitologia",
+                "es": "Folclore y mitología",
+                "fr": "Folklore et mythologie",
+                "de": "Folklore und Mythologie",
+                "pt": "Folclore e mitologia"
+              },
+              "definition": {
+                "en": "Myths, legends, fairy tales and popular beliefs of peoples."
+              }
+            },
+            {
+              "key": "christian-roots",
+              "item": "Q125",
+              "names": {
+                "en": "Christian roots of Europe",
+                "it": "Radici cristiane dell'Europa",
+                "es": "Raíces cristianas de Europa",
+                "fr": "Racines chrétiennes de l'Europe",
+                "de": "Christliche Wurzeln Europas",
+                "pt": "Raízes cristãs da Europa"
+              },
+              "definition": {
+                "en": "How Christianity shaped the culture, institutions and identity of Europe."
+              }
+            },
+            {
+              "key": "flags",
+              "item": "Q126",
+              "names": {
+                "en": "Flags and symbols",
+                "it": "Bandiere e simboli",
+                "es": "Banderas y símbolos",
+                "fr": "Drapeaux et symboles",
+                "de": "Flaggen und Symbole",
+                "pt": "Bandeiras e símbolos"
+              },
+              "definition": {
+                "en": "Flags, coats of arms and other symbols of peoples, states and institutions."
+              }
+            }
+          ]
+        },
+        {
+          "key": "culinary-arts",
+          "item": "Q5",
+          "names": {
+            "en": "Culinary arts",
+            "it": "Arti culinarie",
+            "es": "Artes culinarias",
+            "fr": "Arts culinaires",
+            "de": "Kochkunst",
+            "pt": "Artes culinárias"
+          },
+          "definition": {
+            "en": "Food, cooking, wine and the culture of the table."
+          }
         }
-       ]
-      },
-      {
-       "key": "theatre",
-       "item": "Q47932",
-       "names": {
-        "en": "Theatre",
-        "it": "Teatro",
-        "es": "Teatro",
-        "fr": "Théâtre",
-        "de": "Theater",
-        "pt": "Teatro"
-       },
-       "definition": {
-        "en": "The staging and performance of plays and theatrical shows. Plays as texts belong under Drama."
-       }
-      },
-      {
-       "key": "dance",
-       "item": "Q47933",
-       "names": {
-        "en": "Dance",
-        "it": "Danza",
-        "es": "Danza",
-        "fr": "Danse",
-        "de": "Tanz",
-        "pt": "Dança"
-       },
-       "definition": {
-        "en": "Dance works and forms: ballet, modern dance, folk and liturgical dance."
-       }
-      },
-      {
-       "key": "musical-theatre",
-       "item": "Q48004",
-       "names": {
-        "en": "Musical theatre",
-        "it": "Teatro musicale",
-        "es": "Teatro musical",
-        "fr": "Comédie musicale",
-        "de": "Musical",
-        "pt": "Teatro musical"
-       },
-       "definition": {
-        "en": "Stage musicals combining songs, spoken dialogue and dance."
-       }
-      },
-      {
-       "key": "opera",
-       "item": "Q48005",
-       "names": {
-        "en": "Opera",
-        "it": "Opera lirica",
-        "es": "Ópera",
-        "fr": "Opéra",
-        "de": "Oper",
-        "pt": "Ópera"
-       },
-       "definition": {
-        "en": "Staged works sung throughout with orchestra: opera, operetta, and their libretti as staged works."
-       }
-      }
-     ]
+      ]
     },
     {
-     "key": "visual-arts",
-     "item": "Q47752",
-     "names": {
-      "en": "Visual arts",
-      "it": "Arti visive",
-      "es": "Artes visuales",
-      "fr": "Arts visuels",
-      "de": "Bildende Kunst",
-      "pt": "Artes visuais"
-     },
-     "definition": {
-      "en": "Arts that produce works to be seen: painting, sculpture, drawing, printmaking, photography."
-     },
-     "children": [
-      {
-       "key": "painting",
-       "item": "Q47753",
-       "names": {
-        "en": "Painting",
-        "it": "Pittura",
-        "es": "Pintura",
-        "fr": "Peinture",
-        "de": "Malerei",
-        "pt": "Pintura"
-       },
-       "definition": {
-        "en": "Works of paint applied to a surface, by technique."
-       },
-       "children": [
+      "key": "humanities",
+      "item": "Q47",
+      "names": {
+        "en": "Humanities",
+        "it": "Discipline umanistiche",
+        "es": "Humanidades",
+        "fr": "Sciences humaines",
+        "de": "Geisteswissenschaften",
+        "pt": "Humanidades"
+      },
+      "definition": {
+        "en": "The study of human culture and thought, following OECD Fields of Science group 6: history, languages and literature, philosophy, theology, the study of the arts."
+      },
+      "children": [
         {
-         "key": "fresco",
-         "item": "Q48068",
-         "names": {
-          "en": "Fresco",
-          "it": "Affresco",
-          "es": "Fresco",
-          "fr": "Fresque",
-          "de": "Fresko",
-          "pt": "Afresco"
-         },
-         "definition": {
-          "en": "Painting on fresh plaster, including church and palace cycles."
-         }
+          "key": "history",
+          "item": "Q48",
+          "names": {
+            "en": "History",
+            "it": "Storia",
+            "es": "Historia",
+            "fr": "Histoire",
+            "de": "Geschichte",
+            "pt": "História"
+          },
+          "definition": {
+            "en": "The study of the human past and historical works, by period."
+          },
+          "children": [
+            {
+              "key": "ancient-history",
+              "item": "Q49",
+              "names": {
+                "en": "Ancient history",
+                "it": "Storia antica",
+                "es": "Historia antigua",
+                "fr": "Histoire antique",
+                "de": "Alte Geschichte",
+                "pt": "História antiga"
+              },
+              "definition": {
+                "en": "From the beginnings of writing to the end of Antiquity."
+              }
+            },
+            {
+              "key": "medieval-history",
+              "item": "Q94",
+              "names": {
+                "en": "Medieval history",
+                "it": "Storia medievale",
+                "es": "Historia medieval",
+                "fr": "Histoire médiévale",
+                "de": "Geschichte des Mittelalters",
+                "pt": "História medieval"
+              },
+              "definition": {
+                "en": "The Middle Ages, about 500 to 1500."
+              }
+            },
+            {
+              "key": "modern-history",
+              "item": "Q50",
+              "names": {
+                "en": "Modern history",
+                "it": "Storia moderna",
+                "es": "Historia moderna",
+                "fr": "Histoire moderne",
+                "de": "Geschichte der Neuzeit",
+                "pt": "História moderna"
+              },
+              "definition": {
+                "en": "About 1500 to the end of the eighteenth century."
+              }
+            },
+            {
+              "key": "contemporary-history",
+              "item": "Q51",
+              "names": {
+                "en": "Contemporary history",
+                "it": "Storia contemporanea",
+                "es": "Historia contemporánea",
+                "fr": "Histoire contemporaine",
+                "de": "Zeitgeschichte",
+                "pt": "História contemporânea"
+              },
+              "definition": {
+                "en": "From the end of the eighteenth century to the present."
+              }
+            },
+            {
+              "key": "church-history",
+              "item": "Q110",
+              "names": {
+                "en": "Church history",
+                "it": "Storia della Chiesa",
+                "es": "Historia de la Iglesia",
+                "fr": "Histoire de l'Église",
+                "de": "Kirchengeschichte",
+                "pt": "História da Igreja"
+              },
+              "definition": {
+                "en": "The history of the Church and of Christianity."
+              }
+            }
+          ]
         },
         {
-         "key": "oil-painting",
-         "item": "Q48363",
-         "names": {
-          "en": "Oil painting",
-          "it": "Pittura ad olio",
-          "es": "Pintura al óleo",
-          "fr": "Peinture à l'huile",
-          "de": "Ölmalerei",
-          "pt": "Pintura a óleo"
-         },
-         "definition": {
-          "en": "Painting with oil-based paints, on canvas or panel."
-         }
+          "key": "archaeology",
+          "item": "Q52",
+          "names": {
+            "en": "Archaeology",
+            "it": "Archeologia",
+            "es": "Arqueología",
+            "fr": "Archéologie",
+            "de": "Archäologie",
+            "pt": "Arqueologia"
+          },
+          "definition": {
+            "en": "The study of the human past through material remains."
+          }
         },
         {
-         "key": "watercolor",
-         "item": "Q48126",
-         "names": {
-          "en": "Watercolor",
-          "it": "Acquerello",
-          "es": "Acuarela",
-          "fr": "Aquarelle",
-          "de": "Aquarellmalerei",
-          "pt": "Aquarela"
-         },
-         "definition": {
-          "en": "Painting with water-soluble pigments on paper."
-         }
+          "key": "linguistics",
+          "item": "Q53",
+          "names": {
+            "en": "Linguistics",
+            "it": "Linguistica",
+            "es": "Lingüística",
+            "fr": "Linguistique",
+            "de": "Sprachwissenschaft",
+            "pt": "Linguística"
+          },
+          "definition": {
+            "en": "The scientific study of language and of particular languages."
+          }
         },
         {
-         "key": "icon-painting",
-         "item": "Q48009",
-         "names": {
-          "en": "Icon painting",
-          "it": "Iconografia sacra",
-          "es": "Iconografía",
-          "fr": "Iconographie",
-          "de": "Ikonenmalerei",
-          "pt": "Iconografia"
-         },
-         "definition": {
-          "en": "Painted sacred images of the Eastern and Western Christian traditions, especially icons on panel."
-         }
+          "key": "literary-studies",
+          "item": "Q95",
+          "names": {
+            "en": "Literary studies",
+            "it": "Critica letteraria",
+            "es": "Estudios literarios",
+            "fr": "Études littéraires",
+            "de": "Literaturwissenschaft",
+            "pt": "Estudos literários"
+          },
+          "definition": {
+            "en": "Literary theory, criticism and the history of literature. Literary works themselves belong under Literature."
+          }
         },
         {
-         "key": "cave-painting",
-         "item": "Q48071",
-         "names": {
-          "en": "Cave painting",
-          "it": "Pittura rupestre",
-          "es": "Pintura rupestre",
-          "fr": "Art pariétal",
-          "de": "Höhlenmalerei",
-          "pt": "Pintura rupestre"
-         },
-         "definition": {
-          "en": "Prehistoric painting and engraving on rock surfaces."
-         }
+          "key": "philosophy",
+          "item": "Q54",
+          "names": {
+            "en": "Philosophy",
+            "it": "Filosofia",
+            "es": "Filosofía",
+            "fr": "Philosophie",
+            "de": "Philosophie",
+            "pt": "Filosofia"
+          },
+          "definition": {
+            "en": "Philosophical works, thinkers and disciplines."
+          },
+          "children": [
+            {
+              "key": "metaphysics",
+              "item": "Q55",
+              "names": {
+                "en": "Metaphysics",
+                "it": "Metafisica",
+                "es": "Metafísica",
+                "fr": "Métaphysique",
+                "de": "Metaphysik",
+                "pt": "Metafísica"
+              },
+              "definition": {
+                "en": "Being, causes, God as known by reason, the nature of reality."
+              }
+            },
+            {
+              "key": "epistemology",
+              "item": "Q56",
+              "names": {
+                "en": "Epistemology",
+                "it": "Epistemologia",
+                "es": "Epistemología",
+                "fr": "Épistémologie",
+                "de": "Erkenntnistheorie",
+                "pt": "Epistemologia"
+              },
+              "definition": {
+                "en": "Knowledge, truth and certainty."
+              }
+            },
+            {
+              "key": "ethics",
+              "item": "Q57",
+              "names": {
+                "en": "Ethics",
+                "it": "Etica",
+                "es": "Ética",
+                "fr": "Éthique",
+                "de": "Ethik",
+                "pt": "Ética"
+              },
+              "definition": {
+                "en": "Philosophical moral reflection: the good, virtue, duty, natural law."
+              },
+              "children": [
+                {
+                  "key": "bioethics",
+                  "item": "Q58",
+                  "names": {
+                    "en": "Bioethics",
+                    "it": "Bioetica",
+                    "es": "Bioética",
+                    "fr": "Bioéthique",
+                    "de": "Bioethik",
+                    "pt": "Bioética"
+                  },
+                  "definition": {
+                    "en": "Ethical questions of life, medicine and biotechnology."
+                  }
+                }
+              ]
+            },
+            {
+              "key": "logic",
+              "item": "Q59",
+              "names": {
+                "en": "Logic",
+                "it": "Logica",
+                "es": "Lógica",
+                "fr": "Logique",
+                "de": "Logik",
+                "pt": "Lógica"
+              },
+              "definition": {
+                "en": "The study of valid reasoning and argument."
+              }
+            },
+            {
+              "key": "aesthetics",
+              "item": "Q60",
+              "names": {
+                "en": "Aesthetics",
+                "it": "Estetica",
+                "es": "Estética",
+                "fr": "Esthétique",
+                "de": "Ästhetik",
+                "pt": "Estética"
+              },
+              "definition": {
+                "en": "Beauty, art and taste as philosophical questions."
+              }
+            },
+            {
+              "key": "political-philosophy",
+              "item": "Q61",
+              "names": {
+                "en": "Political philosophy",
+                "it": "Filosofia politica",
+                "es": "Filosofía política",
+                "fr": "Philosophie politique",
+                "de": "Politische Philosophie",
+                "pt": "Filosofia política"
+              },
+              "definition": {
+                "en": "The common good, justice, authority and the state as philosophical questions."
+              }
+            }
+          ]
+        },
+        {
+          "key": "theology",
+          "item": "Q62",
+          "names": {
+            "en": "Theology",
+            "it": "Teologia",
+            "es": "Teología",
+            "fr": "Théologie",
+            "de": "Theologie",
+            "pt": "Teologia"
+          },
+          "definition": {
+            "en": "The study of God and of revelation in the light of faith, as an academic discipline. Religious life and practice belong under Religion."
+          },
+          "children": [
+            {
+              "key": "biblical-studies",
+              "item": "Q63",
+              "names": {
+                "en": "Biblical studies",
+                "it": "Studi biblici",
+                "es": "Estudios bíblicos",
+                "fr": "Études bibliques",
+                "de": "Bibelwissenschaft",
+                "pt": "Estudos bíblicos"
+              },
+              "definition": {
+                "en": "Exegesis, interpretation and the history of the books of the Bible."
+              }
+            },
+            {
+              "key": "dogmatic-theology",
+              "item": "Q111",
+              "names": {
+                "en": "Dogmatic theology",
+                "it": "Teologia dogmatica",
+                "es": "Teología dogmática",
+                "fr": "Théologie dogmatique",
+                "de": "Dogmatik",
+                "pt": "Teologia dogmática"
+              },
+              "definition": {
+                "en": "The doctrines of faith: Trinity, Christ, Church, sacraments, last things."
+              }
+            },
+            {
+              "key": "moral-theology",
+              "item": "Q177",
+              "names": {
+                "en": "Moral theology",
+                "it": "Teologia morale",
+                "es": "Teología moral",
+                "fr": "Théologie morale",
+                "de": "Moraltheologie",
+                "pt": "Teologia moral"
+              },
+              "definition": {
+                "en": "Christian moral life in the light of faith, including Catholic social teaching."
+              }
+            },
+            {
+              "key": "patristics",
+              "item": "Q64",
+              "names": {
+                "en": "Patristics",
+                "it": "Patristica",
+                "es": "Patrística",
+                "fr": "Patristique",
+                "de": "Patristik",
+                "pt": "Patrística"
+              },
+              "definition": {
+                "en": "The Fathers of the Church and their writings."
+              }
+            },
+            {
+              "key": "spiritual-theology",
+              "item": "Q102",
+              "names": {
+                "en": "Spiritual theology",
+                "it": "Teologia spirituale",
+                "es": "Teología espiritual",
+                "fr": "Théologie spirituelle",
+                "de": "Spirituelle Theologie",
+                "pt": "Teologia espiritual"
+              },
+              "definition": {
+                "en": "Prayer, mysticism and the spiritual life."
+              }
+            }
+          ]
+        },
+        {
+          "key": "art-history",
+          "item": "Q65",
+          "names": {
+            "en": "Art history",
+            "it": "Storia dell'arte",
+            "es": "Historia del arte",
+            "fr": "Histoire de l'art",
+            "de": "Kunstgeschichte",
+            "pt": "História da arte"
+          },
+          "definition": {
+            "en": "The study of the visual arts and architecture through history."
+          }
+        },
+        {
+          "key": "musicology",
+          "item": "Q66",
+          "names": {
+            "en": "Musicology",
+            "it": "Musicologia",
+            "es": "Musicología",
+            "fr": "Musicologie",
+            "de": "Musikwissenschaft",
+            "pt": "Musicologia"
+          },
+          "definition": {
+            "en": "The study of music, its history and theory."
+          }
+        },
+        {
+          "key": "film-studies",
+          "item": "Q97",
+          "names": {
+            "en": "Film studies",
+            "it": "Studi cinematografici",
+            "es": "Estudios cinematográficos",
+            "fr": "Études cinématographiques",
+            "de": "Filmwissenschaft",
+            "pt": "Estudos de cinema"
+          },
+          "definition": {
+            "en": "The study and criticism of film and other audiovisual media."
+          }
         }
-       ]
+      ]
+    },
+    {
+      "key": "social-sciences",
+      "item": "Q67",
+      "names": {
+        "en": "Social sciences",
+        "it": "Scienze sociali",
+        "es": "Ciencias sociales",
+        "fr": "Sciences sociales",
+        "de": "Sozialwissenschaften",
+        "pt": "Ciências sociais"
       },
-      {
-       "key": "sculpture",
-       "item": "Q47759",
-       "names": {
-        "en": "Sculpture",
-        "it": "Scultura",
-        "es": "Escultura",
-        "fr": "Sculpture",
-        "de": "Bildhauerei",
-        "pt": "Escultura"
-       },
-       "definition": {
-        "en": "Three-dimensional works carved, modelled or cast, in any material."
-       }
+      "definition": {
+        "en": "The study of human behaviour and society, following OECD Fields of Science group 5."
       },
-      {
-       "key": "drawing",
-       "item": "Q47760",
-       "names": {
-        "en": "Drawing",
-        "it": "Disegno",
-        "es": "Dibujo",
-        "fr": "Dessin",
-        "de": "Zeichnung",
-        "pt": "Desenho"
-       },
-       "definition": {
-        "en": "Works made by drawing on a surface with dry or wet media."
-       },
-       "children": [
+      "children": [
         {
-         "key": "charcoal-drawing",
-         "item": "Q48364",
-         "names": {
-          "en": "Charcoal drawing",
-          "it": "Disegno a carboncino",
-          "es": "Dibujo al carbón",
-          "fr": "Dessin au fusain",
-          "de": "Kohlezeichnung",
-          "pt": "Desenho a carvão"
-         },
-         "definition": {
-          "en": "Drawings made with charcoal."
-         }
+          "key": "psychology",
+          "item": "Q68",
+          "names": {
+            "en": "Psychology",
+            "it": "Psicologia",
+            "es": "Psicología",
+            "fr": "Psychologie",
+            "de": "Psychologie",
+            "pt": "Psicologia"
+          },
+          "definition": {
+            "en": "The study of the mind and behaviour."
+          }
         },
         {
-         "key": "pencil-drawing",
-         "item": "Q48365",
-         "names": {
-          "en": "Pencil drawing",
-          "it": "Disegno a matita",
-          "es": "Dibujo a lápiz",
-          "fr": "Dessin au crayon",
-          "de": "Bleistiftzeichnung",
-          "pt": "Desenho a lápis"
-         },
-         "definition": {
-          "en": "Drawings made with graphite or coloured pencils."
-         }
+          "key": "economics",
+          "item": "Q69",
+          "names": {
+            "en": "Economics",
+            "it": "Economia",
+            "es": "Economía",
+            "fr": "Économie",
+            "de": "Wirtschaftswissenschaft",
+            "pt": "Economia"
+          },
+          "definition": {
+            "en": "The study of production, exchange and use of goods, and of business."
+          }
+        },
+        {
+          "key": "education",
+          "item": "Q70",
+          "names": {
+            "en": "Education",
+            "it": "Pedagogia",
+            "es": "Educación",
+            "fr": "Éducation",
+            "de": "Pädagogik",
+            "pt": "Educação"
+          },
+          "definition": {
+            "en": "Teaching, schooling and formation."
+          }
+        },
+        {
+          "key": "sociology",
+          "item": "Q71",
+          "names": {
+            "en": "Sociology",
+            "it": "Sociologia",
+            "es": "Sociología",
+            "fr": "Sociologie",
+            "de": "Soziologie",
+            "pt": "Sociologia"
+          },
+          "definition": {
+            "en": "Society, social groups, family and social change."
+          }
+        },
+        {
+          "key": "anthropology",
+          "item": "Q72",
+          "names": {
+            "en": "Anthropology",
+            "it": "Antropologia",
+            "es": "Antropología",
+            "fr": "Anthropologie",
+            "de": "Anthropologie",
+            "pt": "Antropologia"
+          },
+          "definition": {
+            "en": "Cultural and social anthropology: the comparative study of peoples and cultures."
+          }
+        },
+        {
+          "key": "law",
+          "item": "Q73",
+          "names": {
+            "en": "Law",
+            "it": "Diritto",
+            "es": "Derecho",
+            "fr": "Droit",
+            "de": "Rechtswissenschaft",
+            "pt": "Direito"
+          },
+          "definition": {
+            "en": "Legal systems, laws and jurisprudence, including canon law."
+          }
+        },
+        {
+          "key": "political-science",
+          "item": "Q74",
+          "names": {
+            "en": "Political science",
+            "it": "Scienze politiche",
+            "es": "Ciencia política",
+            "fr": "Science politique",
+            "de": "Politikwissenschaft",
+            "pt": "Ciência política"
+          },
+          "definition": {
+            "en": "Government, politics, international relations and public policy."
+          }
+        },
+        {
+          "key": "geography",
+          "item": "Q75",
+          "names": {
+            "en": "Geography",
+            "it": "Geografia",
+            "es": "Geografía",
+            "fr": "Géographie",
+            "de": "Geographie",
+            "pt": "Geografia"
+          },
+          "definition": {
+            "en": "The study of places, peoples and their environments."
+          }
+        },
+        {
+          "key": "media-communication",
+          "item": "Q108",
+          "names": {
+            "en": "Media and communication",
+            "it": "Scienze della comunicazione",
+            "es": "Ciencias de la comunicación",
+            "fr": "Sciences de l'information et de la communication",
+            "de": "Kommunikationswissenschaft",
+            "pt": "Comunicação social"
+          },
+          "definition": {
+            "en": "Journalism, mass media and social communication."
+          }
         }
-       ]
+      ]
+    },
+    {
+      "key": "natural-sciences",
+      "item": "Q3",
+      "names": {
+        "en": "Natural sciences",
+        "it": "Scienze naturali",
+        "es": "Ciencias naturales",
+        "fr": "Sciences naturelles",
+        "de": "Naturwissenschaften",
+        "pt": "Ciências naturais"
       },
-      {
-       "key": "printmaking",
-       "item": "Q47763",
-       "names": {
-        "en": "Printmaking",
-        "it": "Incisione",
-        "es": "Grabado",
-        "fr": "Estampe",
-        "de": "Druckgrafik",
-        "pt": "Gravura"
-       },
-       "definition": {
-        "en": "Works printed from a matrix: engraving, etching, woodcut, lithography."
-       },
-       "children": [
+      "definition": {
+        "en": "The sciences of nature and of formal systems, following OECD Fields of Science group 1: mathematics, computer science, physics, astronomy, chemistry, earth and life sciences."
+      },
+      "children": [
         {
-         "key": "engraving",
-         "item": "Q47764",
-         "names": {
-          "en": "Engraving",
-          "it": "Incisione a bulino",
-          "es": "Grabado a buril",
-          "fr": "Gravure au burin",
-          "de": "Kupferstich",
-          "pt": "Gravura a buril"
-         },
-         "definition": {
-          "en": "Prints from lines cut into a plate or block."
-         }
+          "key": "mathematics",
+          "item": "Q76",
+          "names": {
+            "en": "Mathematics",
+            "it": "Matematica",
+            "es": "Matemáticas",
+            "fr": "Mathématiques",
+            "de": "Mathematik",
+            "pt": "Matemática"
+          },
+          "definition": {
+            "en": "Number, quantity, structure, space and change."
+          }
         },
         {
-         "key": "etching",
-         "item": "Q47765",
-         "names": {
-          "en": "Etching",
-          "it": "Acquaforte",
-          "es": "Aguafuerte",
-          "fr": "Eau-forte",
-          "de": "Radierung",
-          "pt": "Água-forte"
-         },
-         "definition": {
-          "en": "Prints from lines bitten into a metal plate by acid."
-         }
+          "key": "computer-science",
+          "item": "Q77",
+          "names": {
+            "en": "Computer science",
+            "it": "Informatica",
+            "es": "Informática",
+            "fr": "Informatique",
+            "de": "Informatik",
+            "pt": "Ciência da computação"
+          },
+          "definition": {
+            "en": "Computation, algorithms, software and information."
+          }
+        },
+        {
+          "key": "physics",
+          "item": "Q78",
+          "names": {
+            "en": "Physics",
+            "it": "Fisica",
+            "es": "Física",
+            "fr": "Physique",
+            "de": "Physik",
+            "pt": "Física"
+          },
+          "definition": {
+            "en": "Matter, energy, forces and their laws."
+          }
+        },
+        {
+          "key": "astronomy",
+          "item": "Q98",
+          "names": {
+            "en": "Astronomy",
+            "it": "Astronomia",
+            "es": "Astronomía",
+            "fr": "Astronomie",
+            "de": "Astronomie",
+            "pt": "Astronomia"
+          },
+          "definition": {
+            "en": "Celestial bodies and the universe, including cosmology."
+          }
+        },
+        {
+          "key": "chemistry",
+          "item": "Q79",
+          "names": {
+            "en": "Chemistry",
+            "it": "Chimica",
+            "es": "Química",
+            "fr": "Chimie",
+            "de": "Chemie",
+            "pt": "Química"
+          },
+          "definition": {
+            "en": "The composition, structure and reactions of substances."
+          }
+        },
+        {
+          "key": "earth-sciences",
+          "item": "Q80",
+          "names": {
+            "en": "Earth sciences",
+            "it": "Scienze della Terra",
+            "es": "Ciencias de la Tierra",
+            "fr": "Sciences de la Terre",
+            "de": "Geowissenschaften",
+            "pt": "Ciências da Terra"
+          },
+          "definition": {
+            "en": "The planet Earth and its environment."
+          },
+          "children": [
+            {
+              "key": "geology",
+              "item": "Q81",
+              "names": {
+                "en": "Geology",
+                "it": "Geologia",
+                "es": "Geología",
+                "fr": "Géologie",
+                "de": "Geologie",
+                "pt": "Geologia"
+              },
+              "definition": {
+                "en": "Rocks, minerals and the history of the Earth."
+              }
+            },
+            {
+              "key": "meteorology",
+              "item": "Q127",
+              "names": {
+                "en": "Meteorology and climatology",
+                "it": "Meteorologia e climatologia",
+                "es": "Meteorología y climatología",
+                "fr": "Météorologie et climatologie",
+                "de": "Meteorologie und Klimatologie",
+                "pt": "Meteorologia e climatologia"
+              },
+              "definition": {
+                "en": "Weather and climate."
+              }
+            },
+            {
+              "key": "environmental-science",
+              "item": "Q82",
+              "names": {
+                "en": "Environmental science",
+                "it": "Scienze ambientali",
+                "es": "Ciencias ambientales",
+                "fr": "Sciences de l'environnement",
+                "de": "Umweltwissenschaften",
+                "pt": "Ciências ambientais"
+              },
+              "definition": {
+                "en": "The natural environment and human impact on it."
+              }
+            }
+          ]
+        },
+        {
+          "key": "biology",
+          "item": "Q83",
+          "names": {
+            "en": "Biology",
+            "it": "Biologia",
+            "es": "Biología",
+            "fr": "Biologie",
+            "de": "Biologie",
+            "pt": "Biologia"
+          },
+          "definition": {
+            "en": "Living organisms and life processes."
+          },
+          "children": [
+            {
+              "key": "botany",
+              "item": "Q84",
+              "names": {
+                "en": "Botany",
+                "it": "Botanica",
+                "es": "Botánica",
+                "fr": "Botanique",
+                "de": "Botanik",
+                "pt": "Botânica"
+              },
+              "definition": {
+                "en": "Plants."
+              }
+            },
+            {
+              "key": "zoology",
+              "item": "Q85",
+              "names": {
+                "en": "Zoology",
+                "it": "Zoologia",
+                "es": "Zoología",
+                "fr": "Zoologie",
+                "de": "Zoologie",
+                "pt": "Zoologia"
+              },
+              "definition": {
+                "en": "Animals."
+              }
+            },
+            {
+              "key": "genetics",
+              "item": "Q86",
+              "names": {
+                "en": "Genetics",
+                "it": "Genetica",
+                "es": "Genética",
+                "fr": "Génétique",
+                "de": "Genetik",
+                "pt": "Genética"
+              },
+              "definition": {
+                "en": "Genes, heredity and variation."
+              }
+            },
+            {
+              "key": "ecology",
+              "item": "Q87",
+              "names": {
+                "en": "Ecology",
+                "it": "Ecologia",
+                "es": "Ecología",
+                "fr": "Écologie",
+                "de": "Ökologie",
+                "pt": "Ecologia"
+              },
+              "definition": {
+                "en": "Relations of organisms with each other and their environment."
+              }
+            }
+          ]
         }
-       ]
+      ]
+    },
+    {
+      "key": "engineering-technology",
+      "item": "Q128",
+      "names": {
+        "en": "Engineering and technology",
+        "it": "Ingegneria e tecnologia",
+        "es": "Ingeniería y tecnología",
+        "fr": "Ingénierie et technologie",
+        "de": "Ingenieurwissenschaften und Technik",
+        "pt": "Engenharia e tecnologia"
       },
-      {
-       "key": "photography",
-       "item": "Q47766",
-       "names": {
-        "en": "Photography",
-        "it": "Fotografia",
-        "es": "Fotografía",
-        "fr": "Photographie",
-        "de": "Fotografie",
-        "pt": "Fotografia"
-       },
-       "definition": {
-        "en": "Photographic works and photographers, by genre or technique."
-       },
-       "children": [
+      "definition": {
+        "en": "The design and making of structures, machines, systems and materials, following OECD Fields of Science group 2."
+      },
+      "children": [
         {
-         "key": "bw-photography",
-         "item": "Q48074",
-         "names": {
-          "en": "Black-and-white photography",
-          "it": "Fotografia in bianco e nero",
-          "es": "Fotografía en blanco y negro",
-          "fr": "Photographie en noir et blanc",
-          "de": "Schwarzweißfotografie",
-          "pt": "Fotografia em preto e branco"
-         },
-         "definition": {
-          "en": "Photographs in monochrome."
-         }
+          "key": "civil-engineering",
+          "item": "Q88",
+          "names": {
+            "en": "Civil engineering",
+            "it": "Ingegneria civile",
+            "es": "Ingeniería civil",
+            "fr": "Génie civil",
+            "de": "Bauingenieurwesen",
+            "pt": "Engenharia civil"
+          },
+          "definition": {
+            "en": "Structures, construction, transport infrastructure."
+          }
         },
         {
-         "key": "hdr-photography",
-         "item": "Q48366",
-         "names": {
-          "en": "HDR photography",
-          "it": "Fotografia HDR",
-          "es": "Fotografía HDR",
-          "fr": "Photographie HDR",
-          "de": "HDR-Fotografie",
-          "pt": "Fotografia HDR"
-         },
-         "definition": {
-          "en": "Photographs made with high-dynamic-range technique."
-         }
+          "key": "mechanical-engineering",
+          "item": "Q89",
+          "names": {
+            "en": "Mechanical engineering",
+            "it": "Ingegneria meccanica",
+            "es": "Ingeniería mecánica",
+            "fr": "Génie mécanique",
+            "de": "Maschinenbau",
+            "pt": "Engenharia mecânica"
+          },
+          "definition": {
+            "en": "Machines, engines and mechanical systems."
+          }
         },
         {
-         "key": "landscape-photography",
-         "item": "Q47769",
-         "names": {
-          "en": "Landscape photography",
-          "it": "Fotografia di paesaggio",
-          "es": "Fotografía de paisaje",
-          "fr": "Photographie de paysage",
-          "de": "Landschaftsfotografie",
-          "pt": "Fotografia de paisagem"
-         },
-         "definition": {
-          "en": "Photographs whose subject is natural or built landscape."
-         }
+          "key": "electrical-engineering",
+          "item": "Q112",
+          "names": {
+            "en": "Electrical and electronic engineering",
+            "it": "Ingegneria elettrica ed elettronica",
+            "es": "Ingeniería eléctrica y electrónica",
+            "fr": "Génie électrique et électronique",
+            "de": "Elektrotechnik",
+            "pt": "Engenharia elétrica e eletrônica"
+          },
+          "definition": {
+            "en": "Electricity, electronics and telecommunications."
+          }
         },
         {
-         "key": "portrait-photography",
-         "item": "Q47770",
-         "names": {
-          "en": "Portrait photography",
-          "it": "Fotografia di ritratto",
-          "es": "Fotografía de retrato",
-          "fr": "Portrait photographique",
-          "de": "Porträtfotografie",
-          "pt": "Fotografia de retrato"
-         },
-         "definition": {
-          "en": "Photographs whose subject is a person or group."
-         }
+          "key": "information-technology",
+          "item": "Q90",
+          "names": {
+            "en": "Information technology",
+            "it": "Tecnologie dell'informazione",
+            "es": "Tecnologías de la información",
+            "fr": "Technologies de l'information",
+            "de": "Informationstechnik",
+            "pt": "Tecnologia da informação"
+          },
+          "definition": {
+            "en": "Computers, networks, the internet and software as technology in use."
+          }
+        },
+        {
+          "key": "aerospace-engineering",
+          "item": "Q91",
+          "names": {
+            "en": "Aerospace engineering",
+            "it": "Ingegneria aerospaziale",
+            "es": "Ingeniería aeroespacial",
+            "fr": "Génie aérospatial",
+            "de": "Luft- und Raumfahrttechnik",
+            "pt": "Engenharia aeroespacial"
+          },
+          "definition": {
+            "en": "Aircraft and spacecraft."
+          }
+        },
+        {
+          "key": "biotechnology",
+          "item": "Q92",
+          "names": {
+            "en": "Biotechnology",
+            "it": "Biotecnologie",
+            "es": "Biotecnología",
+            "fr": "Biotechnologie",
+            "de": "Biotechnologie",
+            "pt": "Biotecnologia"
+          },
+          "definition": {
+            "en": "Technology using living organisms, including genetic engineering."
+          }
         }
-       ]
-      },
-      {
-       "key": "comics",
-       "item": "Q47771",
-       "names": {
-        "en": "Comics",
-        "it": "Fumetto",
-        "es": "Historieta",
-        "fr": "Bande dessinée",
-        "de": "Comic",
-        "pt": "Histórias em quadrinhos"
-       },
-       "definition": {
-        "en": "Sequential art telling a story in drawn panels: comic strips, comic books, graphic novels, manga."
-       }
-      }
-     ]
+      ]
     },
     {
-     "key": "crafts",
-     "item": "Q47945",
-     "names": {
-      "en": "Crafts and decorative arts",
-      "it": "Arti decorative",
-      "es": "Artes decorativas",
-      "fr": "Arts décoratifs",
-      "de": "Kunsthandwerk",
-      "pt": "Artes decorativas"
-     },
-     "definition": {
-      "en": "Applied and decorative arts producing crafted objects: ceramics, glass, mosaic, textiles, metalwork, calligraphy."
-     },
-     "children": [
-      {
-       "key": "ceramics",
-       "item": "Q47773",
-       "names": {
-        "en": "Ceramic art",
-        "it": "Arte ceramica",
-        "es": "Cerámica artística",
-        "fr": "Céramique",
-        "de": "Keramik",
-        "pt": "Arte cerâmica"
-       },
-       "definition": {
-        "en": "Pottery, porcelain and other fired-clay works."
-       }
+      "key": "medical-health-sciences",
+      "item": "Q129",
+      "names": {
+        "en": "Medical and health sciences",
+        "it": "Scienze mediche e della salute",
+        "es": "Ciencias médicas y de la salud",
+        "fr": "Sciences médicales et de la santé",
+        "de": "Medizin- und Gesundheitswissenschaften",
+        "pt": "Ciências médicas e da saúde"
       },
-      {
-       "key": "glass-art",
-       "item": "Q47774",
-       "names": {
-        "en": "Glass art",
-        "it": "Arte vetraria",
-        "es": "Arte en vidrio",
-        "fr": "Art du verre",
-        "de": "Glaskunst",
-        "pt": "Arte em vidro"
-       },
-       "definition": {
-        "en": "Works made of or in glass."
-       },
-       "children": [
+      "definition": {
+        "en": "Human health and its care, following OECD Fields of Science group 3."
+      },
+      "children": [
         {
-         "key": "glassblowing",
-         "item": "Q48367",
-         "names": {
-          "en": "Glassblowing",
-          "it": "Vetro soffiato",
-          "es": "Vidrio soplado",
-          "fr": "Verre soufflé",
-          "de": "Glasbläserei",
-          "pt": "Vidro soprado"
-         },
-         "definition": {
-          "en": "Objects formed by blowing molten glass."
-         }
+          "key": "medicine",
+          "item": "Q154",
+          "names": {
+            "en": "Medicine",
+            "it": "Medicina",
+            "es": "Medicina",
+            "fr": "Médecine",
+            "de": "Medizin",
+            "pt": "Medicina"
+          },
+          "definition": {
+            "en": "The diagnosis, treatment and prevention of disease."
+          }
         },
         {
-         "key": "stained-glass",
-         "item": "Q47776",
-         "names": {
-          "en": "Stained glass",
-          "it": "Vetro colorato",
-          "es": "Vitral",
-          "fr": "Vitrail",
-          "de": "Glasmalerei",
-          "pt": "Vitral"
-         },
-         "definition": {
-          "en": "Coloured glass windows and panels, in churches and elsewhere."
-         }
-        }
-       ]
-      },
-      {
-       "key": "mosaic",
-       "item": "Q47777",
-       "names": {
-        "en": "Mosaic",
-        "it": "Mosaico",
-        "es": "Mosaico",
-        "fr": "Mosaïque",
-        "de": "Mosaik",
-        "pt": "Mosaico"
-       },
-       "definition": {
-        "en": "Images made of small pieces of stone, glass or ceramic set in a surface."
-       }
-      },
-      {
-       "key": "tapestry",
-       "item": "Q47947",
-       "names": {
-        "en": "Tapestry",
-        "it": "Arazzo",
-        "es": "Tapiz",
-        "fr": "Tapisserie",
-        "de": "Bildwirkerei",
-        "pt": "Tapeçaria"
-       },
-       "definition": {
-        "en": "Woven textile images and other textile arts such as embroidery."
-       }
-      },
-      {
-       "key": "goldsmithing",
-       "item": "Q47948",
-       "names": {
-        "en": "Goldsmithing",
-        "it": "Oreficeria",
-        "es": "Orfebrería",
-        "fr": "Orfèvrerie",
-        "de": "Goldschmiedekunst",
-        "pt": "Ourivesaria"
-       },
-       "definition": {
-        "en": "Works in gold, silver and precious metals, including liturgical vessels and reliquaries."
-       }
-      },
-      {
-       "key": "calligraphy",
-       "item": "Q48368",
-       "names": {
-        "en": "Calligraphy and illumination",
-        "it": "Calligrafia e miniatura",
-        "es": "Caligrafía e iluminación",
-        "fr": "Calligraphie et enluminure",
-        "de": "Kalligrafie und Buchmalerei",
-        "pt": "Caligrafia e iluminura"
-       },
-       "definition": {
-        "en": "Artistic lettering and the decoration of manuscripts."
-       }
-      }
-     ]
-    },
-    {
-     "key": "architecture",
-     "item": "Q47781",
-     "names": {
-      "en": "Architecture",
-      "it": "Architettura",
-      "es": "Arquitectura",
-      "fr": "Architecture",
-      "de": "Architektur",
-      "pt": "Arquitetura"
-     },
-     "definition": {
-      "en": "Buildings and the art of designing them, by type and style. The engineering of structures belongs under Civil engineering."
-     },
-     "children": [
-      {
-       "key": "sacred-architecture",
-       "item": "Q48079",
-       "names": {
-        "en": "Sacred architecture",
-        "it": "Architettura sacra",
-        "es": "Arquitectura sacra",
-        "fr": "Architecture religieuse",
-        "de": "Sakralarchitektur",
-        "pt": "Arquitetura sacra"
-       },
-       "definition": {
-        "en": "Churches, cathedrals, monasteries, shrines and other places of worship."
-       }
-      },
-      {
-       "key": "landscape-architecture",
-       "item": "Q47783",
-       "names": {
-        "en": "Landscape architecture",
-        "it": "Architettura del paesaggio",
-        "es": "Arquitectura del paisaje",
-        "fr": "Architecture du paysage",
-        "de": "Landschaftsarchitektur",
-        "pt": "Arquitetura paisagística"
-       },
-       "definition": {
-        "en": "Gardens, parks and designed landscapes."
-       }
-      }
-     ]
-    },
-    {
-     "key": "design",
-     "item": "Q47784",
-     "names": {
-      "en": "Design",
-      "it": "Design",
-      "es": "Diseño",
-      "fr": "Design",
-      "de": "Design",
-      "pt": "Design"
-     },
-     "definition": {
-      "en": "The design of objects and visual communication."
-     },
-     "children": [
-      {
-       "key": "graphic-design",
-       "item": "Q47785",
-       "names": {
-        "en": "Graphic design",
-        "it": "Grafica",
-        "es": "Diseño gráfico",
-        "fr": "Graphisme",
-        "de": "Grafikdesign",
-        "pt": "Design gráfico"
-       },
-       "definition": {
-        "en": "Visual communication by typography, images and layout."
-       }
-      },
-      {
-       "key": "industrial-design",
-       "item": "Q47786",
-       "names": {
-        "en": "Industrial design",
-        "it": "Disegno industriale",
-        "es": "Diseño industrial",
-        "fr": "Design industriel",
-        "de": "Industriedesign",
-        "pt": "Design industrial"
-       },
-       "definition": {
-        "en": "The design of mass-produced objects."
-       }
-      }
-     ]
-    },
-    {
-     "key": "audiovisual-media",
-     "item": "Q48369",
-     "names": {
-      "en": "Audiovisual and interactive media",
-      "it": "Media audiovisivi e interattivi",
-      "es": "Medios audiovisuales e interactivos",
-      "fr": "Médias audiovisuels et interactifs",
-      "de": "Audiovisuelle und interaktive Medien",
-      "pt": "Mídias audiovisuais e interativas"
-     },
-     "definition": {
-      "en": "Works made to be watched, heard or played on a screen or broadcast: film, television, radio, animation, video games."
-     },
-     "children": [
-      {
-       "key": "film",
-       "item": "Q47788",
-       "names": {
-        "en": "Film",
-        "it": "Cinematografia",
-        "es": "Cine",
-        "fr": "Cinéma",
-        "de": "Film",
-        "pt": "Cinema"
-       },
-       "definition": {
-        "en": "Motion pictures released as films, and filmmakers. Genres are not categories; they go in the infobox."
-       },
-       "children": [
-        {
-         "key": "feature-films",
-         "item": "Q48192",
-         "names": {
-          "en": "Feature films",
-          "it": "Lungometraggi",
-          "es": "Largometrajes",
-          "fr": "Longs métrages",
-          "de": "Spielfilme",
-          "pt": "Longas-metragens"
-         },
-         "definition": {
-          "en": "Fiction films of full length."
-         }
+          "key": "nursing",
+          "item": "Q155",
+          "names": {
+            "en": "Nursing",
+            "it": "Infermieristica",
+            "es": "Enfermería",
+            "fr": "Soins infirmiers",
+            "de": "Krankenpflege",
+            "pt": "Enfermagem"
+          },
+          "definition": {
+            "en": "The care of the sick."
+          }
         },
         {
-         "key": "short-films",
-         "item": "Q47790",
-         "names": {
-          "en": "Short films",
-          "it": "Cortometraggi",
-          "es": "Cortometrajes",
-          "fr": "Courts métrages",
-          "de": "Kurzfilme",
-          "pt": "Curtas-metragens"
-         },
-         "definition": {
-          "en": "Films of short length."
-         }
+          "key": "public-health",
+          "item": "Q156",
+          "names": {
+            "en": "Public health",
+            "it": "Sanità pubblica",
+            "es": "Salud pública",
+            "fr": "Santé publique",
+            "de": "Öffentliche Gesundheit",
+            "pt": "Saúde pública"
+          },
+          "definition": {
+            "en": "The health of populations: epidemics, prevention, health systems."
+          }
         },
         {
-         "key": "documentary-films",
-         "item": "Q47791",
-         "names": {
-          "en": "Documentary films",
-          "it": "Film documentari",
-          "es": "Documentales",
-          "fr": "Films documentaires",
-          "de": "Dokumentarfilme",
-          "pt": "Documentários"
-         },
-         "definition": {
-          "en": "Non-fiction films."
-         }
+          "key": "pharmacology",
+          "item": "Q157",
+          "names": {
+            "en": "Pharmacology",
+            "it": "Farmacologia",
+            "es": "Farmacología",
+            "fr": "Pharmacologie",
+            "de": "Pharmakologie",
+            "pt": "Farmacologia"
+          },
+          "definition": {
+            "en": "Drugs and their effects."
+          }
         }
-       ]
-      },
-      {
-       "key": "television",
-       "item": "Q47792",
-       "names": {
-        "en": "Television",
-        "it": "Televisione",
-        "es": "Televisión",
-        "fr": "Télévision",
-        "de": "Fernsehen",
-        "pt": "Televisão"
-       },
-       "definition": {
-        "en": "Television series, miniseries, sitcoms and programmes. Genres are not categories."
-       }
-      },
-      {
-       "key": "radio",
-       "item": "Q47793",
-       "names": {
-        "en": "Radio",
-        "it": "Radio",
-        "es": "Radio",
-        "fr": "Radio",
-        "de": "Hörfunk",
-        "pt": "Rádio"
-       },
-       "definition": {
-        "en": "Radio programmes and dramas."
-       }
-      },
-      {
-       "key": "animation",
-       "item": "Q47794",
-       "names": {
-        "en": "Animation",
-        "it": "Animazione",
-        "es": "Animación",
-        "fr": "Animation",
-        "de": "Animation",
-        "pt": "Animação"
-       },
-       "definition": {
-        "en": "Animated films and series, by any technique."
-       }
-      },
-      {
-       "key": "video-games",
-       "item": "Q47288",
-       "names": {
-        "en": "Video games",
-        "it": "Videogiochi",
-        "es": "Videojuegos",
-        "fr": "Jeux vidéo",
-        "de": "Videospiele",
-        "pt": "Jogos eletrônicos"
-       },
-       "definition": {
-        "en": "Interactive games played on a screen, and their makers."
-       }
-      }
-     ]
+      ]
     },
     {
-     "key": "heritage",
-     "item": "Q47795",
-     "names": {
-      "en": "Cultural heritage",
-      "it": "Patrimonio culturale",
-      "es": "Patrimonio cultural",
-      "fr": "Patrimoine culturel",
-      "de": "Kulturerbe",
-      "pt": "Patrimônio cultural"
-     },
-     "definition": {
-      "en": "Inherited tangible and intangible culture: monuments, traditions, festivals, folklore and symbols of peoples."
-     },
-     "children": [
-      {
-       "key": "monuments",
-       "item": "Q48370",
-       "names": {
-        "en": "Monuments and historic sites",
-        "it": "Monumenti e siti storici",
-        "es": "Monumentos y sitios históricos",
-        "fr": "Monuments et sites historiques",
-        "de": "Denkmäler und historische Stätten",
-        "pt": "Monumentos e sítios históricos"
-       },
-       "definition": {
-        "en": "Historic buildings, sites and memorials as heritage."
-       }
+      "key": "religion",
+      "item": "Q158",
+      "names": {
+        "en": "Religion",
+        "it": "Religione",
+        "es": "Religión",
+        "fr": "Religion",
+        "de": "Religion",
+        "pt": "Religião"
       },
-      {
-       "key": "cultural-traditions",
-       "item": "Q48371",
-       "names": {
-        "en": "Cultural traditions",
-        "it": "Tradizioni culturali",
-        "es": "Tradiciones culturales",
-        "fr": "Traditions culturelles",
-        "de": "Kulturelle Traditionen",
-        "pt": "Tradições culturais"
-       },
-       "definition": {
-        "en": "Customs, rites and practices handed down within a culture."
-       }
+      "definition": {
+        "en": "Religious traditions and their life, worship, persons and art as expressions of culture. Theology as an academic discipline belongs under Humanities."
       },
-      {
-       "key": "festivals",
-       "item": "Q47798",
-       "names": {
-        "en": "Festivals",
-        "it": "Feste e festival",
-        "es": "Fiestas y festivales",
-        "fr": "Fêtes et festivals",
-        "de": "Feste und Festivals",
-        "pt": "Festas e festivais"
-       },
-       "definition": {
-        "en": "Recurring celebrations, popular feasts and festivals."
-       }
-      },
-      {
-       "key": "folklore",
-       "item": "Q48372",
-       "names": {
-        "en": "Folklore and mythology",
-        "it": "Folclore e mitologia",
-        "es": "Folclore y mitología",
-        "fr": "Folklore et mythologie",
-        "de": "Folklore und Mythologie",
-        "pt": "Folclore e mitologia"
-       },
-       "definition": {
-        "en": "Myths, legends, fairy tales and popular beliefs of peoples."
-       }
-      },
-      {
-       "key": "christian-roots",
-       "item": "Q48373",
-       "names": {
-        "en": "Christian roots of Europe",
-        "it": "Radici cristiane dell'Europa",
-        "es": "Raíces cristianas de Europa",
-        "fr": "Racines chrétiennes de l'Europe",
-        "de": "Christliche Wurzeln Europas",
-        "pt": "Raízes cristãs da Europa"
-       },
-       "definition": {
-        "en": "How Christianity shaped the culture, institutions and identity of Europe."
-       }
-      },
-      {
-       "key": "flags",
-       "item": "Q48374",
-       "names": {
-        "en": "Flags and symbols",
-        "it": "Bandiere e simboli",
-        "es": "Banderas y símbolos",
-        "fr": "Drapeaux et symboles",
-        "de": "Flaggen und Symbole",
-        "pt": "Bandeiras e símbolos"
-       },
-       "definition": {
-        "en": "Flags, coats of arms and other symbols of peoples, states and institutions."
-       }
-      }
-     ]
-    },
-    {
-     "key": "culinary-arts",
-     "item": "Q47533",
-     "names": {
-      "en": "Culinary arts",
-      "it": "Arti culinarie",
-      "es": "Artes culinarias",
-      "fr": "Arts culinaires",
-      "de": "Kochkunst",
-      "pt": "Artes culinárias"
-     },
-     "definition": {
-      "en": "Food, cooking, wine and the culture of the table."
-     }
-    }
-   ]
-  },
-  {
-   "key": "humanities",
-   "item": "Q47803",
-   "names": {
-    "en": "Humanities",
-    "it": "Discipline umanistiche",
-    "es": "Humanidades",
-    "fr": "Sciences humaines",
-    "de": "Geisteswissenschaften",
-    "pt": "Humanidades"
-   },
-   "definition": {
-    "en": "The study of human culture and thought, following OECD Fields of Science group 6: history, languages and literature, philosophy, theology, the study of the arts."
-   },
-   "children": [
-    {
-     "key": "history",
-     "item": "Q47804",
-     "names": {
-      "en": "History",
-      "it": "Storia",
-      "es": "Historia",
-      "fr": "Histoire",
-      "de": "Geschichte",
-      "pt": "História"
-     },
-     "definition": {
-      "en": "The study of the human past and historical works, by period."
-     },
-     "children": [
-      {
-       "key": "ancient-history",
-       "item": "Q47805",
-       "names": {
-        "en": "Ancient history",
-        "it": "Storia antica",
-        "es": "Historia antigua",
-        "fr": "Histoire antique",
-        "de": "Alte Geschichte",
-        "pt": "História antiga"
-       },
-       "definition": {
-        "en": "From the beginnings of writing to the end of Antiquity."
-       }
-      },
-      {
-       "key": "medieval-history",
-       "item": "Q47958",
-       "names": {
-        "en": "Medieval history",
-        "it": "Storia medievale",
-        "es": "Historia medieval",
-        "fr": "Histoire médiévale",
-        "de": "Geschichte des Mittelalters",
-        "pt": "História medieval"
-       },
-       "definition": {
-        "en": "The Middle Ages, about 500 to 1500."
-       }
-      },
-      {
-       "key": "modern-history",
-       "item": "Q47807",
-       "names": {
-        "en": "Modern history",
-        "it": "Storia moderna",
-        "es": "Historia moderna",
-        "fr": "Histoire moderne",
-        "de": "Geschichte der Neuzeit",
-        "pt": "História moderna"
-       },
-       "definition": {
-        "en": "About 1500 to the end of the eighteenth century."
-       }
-      },
-      {
-       "key": "contemporary-history",
-       "item": "Q47808",
-       "names": {
-        "en": "Contemporary history",
-        "it": "Storia contemporanea",
-        "es": "Historia contemporánea",
-        "fr": "Histoire contemporaine",
-        "de": "Zeitgeschichte",
-        "pt": "História contemporânea"
-       },
-       "definition": {
-        "en": "From the end of the eighteenth century to the present."
-       }
-      },
-      {
-       "key": "church-history",
-       "item": "Q48143",
-       "names": {
-        "en": "Church history",
-        "it": "Storia della Chiesa",
-        "es": "Historia de la Iglesia",
-        "fr": "Histoire de l'Église",
-        "de": "Kirchengeschichte",
-        "pt": "História da Igreja"
-       },
-       "definition": {
-        "en": "The history of the Church and of Christianity."
-       }
-      }
-     ]
-    },
-    {
-     "key": "archaeology",
-     "item": "Q47810",
-     "names": {
-      "en": "Archaeology",
-      "it": "Archeologia",
-      "es": "Arqueología",
-      "fr": "Archéologie",
-      "de": "Archäologie",
-      "pt": "Arqueologia"
-     },
-     "definition": {
-      "en": "The study of the human past through material remains."
-     }
-    },
-    {
-     "key": "linguistics",
-     "item": "Q47811",
-     "names": {
-      "en": "Linguistics",
-      "it": "Linguistica",
-      "es": "Lingüística",
-      "fr": "Linguistique",
-      "de": "Sprachwissenschaft",
-      "pt": "Linguística"
-     },
-     "definition": {
-      "en": "The scientific study of language and of particular languages."
-     }
-    },
-    {
-     "key": "literary-studies",
-     "item": "Q47960",
-     "names": {
-      "en": "Literary studies",
-      "it": "Critica letteraria",
-      "es": "Estudios literarios",
-      "fr": "Études littéraires",
-      "de": "Literaturwissenschaft",
-      "pt": "Estudos literários"
-     },
-     "definition": {
-      "en": "Literary theory, criticism and the history of literature. Literary works themselves belong under Literature."
-     }
-    },
-    {
-     "key": "philosophy",
-     "item": "Q47813",
-     "names": {
-      "en": "Philosophy",
-      "it": "Filosofia",
-      "es": "Filosofía",
-      "fr": "Philosophie",
-      "de": "Philosophie",
-      "pt": "Filosofia"
-     },
-     "definition": {
-      "en": "Philosophical works, thinkers and disciplines."
-     },
-     "children": [
-      {
-       "key": "metaphysics",
-       "item": "Q47814",
-       "names": {
-        "en": "Metaphysics",
-        "it": "Metafisica",
-        "es": "Metafísica",
-        "fr": "Métaphysique",
-        "de": "Metaphysik",
-        "pt": "Metafísica"
-       },
-       "definition": {
-        "en": "Being, causes, God as known by reason, the nature of reality."
-       }
-      },
-      {
-       "key": "epistemology",
-       "item": "Q47815",
-       "names": {
-        "en": "Epistemology",
-        "it": "Epistemologia",
-        "es": "Epistemología",
-        "fr": "Épistémologie",
-        "de": "Erkenntnistheorie",
-        "pt": "Epistemologia"
-       },
-       "definition": {
-        "en": "Knowledge, truth and certainty."
-       }
-      },
-      {
-       "key": "ethics",
-       "item": "Q47816",
-       "names": {
-        "en": "Ethics",
-        "it": "Etica",
-        "es": "Ética",
-        "fr": "Éthique",
-        "de": "Ethik",
-        "pt": "Ética"
-       },
-       "definition": {
-        "en": "Philosophical moral reflection: the good, virtue, duty, natural law."
-       },
-       "children": [
+      "children": [
         {
-         "key": "bioethics",
-         "item": "Q47817",
-         "names": {
-          "en": "Bioethics",
-          "it": "Bioetica",
-          "es": "Bioética",
-          "fr": "Bioéthique",
-          "de": "Bioethik",
-          "pt": "Bioética"
-         },
-         "definition": {
-          "en": "Ethical questions of life, medicine and biotechnology."
-         }
+          "key": "christianity",
+          "item": "Q159",
+          "names": {
+            "en": "Christianity",
+            "it": "Cristianesimo",
+            "es": "Cristianismo",
+            "fr": "Christianisme",
+            "de": "Christentum",
+            "pt": "Cristianismo"
+          },
+          "definition": {
+            "en": "The Christian faith as lived: churches, worship, saints, religious life."
+          },
+          "children": [
+            {
+              "key": "liturgy",
+              "item": "Q103",
+              "names": {
+                "en": "Liturgy",
+                "it": "Liturgia",
+                "es": "Liturgia",
+                "fr": "Liturgie",
+                "de": "Liturgie",
+                "pt": "Liturgia"
+              },
+              "definition": {
+                "en": "The public worship of the Church: Mass, sacraments, the liturgical year, the Liturgy of the Hours."
+              }
+            },
+            {
+              "key": "saints",
+              "item": "Q160",
+              "names": {
+                "en": "Saints",
+                "it": "Santi",
+                "es": "Santos",
+                "fr": "Saints",
+                "de": "Heilige",
+                "pt": "Santos"
+              },
+              "definition": {
+                "en": "Saints, blesseds and venerable servants of God, and their lives."
+              }
+            },
+            {
+              "key": "religious-orders",
+              "item": "Q161",
+              "names": {
+                "en": "Religious orders",
+                "it": "Ordini religiosi",
+                "es": "Órdenes religiosas",
+                "fr": "Ordres religieux",
+                "de": "Orden",
+                "pt": "Ordens religiosas"
+              },
+              "definition": {
+                "en": "Monastic orders, congregations and other forms of consecrated life."
+              }
+            },
+            {
+              "key": "sacred-art",
+              "item": "Q114",
+              "names": {
+                "en": "Sacred art",
+                "it": "Arte sacra",
+                "es": "Arte sacro",
+                "fr": "Art sacré",
+                "de": "Sakrale Kunst",
+                "pt": "Arte sacra"
+              },
+              "definition": {
+                "en": "Art made for worship and devotion, considered as religious expression."
+              }
+            },
+            {
+              "key": "popes",
+              "item": "Q162",
+              "names": {
+                "en": "Popes",
+                "it": "Papi",
+                "es": "Papas",
+                "fr": "Papes",
+                "de": "Päpste",
+                "pt": "Papas"
+              },
+              "definition": {
+                "en": "The Popes and the papacy."
+              }
+            },
+            {
+              "key": "christian-denominations",
+              "item": "Q163",
+              "names": {
+                "en": "Christian denominations",
+                "it": "Confessioni cristiane",
+                "es": "Confesiones cristianas",
+                "fr": "Confessions chrétiennes",
+                "de": "Christliche Konfessionen",
+                "pt": "Confissões cristãs"
+              },
+              "definition": {
+                "en": "Orthodox, Protestant and other Christian churches and communities."
+              }
+            }
+          ]
+        },
+        {
+          "key": "bible",
+          "item": "Q99",
+          "names": {
+            "en": "The Bible",
+            "it": "Bibbia",
+            "es": "Biblia",
+            "fr": "Bible",
+            "de": "Bibel",
+            "pt": "Bíblia"
+          },
+          "definition": {
+            "en": "The books of Sacred Scripture, their persons and stories as such."
+          }
+        },
+        {
+          "key": "judaism",
+          "item": "Q164",
+          "names": {
+            "en": "Judaism",
+            "it": "Ebraismo",
+            "es": "Judaísmo",
+            "fr": "Judaïsme",
+            "de": "Judentum",
+            "pt": "Judaísmo"
+          },
+          "definition": {
+            "en": "The Jewish religion and its traditions."
+          }
+        },
+        {
+          "key": "islam",
+          "item": "Q165",
+          "names": {
+            "en": "Islam",
+            "it": "Islam",
+            "es": "Islam",
+            "fr": "Islam",
+            "de": "Islam",
+            "pt": "Islã"
+          },
+          "definition": {
+            "en": "The Islamic religion and its traditions."
+          }
+        },
+        {
+          "key": "eastern-religions",
+          "item": "Q130",
+          "names": {
+            "en": "Eastern religions",
+            "it": "Religioni orientali",
+            "es": "Religiones orientales",
+            "fr": "Religions orientales",
+            "de": "Östliche Religionen",
+            "pt": "Religiões orientais"
+          },
+          "definition": {
+            "en": "Hinduism, Buddhism, Taoism, Confucianism, Shinto and other religions of Asia."
+          }
+        },
+        {
+          "key": "traditional-religions",
+          "item": "Q131",
+          "names": {
+            "en": "Traditional religions",
+            "it": "Religioni tradizionali",
+            "es": "Religiones tradicionales",
+            "fr": "Religions traditionnelles",
+            "de": "Traditionelle Religionen",
+            "pt": "Religiões tradicionais"
+          },
+          "definition": {
+            "en": "Indigenous and ancient religions, including the religions of Greece and Rome."
+          }
+        },
+        {
+          "key": "new-religious-movements",
+          "item": "Q166",
+          "names": {
+            "en": "New religious movements",
+            "it": "Nuovi movimenti religiosi",
+            "es": "Nuevos movimientos religiosos",
+            "fr": "Nouveaux mouvements religieux",
+            "de": "Neue religiöse Bewegungen",
+            "pt": "Novos movimentos religiosos"
+          },
+          "definition": {
+            "en": "Recent religious movements, esotericism and New Age."
+          }
         }
-       ]
-      },
-      {
-       "key": "logic",
-       "item": "Q47818",
-       "names": {
-        "en": "Logic",
-        "it": "Logica",
-        "es": "Lógica",
-        "fr": "Logique",
-        "de": "Logik",
-        "pt": "Lógica"
-       },
-       "definition": {
-        "en": "The study of valid reasoning and argument."
-       }
-      },
-      {
-       "key": "aesthetics",
-       "item": "Q47819",
-       "names": {
-        "en": "Aesthetics",
-        "it": "Estetica",
-        "es": "Estética",
-        "fr": "Esthétique",
-        "de": "Ästhetik",
-        "pt": "Estética"
-       },
-       "definition": {
-        "en": "Beauty, art and taste as philosophical questions."
-       }
-      },
-      {
-       "key": "political-philosophy",
-       "item": "Q47820",
-       "names": {
-        "en": "Political philosophy",
-        "it": "Filosofia politica",
-        "es": "Filosofía política",
-        "fr": "Philosophie politique",
-        "de": "Politische Philosophie",
-        "pt": "Filosofia política"
-       },
-       "definition": {
-        "en": "The common good, justice, authority and the state as philosophical questions."
-       }
-      }
-     ]
+      ]
     },
     {
-     "key": "theology",
-     "item": "Q47821",
-     "names": {
-      "en": "Theology",
-      "it": "Teologia",
-      "es": "Teología",
-      "fr": "Théologie",
-      "de": "Theologie",
-      "pt": "Teologia"
-     },
-     "definition": {
-      "en": "The study of God and of revelation in the light of faith, as an academic discipline. Religious life and practice belong under Religion."
-     },
-     "children": [
-      {
-       "key": "biblical-studies",
-       "item": "Q47822",
-       "names": {
-        "en": "Biblical studies",
-        "it": "Studi biblici",
-        "es": "Estudios bíblicos",
-        "fr": "Études bibliques",
-        "de": "Bibelwissenschaft",
-        "pt": "Estudos bíblicos"
-       },
-       "definition": {
-        "en": "Exegesis, interpretation and the history of the books of the Bible."
-       }
+      "key": "popular-culture",
+      "item": "Q167",
+      "names": {
+        "en": "Popular culture",
+        "it": "Cultura popolare",
+        "es": "Cultura popular",
+        "fr": "Culture populaire",
+        "de": "Populärkultur",
+        "pt": "Cultura popular"
       },
-      {
-       "key": "dogmatic-theology",
-       "item": "Q48144",
-       "names": {
-        "en": "Dogmatic theology",
-        "it": "Teologia dogmatica",
-        "es": "Teología dogmática",
-        "fr": "Théologie dogmatique",
-        "de": "Dogmatik",
-        "pt": "Teologia dogmática"
-       },
-       "definition": {
-        "en": "The doctrines of faith: Trinity, Christ, Church, sacraments, last things."
-       }
+      "definition": {
+        "en": "Everyday mass culture that is not itself an art form: sport, fashion, games and toys, fandom, internet culture."
       },
-      {
-       "key": "moral-theology",
-       "item": "Q47962",
-       "names": {
-        "en": "Moral theology",
-        "it": "Teologia morale",
-        "es": "Teología moral",
-        "fr": "Théologie morale",
-        "de": "Moraltheologie",
-        "pt": "Teologia moral"
-       },
-       "definition": {
-        "en": "Christian moral life in the light of faith, including Catholic social teaching."
-       }
-      },
-      {
-       "key": "patristics",
-       "item": "Q47825",
-       "names": {
-        "en": "Patristics",
-        "it": "Patristica",
-        "es": "Patrística",
-        "fr": "Patristique",
-        "de": "Patristik",
-        "pt": "Patrística"
-       },
-       "definition": {
-        "en": "The Fathers of the Church and their writings."
-       }
-      },
-      {
-       "key": "spiritual-theology",
-       "item": "Q48031",
-       "names": {
-        "en": "Spiritual theology",
-        "it": "Teologia spirituale",
-        "es": "Teología espiritual",
-        "fr": "Théologie spirituelle",
-        "de": "Spirituelle Theologie",
-        "pt": "Teologia espiritual"
-       },
-       "definition": {
-        "en": "Prayer, mysticism and the spiritual life."
-       }
-      }
-     ]
-    },
-    {
-     "key": "art-history",
-     "item": "Q47827",
-     "names": {
-      "en": "Art history",
-      "it": "Storia dell'arte",
-      "es": "Historia del arte",
-      "fr": "Histoire de l'art",
-      "de": "Kunstgeschichte",
-      "pt": "História da arte"
-     },
-     "definition": {
-      "en": "The study of the visual arts and architecture through history."
-     }
-    },
-    {
-     "key": "musicology",
-     "item": "Q47828",
-     "names": {
-      "en": "Musicology",
-      "it": "Musicologia",
-      "es": "Musicología",
-      "fr": "Musicologie",
-      "de": "Musikwissenschaft",
-      "pt": "Musicologia"
-     },
-     "definition": {
-      "en": "The study of music, its history and theory."
-     }
-    },
-    {
-     "key": "film-studies",
-     "item": "Q47964",
-     "names": {
-      "en": "Film studies",
-      "it": "Studi cinematografici",
-      "es": "Estudios cinematográficos",
-      "fr": "Études cinématographiques",
-      "de": "Filmwissenschaft",
-      "pt": "Estudos de cinema"
-     },
-     "definition": {
-      "en": "The study and criticism of film and other audiovisual media."
-     }
+      "children": [
+        {
+          "key": "sport",
+          "item": "Q168",
+          "names": {
+            "en": "Sport",
+            "it": "Sport",
+            "es": "Deporte",
+            "fr": "Sport",
+            "de": "Sport",
+            "pt": "Esporte"
+          },
+          "definition": {
+            "en": "Sports, athletes and competitions."
+          }
+        },
+        {
+          "key": "fashion",
+          "item": "Q169",
+          "names": {
+            "en": "Fashion",
+            "it": "Moda",
+            "es": "Moda",
+            "fr": "Mode",
+            "de": "Mode",
+            "pt": "Moda"
+          },
+          "definition": {
+            "en": "Clothing, style and the fashion industry."
+          }
+        },
+        {
+          "key": "toys-games",
+          "item": "Q132",
+          "names": {
+            "en": "Toys and games",
+            "it": "Giocattoli e giochi",
+            "es": "Juguetes y juegos",
+            "fr": "Jouets et jeux",
+            "de": "Spielzeug und Spiele",
+            "pt": "Brinquedos e jogos"
+          },
+          "definition": {
+            "en": "Toys, board and card games and other non-digital games."
+          }
+        },
+        {
+          "key": "fandom",
+          "item": "Q170",
+          "names": {
+            "en": "Fandom",
+            "it": "Fandom",
+            "es": "Fandom",
+            "fr": "Fandom",
+            "de": "Fankultur",
+            "pt": "Fandom"
+          },
+          "definition": {
+            "en": "Fan communities and their creative practices."
+          }
+        },
+        {
+          "key": "internet-culture",
+          "item": "Q171",
+          "names": {
+            "en": "Internet culture",
+            "it": "Cultura di Internet",
+            "es": "Cultura de Internet",
+            "fr": "Culture Internet",
+            "de": "Internetkultur",
+            "pt": "Cultura da internet"
+          },
+          "definition": {
+            "en": "Memes, online communities, influencers and social media phenomena."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "key": "social-sciences",
-   "item": "Q47830",
-   "names": {
-    "en": "Social sciences",
-    "it": "Scienze sociali",
-    "es": "Ciencias sociales",
-    "fr": "Sciences sociales",
-    "de": "Sozialwissenschaften",
-    "pt": "Ciências sociais"
-   },
-   "definition": {
-    "en": "The study of human behaviour and society, following OECD Fields of Science group 5."
-   },
-   "children": [
+  ],
+  "themes": [
     {
-     "key": "psychology",
-     "item": "Q47831",
-     "names": {
-      "en": "Psychology",
-      "it": "Psicologia",
-      "es": "Psicología",
-      "fr": "Psychologie",
-      "de": "Psychologie",
-      "pt": "Psicologia"
-     },
-     "definition": {
-      "en": "The study of the mind and behaviour."
-     }
-    },
-    {
-     "key": "economics",
-     "item": "Q47832",
-     "names": {
-      "en": "Economics",
-      "it": "Economia",
-      "es": "Economía",
-      "fr": "Économie",
-      "de": "Wirtschaftswissenschaft",
-      "pt": "Economia"
-     },
-     "definition": {
-      "en": "The study of production, exchange and use of goods, and of business."
-     }
-    },
-    {
-     "key": "education",
-     "item": "Q47833",
-     "names": {
-      "en": "Education",
-      "it": "Pedagogia",
-      "es": "Educación",
-      "fr": "Éducation",
-      "de": "Pädagogik",
-      "pt": "Educação"
-     },
-     "definition": {
-      "en": "Teaching, schooling and formation."
-     }
-    },
-    {
-     "key": "sociology",
-     "item": "Q47834",
-     "names": {
-      "en": "Sociology",
-      "it": "Sociologia",
-      "es": "Sociología",
-      "fr": "Sociologie",
-      "de": "Soziologie",
-      "pt": "Sociologia"
-     },
-     "definition": {
-      "en": "Society, social groups, family and social change."
-     }
-    },
-    {
-     "key": "anthropology",
-     "item": "Q47835",
-     "names": {
-      "en": "Anthropology",
-      "it": "Antropologia",
-      "es": "Antropología",
-      "fr": "Anthropologie",
-      "de": "Anthropologie",
-      "pt": "Antropologia"
-     },
-     "definition": {
-      "en": "Cultural and social anthropology: the comparative study of peoples and cultures."
-     }
-    },
-    {
-     "key": "law",
-     "item": "Q47836",
-     "names": {
-      "en": "Law",
-      "it": "Diritto",
-      "es": "Derecho",
-      "fr": "Droit",
-      "de": "Rechtswissenschaft",
-      "pt": "Direito"
-     },
-     "definition": {
-      "en": "Legal systems, laws and jurisprudence, including canon law."
-     }
-    },
-    {
-     "key": "political-science",
-     "item": "Q47837",
-     "names": {
-      "en": "Political science",
-      "it": "Scienze politiche",
-      "es": "Ciencia política",
-      "fr": "Science politique",
-      "de": "Politikwissenschaft",
-      "pt": "Ciência política"
-     },
-     "definition": {
-      "en": "Government, politics, international relations and public policy."
-     }
-    },
-    {
-     "key": "geography",
-     "item": "Q47838",
-     "names": {
-      "en": "Geography",
-      "it": "Geografia",
-      "es": "Geografía",
-      "fr": "Géographie",
-      "de": "Geographie",
-      "pt": "Geografia"
-     },
-     "definition": {
-      "en": "The study of places, peoples and their environments."
-     }
-    },
-    {
-     "key": "media-communication",
-     "item": "Q48092",
-     "names": {
-      "en": "Media and communication",
-      "it": "Scienze della comunicazione",
-      "es": "Ciencias de la comunicación",
-      "fr": "Sciences de l'information et de la communication",
-      "de": "Kommunikationswissenschaft",
-      "pt": "Comunicação social"
-     },
-     "definition": {
-      "en": "Journalism, mass media and social communication."
-     }
-    }
-   ]
-  },
-  {
-   "key": "natural-sciences",
-   "item": "Q13282",
-   "names": {
-    "en": "Natural sciences",
-    "it": "Scienze naturali",
-    "es": "Ciencias naturales",
-    "fr": "Sciences naturelles",
-    "de": "Naturwissenschaften",
-    "pt": "Ciências naturais"
-   },
-   "definition": {
-    "en": "The sciences of nature and of formal systems, following OECD Fields of Science group 1: mathematics, computer science, physics, astronomy, chemistry, earth and life sciences."
-   },
-   "children": [
-    {
-     "key": "mathematics",
-     "item": "Q47840",
-     "names": {
-      "en": "Mathematics",
-      "it": "Matematica",
-      "es": "Matemáticas",
-      "fr": "Mathématiques",
-      "de": "Mathematik",
-      "pt": "Matemática"
-     },
-     "definition": {
-      "en": "Number, quantity, structure, space and change."
-     }
-    },
-    {
-     "key": "computer-science",
-     "item": "Q47841",
-     "names": {
-      "en": "Computer science",
-      "it": "Informatica",
-      "es": "Informática",
-      "fr": "Informatique",
-      "de": "Informatik",
-      "pt": "Ciência da computação"
-     },
-     "definition": {
-      "en": "Computation, algorithms, software and information."
-     }
-    },
-    {
-     "key": "physics",
-     "item": "Q47842",
-     "names": {
-      "en": "Physics",
-      "it": "Fisica",
-      "es": "Física",
-      "fr": "Physique",
-      "de": "Physik",
-      "pt": "Física"
-     },
-     "definition": {
-      "en": "Matter, energy, forces and their laws."
-     }
-    },
-    {
-     "key": "astronomy",
-     "item": "Q47966",
-     "names": {
-      "en": "Astronomy",
-      "it": "Astronomia",
-      "es": "Astronomía",
-      "fr": "Astronomie",
-      "de": "Astronomie",
-      "pt": "Astronomia"
-     },
-     "definition": {
-      "en": "Celestial bodies and the universe, including cosmology."
-     }
-    },
-    {
-     "key": "chemistry",
-     "item": "Q47844",
-     "names": {
-      "en": "Chemistry",
-      "it": "Chimica",
-      "es": "Química",
-      "fr": "Chimie",
-      "de": "Chemie",
-      "pt": "Química"
-     },
-     "definition": {
-      "en": "The composition, structure and reactions of substances."
-     }
-    },
-    {
-     "key": "earth-sciences",
-     "item": "Q47845",
-     "names": {
-      "en": "Earth sciences",
-      "it": "Scienze della Terra",
-      "es": "Ciencias de la Tierra",
-      "fr": "Sciences de la Terre",
-      "de": "Geowissenschaften",
-      "pt": "Ciências da Terra"
-     },
-     "definition": {
-      "en": "The planet Earth and its environment."
-     },
-     "children": [
-      {
-       "key": "geology",
-       "item": "Q47846",
-       "names": {
-        "en": "Geology",
-        "it": "Geologia",
-        "es": "Geología",
-        "fr": "Géologie",
-        "de": "Geologie",
-        "pt": "Geologia"
-       },
-       "definition": {
-        "en": "Rocks, minerals and the history of the Earth."
-       }
+      "key": "theological-virtues",
+      "item": "Q48043",
+      "names": {
+        "en": "Theological virtues",
+        "it": "Virtù teologali",
+        "es": "Virtudes teologales",
+        "fr": "Vertus théologales",
+        "de": "Göttliche Tugenden",
+        "pt": "Virtudes teologais"
       },
-      {
-       "key": "meteorology",
-       "item": "Q48375",
-       "names": {
-        "en": "Meteorology and climatology",
-        "it": "Meteorologia e climatologia",
-        "es": "Meteorología y climatología",
-        "fr": "Météorologie et climatologie",
-        "de": "Meteorologie und Klimatologie",
-        "pt": "Meteorologia e climatologia"
-       },
-       "definition": {
-        "en": "Weather and climate."
-       }
+      "definition": {
+        "en": "The virtues given by God that unite us to him: faith, hope and charity (CCC 1812–1829)."
       },
-      {
-       "key": "environmental-science",
-       "item": "Q47848",
-       "names": {
-        "en": "Environmental science",
-        "it": "Scienze ambientali",
-        "es": "Ciencias ambientales",
-        "fr": "Sciences de l'environnement",
-        "de": "Umweltwissenschaften",
-        "pt": "Ciências ambientais"
-       },
-       "definition": {
-        "en": "The natural environment and human impact on it."
-       }
-      }
-     ]
+      "children": [
+        {
+          "key": "faith",
+          "item": "Q47888",
+          "names": {
+            "en": "Faith",
+            "it": "Fede",
+            "es": "Fe",
+            "fr": "Foi",
+            "de": "Glaube",
+            "pt": "Fé"
+          },
+          "definition": {
+            "en": "Believing God and all he has revealed; trust and fidelity in him, doubt and the search for faith."
+          }
+        },
+        {
+          "key": "hope",
+          "item": "Q47889",
+          "names": {
+            "en": "Hope",
+            "it": "Speranza",
+            "es": "Esperanza",
+            "fr": "Espérance",
+            "de": "Hoffnung",
+            "pt": "Esperança"
+          },
+          "definition": {
+            "en": "Desiring eternal life and trusting in God's promises against despair."
+          }
+        },
+        {
+          "key": "charity",
+          "item": "Q47890",
+          "names": {
+            "en": "Charity",
+            "it": "Carità",
+            "es": "Caridad",
+            "fr": "Charité",
+            "de": "Liebe",
+            "pt": "Caridade"
+          },
+          "definition": {
+            "en": "Love of God above all and of neighbour as oneself; self-giving love, love of enemies."
+          }
+        }
+      ]
     },
     {
-     "key": "biology",
-     "item": "Q47849",
-     "names": {
-      "en": "Biology",
-      "it": "Biologia",
-      "es": "Biología",
-      "fr": "Biologie",
-      "de": "Biologie",
-      "pt": "Biologia"
-     },
-     "definition": {
-      "en": "Living organisms and life processes."
-     },
-     "children": [
-      {
-       "key": "botany",
-       "item": "Q47850",
-       "names": {
-        "en": "Botany",
-        "it": "Botanica",
-        "es": "Botánica",
-        "fr": "Botanique",
-        "de": "Botanik",
-        "pt": "Botânica"
-       },
-       "definition": {
-        "en": "Plants."
-       }
+      "key": "cardinal-virtues",
+      "item": "Q48044",
+      "names": {
+        "en": "Cardinal virtues",
+        "it": "Virtù cardinali",
+        "es": "Virtudes cardinales",
+        "fr": "Vertus cardinales",
+        "de": "Kardinaltugenden",
+        "pt": "Virtudes cardeais"
       },
-      {
-       "key": "zoology",
-       "item": "Q47851",
-       "names": {
-        "en": "Zoology",
-        "it": "Zoologia",
-        "es": "Zoología",
-        "fr": "Zoologie",
-        "de": "Zoologie",
-        "pt": "Zoologia"
-       },
-       "definition": {
-        "en": "Animals."
-       }
+      "definition": {
+        "en": "The human virtues on which moral life hinges: prudence, justice, fortitude, temperance (CCC 1805–1809)."
       },
-      {
-       "key": "genetics",
-       "item": "Q47852",
-       "names": {
-        "en": "Genetics",
-        "it": "Genetica",
-        "es": "Genética",
-        "fr": "Génétique",
-        "de": "Genetik",
-        "pt": "Genética"
-       },
-       "definition": {
-        "en": "Genes, heredity and variation."
-       }
+      "children": [
+        {
+          "key": "prudence",
+          "item": "Q48382",
+          "names": {
+            "en": "Prudence",
+            "it": "Prudenza",
+            "es": "Prudencia",
+            "fr": "Prudence",
+            "de": "Klugheit",
+            "pt": "Prudência"
+          },
+          "definition": {
+            "en": "Practical wisdom: discerning the true good and the right means."
+          }
+        },
+        {
+          "key": "justice",
+          "item": "Q47893",
+          "names": {
+            "en": "Justice",
+            "it": "Giustizia",
+            "es": "Justicia",
+            "fr": "Justice",
+            "de": "Gerechtigkeit",
+            "pt": "Justiça"
+          },
+          "definition": {
+            "en": "Giving God and neighbour their due; fairness, rights, the struggle against injustice."
+          }
+        },
+        {
+          "key": "fortitude",
+          "item": "Q48210",
+          "names": {
+            "en": "Fortitude",
+            "it": "Fortezza",
+            "es": "Fortaleza",
+            "fr": "Force",
+            "de": "Tapferkeit",
+            "pt": "Fortaleza"
+          },
+          "definition": {
+            "en": "Courage and constancy in doing good, facing fear, trial and persecution."
+          }
+        },
+        {
+          "key": "temperance",
+          "item": "Q48383",
+          "names": {
+            "en": "Temperance",
+            "it": "Temperanza",
+            "es": "Templanza",
+            "fr": "Tempérance",
+            "de": "Mäßigung",
+            "pt": "Temperança"
+          },
+          "definition": {
+            "en": "Mastery of desires and appetites; chastity, sobriety, self-control."
+          }
+        }
+      ]
+    },
+    {
+      "key": "sin-grace-salvation",
+      "item": "Q48384",
+      "names": {
+        "en": "Sin, grace and salvation",
+        "it": "Peccato, grazia e salvezza",
+        "es": "Pecado, gracia y salvación",
+        "fr": "Péché, grâce et salut",
+        "de": "Sünde, Gnade und Erlösung",
+        "pt": "Pecado, graça e salvação"
       },
-      {
-       "key": "ecology",
-       "item": "Q47853",
-       "names": {
-        "en": "Ecology",
-        "it": "Ecologia",
-        "es": "Ecología",
-        "fr": "Écologie",
-        "de": "Ökologie",
-        "pt": "Ecologia"
-       },
-       "definition": {
-        "en": "Relations of organisms with each other and their environment."
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "engineering-technology",
-   "item": "Q48376",
-   "names": {
-    "en": "Engineering and technology",
-    "it": "Ingegneria e tecnologia",
-    "es": "Ingeniería y tecnología",
-    "fr": "Ingénierie et technologie",
-    "de": "Ingenieurwissenschaften und Technik",
-    "pt": "Engenharia e tecnologia"
-   },
-   "definition": {
-    "en": "The design and making of structures, machines, systems and materials, following OECD Fields of Science group 2."
-   },
-   "children": [
-    {
-     "key": "civil-engineering",
-     "item": "Q47855",
-     "names": {
-      "en": "Civil engineering",
-      "it": "Ingegneria civile",
-      "es": "Ingeniería civil",
-      "fr": "Génie civil",
-      "de": "Bauingenieurwesen",
-      "pt": "Engenharia civil"
-     },
-     "definition": {
-      "en": "Structures, construction, transport infrastructure."
-     }
-    },
-    {
-     "key": "mechanical-engineering",
-     "item": "Q47856",
-     "names": {
-      "en": "Mechanical engineering",
-      "it": "Ingegneria meccanica",
-      "es": "Ingeniería mecánica",
-      "fr": "Génie mécanique",
-      "de": "Maschinenbau",
-      "pt": "Engenharia mecânica"
-     },
-     "definition": {
-      "en": "Machines, engines and mechanical systems."
-     }
-    },
-    {
-     "key": "electrical-engineering",
-     "item": "Q48150",
-     "names": {
-      "en": "Electrical and electronic engineering",
-      "it": "Ingegneria elettrica ed elettronica",
-      "es": "Ingeniería eléctrica y electrónica",
-      "fr": "Génie électrique et électronique",
-      "de": "Elektrotechnik",
-      "pt": "Engenharia elétrica e eletrônica"
-     },
-     "definition": {
-      "en": "Electricity, electronics and telecommunications."
-     }
-    },
-    {
-     "key": "information-technology",
-     "item": "Q47858",
-     "names": {
-      "en": "Information technology",
-      "it": "Tecnologie dell'informazione",
-      "es": "Tecnologías de la información",
-      "fr": "Technologies de l'information",
-      "de": "Informationstechnik",
-      "pt": "Tecnologia da informação"
-     },
-     "definition": {
-      "en": "Computers, networks, the internet and software as technology in use."
-     }
-    },
-    {
-     "key": "aerospace-engineering",
-     "item": "Q47859",
-     "names": {
-      "en": "Aerospace engineering",
-      "it": "Ingegneria aerospaziale",
-      "es": "Ingeniería aeroespacial",
-      "fr": "Génie aérospatial",
-      "de": "Luft- und Raumfahrttechnik",
-      "pt": "Engenharia aeroespacial"
-     },
-     "definition": {
-      "en": "Aircraft and spacecraft."
-     }
-    },
-    {
-     "key": "biotechnology",
-     "item": "Q47860",
-     "names": {
-      "en": "Biotechnology",
-      "it": "Biotecnologie",
-      "es": "Biotecnología",
-      "fr": "Biotechnologie",
-      "de": "Biotechnologie",
-      "pt": "Biotecnologia"
-     },
-     "definition": {
-      "en": "Technology using living organisms, including genetic engineering."
-     }
-    }
-   ]
-  },
-  {
-   "key": "medical-health-sciences",
-   "item": "Q48377",
-   "names": {
-    "en": "Medical and health sciences",
-    "it": "Scienze mediche e della salute",
-    "es": "Ciencias médicas y de la salud",
-    "fr": "Sciences médicales et de la santé",
-    "de": "Medizin- und Gesundheitswissenschaften",
-    "pt": "Ciências médicas e da saúde"
-   },
-   "definition": {
-    "en": "Human health and its care, following OECD Fields of Science group 3."
-   },
-   "children": [
-    {
-     "key": "medicine",
-     "item": "Q47862",
-     "names": {
-      "en": "Medicine",
-      "it": "Medicina",
-      "es": "Medicina",
-      "fr": "Médecine",
-      "de": "Medizin",
-      "pt": "Medicina"
-     },
-     "definition": {
-      "en": "The diagnosis, treatment and prevention of disease."
-     }
-    },
-    {
-     "key": "nursing",
-     "item": "Q47863",
-     "names": {
-      "en": "Nursing",
-      "it": "Infermieristica",
-      "es": "Enfermería",
-      "fr": "Soins infirmiers",
-      "de": "Krankenpflege",
-      "pt": "Enfermagem"
-     },
-     "definition": {
-      "en": "The care of the sick."
-     }
-    },
-    {
-     "key": "public-health",
-     "item": "Q47864",
-     "names": {
-      "en": "Public health",
-      "it": "Sanità pubblica",
-      "es": "Salud pública",
-      "fr": "Santé publique",
-      "de": "Öffentliche Gesundheit",
-      "pt": "Saúde pública"
-     },
-     "definition": {
-      "en": "The health of populations: epidemics, prevention, health systems."
-     }
-    },
-    {
-     "key": "pharmacology",
-     "item": "Q47865",
-     "names": {
-      "en": "Pharmacology",
-      "it": "Farmacologia",
-      "es": "Farmacología",
-      "fr": "Pharmacologie",
-      "de": "Pharmakologie",
-      "pt": "Farmacologia"
-     },
-     "definition": {
-      "en": "Drugs and their effects."
-     }
-    }
-   ]
-  },
-  {
-   "key": "religion",
-   "item": "Q47866",
-   "names": {
-    "en": "Religion",
-    "it": "Religione",
-    "es": "Religión",
-    "fr": "Religion",
-    "de": "Religion",
-    "pt": "Religião"
-   },
-   "definition": {
-    "en": "Religious traditions and their life, worship, persons and art as expressions of culture. Theology as an academic discipline belongs under Humanities."
-   },
-   "children": [
-    {
-     "key": "christianity",
-     "item": "Q47867",
-     "names": {
-      "en": "Christianity",
-      "it": "Cristianesimo",
-      "es": "Cristianismo",
-      "fr": "Christianisme",
-      "de": "Christentum",
-      "pt": "Cristianismo"
-     },
-     "definition": {
-      "en": "The Christian faith as lived: churches, worship, saints, religious life."
-     },
-     "children": [
-      {
-       "key": "liturgy",
-       "item": "Q48037",
-       "names": {
-        "en": "Liturgy",
-        "it": "Liturgia",
-        "es": "Liturgia",
-        "fr": "Liturgie",
-        "de": "Liturgie",
-        "pt": "Liturgia"
-       },
-       "definition": {
-        "en": "The public worship of the Church: Mass, sacraments, the liturgical year, the Liturgy of the Hours."
-       }
+      "definition": {
+        "en": "The drama of sin and of God's saving grace: fall, temptation, conversion, forgiveness, redemption."
       },
-      {
-       "key": "saints",
-       "item": "Q47869",
-       "names": {
-        "en": "Saints",
-        "it": "Santi",
-        "es": "Santos",
-        "fr": "Saints",
-        "de": "Heilige",
-        "pt": "Santos"
-       },
-       "definition": {
-        "en": "Saints, blesseds and venerable servants of God, and their lives."
-       }
+      "children": [
+        {
+          "key": "sin",
+          "item": "Q47897",
+          "names": {
+            "en": "Sin",
+            "it": "Peccato",
+            "es": "Pecado",
+            "fr": "Péché",
+            "de": "Sünde",
+            "pt": "Pecado"
+          },
+          "definition": {
+            "en": "Evil chosen against God and neighbour, its roots and consequences."
+          }
+        },
+        {
+          "key": "temptation",
+          "item": "Q48385",
+          "names": {
+            "en": "Temptation",
+            "it": "Tentazione",
+            "es": "Tentación",
+            "fr": "Tentation",
+            "de": "Versuchung",
+            "pt": "Tentação"
+          },
+          "definition": {
+            "en": "Enticement to evil and the struggle to resist it."
+          }
+        },
+        {
+          "key": "repentance",
+          "item": "Q47899",
+          "names": {
+            "en": "Repentance",
+            "it": "Pentimento",
+            "es": "Arrepentimiento",
+            "fr": "Repentir",
+            "de": "Reue",
+            "pt": "Arrependimento"
+          },
+          "definition": {
+            "en": "Sorrow for sin and the resolve to amend one's life."
+          }
+        },
+        {
+          "key": "conversion",
+          "item": "Q48386",
+          "names": {
+            "en": "Conversion",
+            "it": "Conversione",
+            "es": "Conversión",
+            "fr": "Conversion",
+            "de": "Bekehrung",
+            "pt": "Conversão"
+          },
+          "definition": {
+            "en": "Turning one's whole life back to God; a change of heart."
+          }
+        },
+        {
+          "key": "forgiveness",
+          "item": "Q48387",
+          "names": {
+            "en": "Forgiveness",
+            "it": "Perdono",
+            "es": "Perdón",
+            "fr": "Pardon",
+            "de": "Vergebung",
+            "pt": "Perdão"
+          },
+          "definition": {
+            "en": "Pardoning others and being pardoned; reconciliation after offence."
+          }
+        },
+        {
+          "key": "mercy",
+          "item": "Q48388",
+          "names": {
+            "en": "Mercy",
+            "it": "Misericordia",
+            "es": "Misericordia",
+            "fr": "Miséricorde",
+            "de": "Barmherzigkeit",
+            "pt": "Misericórdia"
+          },
+          "definition": {
+            "en": "Compassion that goes beyond justice, God's and ours; works of mercy."
+          }
+        },
+        {
+          "key": "redemption",
+          "item": "Q48217",
+          "names": {
+            "en": "Redemption",
+            "it": "Redenzione",
+            "es": "Redención",
+            "fr": "Rédemption",
+            "de": "Erlösung",
+            "pt": "Redenção"
+          },
+          "definition": {
+            "en": "Being bought back from sin and death; a life redeemed."
+          }
+        },
+        {
+          "key": "grace",
+          "item": "Q48389",
+          "names": {
+            "en": "Grace",
+            "it": "Grazia",
+            "es": "Gracia",
+            "fr": "Grâce",
+            "de": "Gnade",
+            "pt": "Graça"
+          },
+          "definition": {
+            "en": "God's free and undeserved gift that heals and sanctifies."
+          }
+        },
+        {
+          "key": "sacrifice",
+          "item": "Q47905",
+          "names": {
+            "en": "Sacrifice",
+            "it": "Sacrificio",
+            "es": "Sacrificio",
+            "fr": "Sacrifice",
+            "de": "Opfer",
+            "pt": "Sacrifício"
+          },
+          "definition": {
+            "en": "Giving one's life or goods for others or for God; self-sacrificial love."
+          }
+        }
+      ]
+    },
+    {
+      "key": "human-person",
+      "item": "Q48390",
+      "names": {
+        "en": "The human person",
+        "it": "La persona umana",
+        "es": "La persona humana",
+        "fr": "La personne humaine",
+        "de": "Die menschliche Person",
+        "pt": "A pessoa humana"
       },
-      {
-       "key": "religious-orders",
-       "item": "Q47870",
-       "names": {
-        "en": "Religious orders",
-        "it": "Ordini religiosi",
-        "es": "Órdenes religiosas",
-        "fr": "Ordres religieux",
-        "de": "Orden",
-        "pt": "Ordens religiosas"
-       },
-       "definition": {
-        "en": "Monastic orders, congregations and other forms of consecrated life."
-       }
+      "definition": {
+        "en": "The dignity and destiny of the human being created in God's image (CCC 1700–1876)."
       },
-      {
-       "key": "sacred-art",
-       "item": "Q48204",
-       "names": {
-        "en": "Sacred art",
-        "it": "Arte sacra",
-        "es": "Arte sacro",
-        "fr": "Art sacré",
-        "de": "Sakrale Kunst",
-        "pt": "Arte sacra"
-       },
-       "definition": {
-        "en": "Art made for worship and devotion, considered as religious expression."
-       }
+      "children": [
+        {
+          "key": "conscience",
+          "item": "Q48056",
+          "names": {
+            "en": "Conscience",
+            "it": "Coscienza",
+            "es": "Conciencia",
+            "fr": "Conscience",
+            "de": "Gewissen",
+            "pt": "Consciência"
+          },
+          "definition": {
+            "en": "The inner voice judging good and evil; its formation and fidelity to it."
+          }
+        },
+        {
+          "key": "freedom",
+          "item": "Q47992",
+          "names": {
+            "en": "Freedom",
+            "it": "Libertà",
+            "es": "Libertad",
+            "fr": "Liberté",
+            "de": "Freiheit",
+            "pt": "Liberdade"
+          },
+          "definition": {
+            "en": "Free will, responsibility and true freedom for the good."
+          }
+        },
+        {
+          "key": "human-dignity",
+          "item": "Q48391",
+          "names": {
+            "en": "Human dignity",
+            "it": "Dignità umana",
+            "es": "Dignidad humana",
+            "fr": "Dignité humaine",
+            "de": "Menschenwürde",
+            "pt": "Dignidade humana"
+          },
+          "definition": {
+            "en": "The worth of every person from conception to natural death."
+          }
+        },
+        {
+          "key": "suffering",
+          "item": "Q47910",
+          "names": {
+            "en": "Suffering",
+            "it": "Sofferenza",
+            "es": "Sufrimiento",
+            "fr": "Souffrance",
+            "de": "Leiden",
+            "pt": "Sofrimento"
+          },
+          "definition": {
+            "en": "Pain, illness, loss and the meaning of suffering."
+          }
+        },
+        {
+          "key": "death",
+          "item": "Q47911",
+          "names": {
+            "en": "Death",
+            "it": "Morte",
+            "es": "Muerte",
+            "fr": "Mort",
+            "de": "Tod",
+            "pt": "Morte"
+          },
+          "definition": {
+            "en": "Mortality, dying and facing death."
+          }
+        },
+        {
+          "key": "eternal-life",
+          "item": "Q48392",
+          "names": {
+            "en": "Eternal life",
+            "it": "Vita eterna",
+            "es": "Vida eterna",
+            "fr": "Vie éternelle",
+            "de": "Ewiges Leben",
+            "pt": "Vida eterna"
+          },
+          "definition": {
+            "en": "The last things: judgment, heaven, hell, purgatory, the resurrection of the body."
+          }
+        },
+        {
+          "key": "vocation",
+          "item": "Q48393",
+          "names": {
+            "en": "Vocation",
+            "it": "Vocazione",
+            "es": "Vocación",
+            "fr": "Vocation",
+            "de": "Berufung",
+            "pt": "Vocação"
+          },
+          "definition": {
+            "en": "God's call to each person and its discernment."
+          }
+        }
+      ]
+    },
+    {
+      "key": "communion-society",
+      "item": "Q48394",
+      "names": {
+        "en": "Communion and society",
+        "it": "Comunione e società",
+        "es": "Comunión y sociedad",
+        "fr": "Communion et société",
+        "de": "Gemeinschaft und Gesellschaft",
+        "pt": "Comunhão e sociedade"
       },
-      {
-       "key": "popes",
-       "item": "Q47872",
-       "names": {
-        "en": "Popes",
-        "it": "Papi",
-        "es": "Papas",
-        "fr": "Papes",
-        "de": "Päpste",
-        "pt": "Papas"
-       },
-       "definition": {
-        "en": "The Popes and the papacy."
-       }
+      "definition": {
+        "en": "Life with others: family, marriage, friendship, community, work, peace and creation."
       },
-      {
-       "key": "christian-denominations",
-       "item": "Q47873",
-       "names": {
-        "en": "Christian denominations",
-        "it": "Confessioni cristiane",
-        "es": "Confesiones cristianas",
-        "fr": "Confessions chrétiennes",
-        "de": "Christliche Konfessionen",
-        "pt": "Confissões cristãs"
-       },
-       "definition": {
-        "en": "Orthodox, Protestant and other Christian churches and communities."
-       }
-      }
-     ]
+      "children": [
+        {
+          "key": "family",
+          "item": "Q47915",
+          "names": {
+            "en": "Family",
+            "it": "Famiglia",
+            "es": "Familia",
+            "fr": "Famille",
+            "de": "Familie",
+            "pt": "Família"
+          },
+          "definition": {
+            "en": "Parents and children, family bonds and their trials."
+          }
+        },
+        {
+          "key": "marriage",
+          "item": "Q47997",
+          "names": {
+            "en": "Marriage",
+            "it": "Matrimonio",
+            "es": "Matrimonio",
+            "fr": "Mariage",
+            "de": "Ehe",
+            "pt": "Matrimônio"
+          },
+          "definition": {
+            "en": "The covenant of man and woman, fidelity and conjugal love."
+          }
+        },
+        {
+          "key": "friendship",
+          "item": "Q47917",
+          "names": {
+            "en": "Friendship",
+            "it": "Amicizia",
+            "es": "Amistad",
+            "fr": "Amitié",
+            "de": "Freundschaft",
+            "pt": "Amizade"
+          },
+          "definition": {
+            "en": "Bonds of friendship, loyalty and companionship."
+          }
+        },
+        {
+          "key": "community",
+          "item": "Q47918",
+          "names": {
+            "en": "Community",
+            "it": "Comunità",
+            "es": "Comunidad",
+            "fr": "Communauté",
+            "de": "Gemeinschaft",
+            "pt": "Comunidade"
+          },
+          "definition": {
+            "en": "Belonging, solidarity and the common good of a group or people."
+          }
+        },
+        {
+          "key": "work",
+          "item": "Q47919",
+          "names": {
+            "en": "Work",
+            "it": "Lavoro",
+            "es": "Trabajo",
+            "fr": "Travail",
+            "de": "Arbeit",
+            "pt": "Trabalho"
+          },
+          "definition": {
+            "en": "Human labour, its dignity and its meaning."
+          }
+        },
+        {
+          "key": "peace",
+          "item": "Q47920",
+          "names": {
+            "en": "Peace",
+            "it": "Pace",
+            "es": "Paz",
+            "fr": "Paix",
+            "de": "Frieden",
+            "pt": "Paz"
+          },
+          "definition": {
+            "en": "Peace and war, violence and nonviolence, reconciliation between peoples."
+          }
+        },
+        {
+          "key": "creation",
+          "item": "Q48395",
+          "names": {
+            "en": "Care for creation",
+            "it": "Custodia del creato",
+            "es": "Cuidado de la creación",
+            "fr": "Sauvegarde de la création",
+            "de": "Bewahrung der Schöpfung",
+            "pt": "Cuidado da criação"
+          },
+          "definition": {
+            "en": "Nature as God's gift and the human responsibility for it."
+          }
+        }
+      ]
     },
     {
-     "key": "bible",
-     "item": "Q47973",
-     "names": {
-      "en": "The Bible",
-      "it": "Bibbia",
-      "es": "Biblia",
-      "fr": "Bible",
-      "de": "Bibel",
-      "pt": "Bíblia"
-     },
-     "definition": {
-      "en": "The books of Sacred Scripture, their persons and stories as such."
-     }
-    },
-    {
-     "key": "judaism",
-     "item": "Q47875",
-     "names": {
-      "en": "Judaism",
-      "it": "Ebraismo",
-      "es": "Judaísmo",
-      "fr": "Judaïsme",
-      "de": "Judentum",
-      "pt": "Judaísmo"
-     },
-     "definition": {
-      "en": "The Jewish religion and its traditions."
-     }
-    },
-    {
-     "key": "islam",
-     "item": "Q47876",
-     "names": {
-      "en": "Islam",
-      "it": "Islam",
-      "es": "Islam",
-      "fr": "Islam",
-      "de": "Islam",
-      "pt": "Islã"
-     },
-     "definition": {
-      "en": "The Islamic religion and its traditions."
-     }
-    },
-    {
-     "key": "eastern-religions",
-     "item": "Q48378",
-     "names": {
-      "en": "Eastern religions",
-      "it": "Religioni orientali",
-      "es": "Religiones orientales",
-      "fr": "Religions orientales",
-      "de": "Östliche Religionen",
-      "pt": "Religiões orientais"
-     },
-     "definition": {
-      "en": "Hinduism, Buddhism, Taoism, Confucianism, Shinto and other religions of Asia."
-     }
-    },
-    {
-     "key": "traditional-religions",
-     "item": "Q48379",
-     "names": {
-      "en": "Traditional religions",
-      "it": "Religioni tradizionali",
-      "es": "Religiones tradicionales",
-      "fr": "Religions traditionnelles",
-      "de": "Traditionelle Religionen",
-      "pt": "Religiões tradicionais"
-     },
-     "definition": {
-      "en": "Indigenous and ancient religions, including the religions of Greece and Rome."
-     }
-    },
-    {
-     "key": "new-religious-movements",
-     "item": "Q47879",
-     "names": {
-      "en": "New religious movements",
-      "it": "Nuovi movimenti religiosi",
-      "es": "Nuevos movimientos religiosos",
-      "fr": "Nouveaux mouvements religieux",
-      "de": "Neue religiöse Bewegungen",
-      "pt": "Novos movimentos religiosos"
-     },
-     "definition": {
-      "en": "Recent religious movements, esotericism and New Age."
-     }
+      "key": "christ-church",
+      "item": "Q48396",
+      "names": {
+        "en": "Christ and the Church",
+        "it": "Cristo e la Chiesa",
+        "es": "Cristo y la Iglesia",
+        "fr": "Le Christ et l'Église",
+        "de": "Christus und die Kirche",
+        "pt": "Cristo e a Igreja"
+      },
+      "definition": {
+        "en": "The mysteries of Christ and the life of the Church as they appear in a work."
+      },
+      "children": [
+        {
+          "key": "incarnation",
+          "item": "Q48397",
+          "names": {
+            "en": "Incarnation",
+            "it": "Incarnazione",
+            "es": "Encarnación",
+            "fr": "Incarnation",
+            "de": "Menschwerdung",
+            "pt": "Encarnação"
+          },
+          "definition": {
+            "en": "God made man; Christmas and the hidden life of Jesus."
+          }
+        },
+        {
+          "key": "cross",
+          "item": "Q48398",
+          "names": {
+            "en": "The Cross",
+            "it": "La Croce",
+            "es": "La Cruz",
+            "fr": "La Croix",
+            "de": "Das Kreuz",
+            "pt": "A Cruz"
+          },
+          "definition": {
+            "en": "The Passion and death of Christ; carrying one's cross."
+          }
+        },
+        {
+          "key": "resurrection",
+          "item": "Q47925",
+          "names": {
+            "en": "Resurrection",
+            "it": "Risurrezione",
+            "es": "Resurrección",
+            "fr": "Résurrection",
+            "de": "Auferstehung",
+            "pt": "Ressurreição"
+          },
+          "definition": {
+            "en": "The Resurrection of Christ and new life over death."
+          }
+        },
+        {
+          "key": "eucharist",
+          "item": "Q47926",
+          "names": {
+            "en": "Eucharist",
+            "it": "Eucaristia",
+            "es": "Eucaristía",
+            "fr": "Eucharistie",
+            "de": "Eucharistie",
+            "pt": "Eucaristia"
+          },
+          "definition": {
+            "en": "The Mass, Holy Communion and Eucharistic devotion."
+          }
+        },
+        {
+          "key": "mary",
+          "item": "Q48002",
+          "names": {
+            "en": "Mary",
+            "it": "Maria",
+            "es": "María",
+            "fr": "Marie",
+            "de": "Maria",
+            "pt": "Maria"
+          },
+          "definition": {
+            "en": "The Virgin Mary, Mother of God, and Marian devotion."
+          }
+        },
+        {
+          "key": "holiness",
+          "item": "Q47928",
+          "names": {
+            "en": "Holiness",
+            "it": "Santità",
+            "es": "Santidad",
+            "fr": "Sainteté",
+            "de": "Heiligkeit",
+            "pt": "Santidade"
+          },
+          "definition": {
+            "en": "The call to be holy; the witness of saints and martyrs."
+          }
+        },
+        {
+          "key": "prayer",
+          "item": "Q47929",
+          "names": {
+            "en": "Prayer",
+            "it": "Preghiera",
+            "es": "Oración",
+            "fr": "Prière",
+            "de": "Gebet",
+            "pt": "Oração"
+          },
+          "definition": {
+            "en": "Speaking with God; prayer, contemplation and worship."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "key": "popular-culture",
-   "item": "Q47880",
-   "names": {
-    "en": "Popular culture",
-    "it": "Cultura popolare",
-    "es": "Cultura popular",
-    "fr": "Culture populaire",
-    "de": "Populärkultur",
-    "pt": "Cultura popular"
-   },
-   "definition": {
-    "en": "Everyday mass culture that is not itself an art form: sport, fashion, games and toys, fandom, internet culture."
-   },
-   "children": [
-    {
-     "key": "sport",
-     "item": "Q47881",
-     "names": {
-      "en": "Sport",
-      "it": "Sport",
-      "es": "Deporte",
-      "fr": "Sport",
-      "de": "Sport",
-      "pt": "Esporte"
-     },
-     "definition": {
-      "en": "Sports, athletes and competitions."
-     }
-    },
-    {
-     "key": "fashion",
-     "item": "Q47882",
-     "names": {
-      "en": "Fashion",
-      "it": "Moda",
-      "es": "Moda",
-      "fr": "Mode",
-      "de": "Mode",
-      "pt": "Moda"
-     },
-     "definition": {
-      "en": "Clothing, style and the fashion industry."
-     }
-    },
-    {
-     "key": "toys-games",
-     "item": "Q48380",
-     "names": {
-      "en": "Toys and games",
-      "it": "Giocattoli e giochi",
-      "es": "Juguetes y juegos",
-      "fr": "Jouets et jeux",
-      "de": "Spielzeug und Spiele",
-      "pt": "Brinquedos e jogos"
-     },
-     "definition": {
-      "en": "Toys, board and card games and other non-digital games."
-     }
-    },
-    {
-     "key": "fandom",
-     "item": "Q47884",
-     "names": {
-      "en": "Fandom",
-      "it": "Fandom",
-      "es": "Fandom",
-      "fr": "Fandom",
-      "de": "Fankultur",
-      "pt": "Fandom"
-     },
-     "definition": {
-      "en": "Fan communities and their creative practices."
-     }
-    },
-    {
-     "key": "internet-culture",
-     "item": "Q47885",
-     "names": {
-      "en": "Internet culture",
-      "it": "Cultura di Internet",
-      "es": "Cultura de Internet",
-      "fr": "Culture Internet",
-      "de": "Internetkultur",
-      "pt": "Cultura da internet"
-     },
-     "definition": {
-      "en": "Memes, online communities, influencers and social media phenomena."
-     }
-    }
-   ]
-  }
- ],
- "themes": [
-  {
-   "key": "theological-virtues",
-   "item": "Q48043",
-   "names": {
-    "en": "Theological virtues",
-    "it": "Virtù teologali",
-    "es": "Virtudes teologales",
-    "fr": "Vertus théologales",
-    "de": "Göttliche Tugenden",
-    "pt": "Virtudes teologais"
-   },
-   "definition": {
-    "en": "The virtues given by God that unite us to him: faith, hope and charity (CCC 1812–1829)."
-   },
-   "children": [
-    {
-     "key": "faith",
-     "item": "Q47888",
-     "names": {
-      "en": "Faith",
-      "it": "Fede",
-      "es": "Fe",
-      "fr": "Foi",
-      "de": "Glaube",
-      "pt": "Fé"
-     },
-     "definition": {
-      "en": "Believing God and all he has revealed; trust and fidelity in him, doubt and the search for faith."
-     }
-    },
-    {
-     "key": "hope",
-     "item": "Q47889",
-     "names": {
-      "en": "Hope",
-      "it": "Speranza",
-      "es": "Esperanza",
-      "fr": "Espérance",
-      "de": "Hoffnung",
-      "pt": "Esperança"
-     },
-     "definition": {
-      "en": "Desiring eternal life and trusting in God's promises against despair."
-     }
-    },
-    {
-     "key": "charity",
-     "item": "Q47890",
-     "names": {
-      "en": "Charity",
-      "it": "Carità",
-      "es": "Caridad",
-      "fr": "Charité",
-      "de": "Liebe",
-      "pt": "Caridade"
-     },
-     "definition": {
-      "en": "Love of God above all and of neighbour as oneself; self-giving love, love of enemies."
-     }
-    }
-   ]
-  },
-  {
-   "key": "cardinal-virtues",
-   "item": "Q48044",
-   "names": {
-    "en": "Cardinal virtues",
-    "it": "Virtù cardinali",
-    "es": "Virtudes cardinales",
-    "fr": "Vertus cardinales",
-    "de": "Kardinaltugenden",
-    "pt": "Virtudes cardeais"
-   },
-   "definition": {
-    "en": "The human virtues on which moral life hinges: prudence, justice, fortitude, temperance (CCC 1805–1809)."
-   },
-   "children": [
-    {
-     "key": "prudence",
-     "item": "Q48382",
-     "names": {
-      "en": "Prudence",
-      "it": "Prudenza",
-      "es": "Prudencia",
-      "fr": "Prudence",
-      "de": "Klugheit",
-      "pt": "Prudência"
-     },
-     "definition": {
-      "en": "Practical wisdom: discerning the true good and the right means."
-     }
-    },
-    {
-     "key": "justice",
-     "item": "Q47893",
-     "names": {
-      "en": "Justice",
-      "it": "Giustizia",
-      "es": "Justicia",
-      "fr": "Justice",
-      "de": "Gerechtigkeit",
-      "pt": "Justiça"
-     },
-     "definition": {
-      "en": "Giving God and neighbour their due; fairness, rights, the struggle against injustice."
-     }
-    },
-    {
-     "key": "fortitude",
-     "item": "Q48210",
-     "names": {
-      "en": "Fortitude",
-      "it": "Fortezza",
-      "es": "Fortaleza",
-      "fr": "Force",
-      "de": "Tapferkeit",
-      "pt": "Fortaleza"
-     },
-     "definition": {
-      "en": "Courage and constancy in doing good, facing fear, trial and persecution."
-     }
-    },
-    {
-     "key": "temperance",
-     "item": "Q48383",
-     "names": {
-      "en": "Temperance",
-      "it": "Temperanza",
-      "es": "Templanza",
-      "fr": "Tempérance",
-      "de": "Mäßigung",
-      "pt": "Temperança"
-     },
-     "definition": {
-      "en": "Mastery of desires and appetites; chastity, sobriety, self-control."
-     }
-    }
-   ]
-  },
-  {
-   "key": "sin-grace-salvation",
-   "item": "Q48384",
-   "names": {
-    "en": "Sin, grace and salvation",
-    "it": "Peccato, grazia e salvezza",
-    "es": "Pecado, gracia y salvación",
-    "fr": "Péché, grâce et salut",
-    "de": "Sünde, Gnade und Erlösung",
-    "pt": "Pecado, graça e salvação"
-   },
-   "definition": {
-    "en": "The drama of sin and of God's saving grace: fall, temptation, conversion, forgiveness, redemption."
-   },
-   "children": [
-    {
-     "key": "sin",
-     "item": "Q47897",
-     "names": {
-      "en": "Sin",
-      "it": "Peccato",
-      "es": "Pecado",
-      "fr": "Péché",
-      "de": "Sünde",
-      "pt": "Pecado"
-     },
-     "definition": {
-      "en": "Evil chosen against God and neighbour, its roots and consequences."
-     }
-    },
-    {
-     "key": "temptation",
-     "item": "Q48385",
-     "names": {
-      "en": "Temptation",
-      "it": "Tentazione",
-      "es": "Tentación",
-      "fr": "Tentation",
-      "de": "Versuchung",
-      "pt": "Tentação"
-     },
-     "definition": {
-      "en": "Enticement to evil and the struggle to resist it."
-     }
-    },
-    {
-     "key": "repentance",
-     "item": "Q47899",
-     "names": {
-      "en": "Repentance",
-      "it": "Pentimento",
-      "es": "Arrepentimiento",
-      "fr": "Repentir",
-      "de": "Reue",
-      "pt": "Arrependimento"
-     },
-     "definition": {
-      "en": "Sorrow for sin and the resolve to amend one's life."
-     }
-    },
-    {
-     "key": "conversion",
-     "item": "Q48386",
-     "names": {
-      "en": "Conversion",
-      "it": "Conversione",
-      "es": "Conversión",
-      "fr": "Conversion",
-      "de": "Bekehrung",
-      "pt": "Conversão"
-     },
-     "definition": {
-      "en": "Turning one's whole life back to God; a change of heart."
-     }
-    },
-    {
-     "key": "forgiveness",
-     "item": "Q48387",
-     "names": {
-      "en": "Forgiveness",
-      "it": "Perdono",
-      "es": "Perdón",
-      "fr": "Pardon",
-      "de": "Vergebung",
-      "pt": "Perdão"
-     },
-     "definition": {
-      "en": "Pardoning others and being pardoned; reconciliation after offence."
-     }
-    },
-    {
-     "key": "mercy",
-     "item": "Q48388",
-     "names": {
-      "en": "Mercy",
-      "it": "Misericordia",
-      "es": "Misericordia",
-      "fr": "Miséricorde",
-      "de": "Barmherzigkeit",
-      "pt": "Misericórdia"
-     },
-     "definition": {
-      "en": "Compassion that goes beyond justice, God's and ours; works of mercy."
-     }
-    },
-    {
-     "key": "redemption",
-     "item": "Q48217",
-     "names": {
-      "en": "Redemption",
-      "it": "Redenzione",
-      "es": "Redención",
-      "fr": "Rédemption",
-      "de": "Erlösung",
-      "pt": "Redenção"
-     },
-     "definition": {
-      "en": "Being bought back from sin and death; a life redeemed."
-     }
-    },
-    {
-     "key": "grace",
-     "item": "Q48389",
-     "names": {
-      "en": "Grace",
-      "it": "Grazia",
-      "es": "Gracia",
-      "fr": "Grâce",
-      "de": "Gnade",
-      "pt": "Graça"
-     },
-     "definition": {
-      "en": "God's free and undeserved gift that heals and sanctifies."
-     }
-    },
-    {
-     "key": "sacrifice",
-     "item": "Q47905",
-     "names": {
-      "en": "Sacrifice",
-      "it": "Sacrificio",
-      "es": "Sacrificio",
-      "fr": "Sacrifice",
-      "de": "Opfer",
-      "pt": "Sacrifício"
-     },
-     "definition": {
-      "en": "Giving one's life or goods for others or for God; self-sacrificial love."
-     }
-    }
-   ]
-  },
-  {
-   "key": "human-person",
-   "item": "Q48390",
-   "names": {
-    "en": "The human person",
-    "it": "La persona umana",
-    "es": "La persona humana",
-    "fr": "La personne humaine",
-    "de": "Die menschliche Person",
-    "pt": "A pessoa humana"
-   },
-   "definition": {
-    "en": "The dignity and destiny of the human being created in God's image (CCC 1700–1876)."
-   },
-   "children": [
-    {
-     "key": "conscience",
-     "item": "Q48056",
-     "names": {
-      "en": "Conscience",
-      "it": "Coscienza",
-      "es": "Conciencia",
-      "fr": "Conscience",
-      "de": "Gewissen",
-      "pt": "Consciência"
-     },
-     "definition": {
-      "en": "The inner voice judging good and evil; its formation and fidelity to it."
-     }
-    },
-    {
-     "key": "freedom",
-     "item": "Q47992",
-     "names": {
-      "en": "Freedom",
-      "it": "Libertà",
-      "es": "Libertad",
-      "fr": "Liberté",
-      "de": "Freiheit",
-      "pt": "Liberdade"
-     },
-     "definition": {
-      "en": "Free will, responsibility and true freedom for the good."
-     }
-    },
-    {
-     "key": "human-dignity",
-     "item": "Q48391",
-     "names": {
-      "en": "Human dignity",
-      "it": "Dignità umana",
-      "es": "Dignidad humana",
-      "fr": "Dignité humaine",
-      "de": "Menschenwürde",
-      "pt": "Dignidade humana"
-     },
-     "definition": {
-      "en": "The worth of every person from conception to natural death."
-     }
-    },
-    {
-     "key": "suffering",
-     "item": "Q47910",
-     "names": {
-      "en": "Suffering",
-      "it": "Sofferenza",
-      "es": "Sufrimiento",
-      "fr": "Souffrance",
-      "de": "Leiden",
-      "pt": "Sofrimento"
-     },
-     "definition": {
-      "en": "Pain, illness, loss and the meaning of suffering."
-     }
-    },
-    {
-     "key": "death",
-     "item": "Q47911",
-     "names": {
-      "en": "Death",
-      "it": "Morte",
-      "es": "Muerte",
-      "fr": "Mort",
-      "de": "Tod",
-      "pt": "Morte"
-     },
-     "definition": {
-      "en": "Mortality, dying and facing death."
-     }
-    },
-    {
-     "key": "eternal-life",
-     "item": "Q48392",
-     "names": {
-      "en": "Eternal life",
-      "it": "Vita eterna",
-      "es": "Vida eterna",
-      "fr": "Vie éternelle",
-      "de": "Ewiges Leben",
-      "pt": "Vida eterna"
-     },
-     "definition": {
-      "en": "The last things: judgment, heaven, hell, purgatory, the resurrection of the body."
-     }
-    },
-    {
-     "key": "vocation",
-     "item": "Q48393",
-     "names": {
-      "en": "Vocation",
-      "it": "Vocazione",
-      "es": "Vocación",
-      "fr": "Vocation",
-      "de": "Berufung",
-      "pt": "Vocação"
-     },
-     "definition": {
-      "en": "God's call to each person and its discernment."
-     }
-    }
-   ]
-  },
-  {
-   "key": "communion-society",
-   "item": "Q48394",
-   "names": {
-    "en": "Communion and society",
-    "it": "Comunione e società",
-    "es": "Comunión y sociedad",
-    "fr": "Communion et société",
-    "de": "Gemeinschaft und Gesellschaft",
-    "pt": "Comunhão e sociedade"
-   },
-   "definition": {
-    "en": "Life with others: family, marriage, friendship, community, work, peace and creation."
-   },
-   "children": [
-    {
-     "key": "family",
-     "item": "Q47915",
-     "names": {
-      "en": "Family",
-      "it": "Famiglia",
-      "es": "Familia",
-      "fr": "Famille",
-      "de": "Familie",
-      "pt": "Família"
-     },
-     "definition": {
-      "en": "Parents and children, family bonds and their trials."
-     }
-    },
-    {
-     "key": "marriage",
-     "item": "Q47997",
-     "names": {
-      "en": "Marriage",
-      "it": "Matrimonio",
-      "es": "Matrimonio",
-      "fr": "Mariage",
-      "de": "Ehe",
-      "pt": "Matrimônio"
-     },
-     "definition": {
-      "en": "The covenant of man and woman, fidelity and conjugal love."
-     }
-    },
-    {
-     "key": "friendship",
-     "item": "Q47917",
-     "names": {
-      "en": "Friendship",
-      "it": "Amicizia",
-      "es": "Amistad",
-      "fr": "Amitié",
-      "de": "Freundschaft",
-      "pt": "Amizade"
-     },
-     "definition": {
-      "en": "Bonds of friendship, loyalty and companionship."
-     }
-    },
-    {
-     "key": "community",
-     "item": "Q47918",
-     "names": {
-      "en": "Community",
-      "it": "Comunità",
-      "es": "Comunidad",
-      "fr": "Communauté",
-      "de": "Gemeinschaft",
-      "pt": "Comunidade"
-     },
-     "definition": {
-      "en": "Belonging, solidarity and the common good of a group or people."
-     }
-    },
-    {
-     "key": "work",
-     "item": "Q47919",
-     "names": {
-      "en": "Work",
-      "it": "Lavoro",
-      "es": "Trabajo",
-      "fr": "Travail",
-      "de": "Arbeit",
-      "pt": "Trabalho"
-     },
-     "definition": {
-      "en": "Human labour, its dignity and its meaning."
-     }
-    },
-    {
-     "key": "peace",
-     "item": "Q47920",
-     "names": {
-      "en": "Peace",
-      "it": "Pace",
-      "es": "Paz",
-      "fr": "Paix",
-      "de": "Frieden",
-      "pt": "Paz"
-     },
-     "definition": {
-      "en": "Peace and war, violence and nonviolence, reconciliation between peoples."
-     }
-    },
-    {
-     "key": "creation",
-     "item": "Q48395",
-     "names": {
-      "en": "Care for creation",
-      "it": "Custodia del creato",
-      "es": "Cuidado de la creación",
-      "fr": "Sauvegarde de la création",
-      "de": "Bewahrung der Schöpfung",
-      "pt": "Cuidado da criação"
-     },
-     "definition": {
-      "en": "Nature as God's gift and the human responsibility for it."
-     }
-    }
-   ]
-  },
-  {
-   "key": "christ-church",
-   "item": "Q48396",
-   "names": {
-    "en": "Christ and the Church",
-    "it": "Cristo e la Chiesa",
-    "es": "Cristo y la Iglesia",
-    "fr": "Le Christ et l'Église",
-    "de": "Christus und die Kirche",
-    "pt": "Cristo e a Igreja"
-   },
-   "definition": {
-    "en": "The mysteries of Christ and the life of the Church as they appear in a work."
-   },
-   "children": [
-    {
-     "key": "incarnation",
-     "item": "Q48397",
-     "names": {
-      "en": "Incarnation",
-      "it": "Incarnazione",
-      "es": "Encarnación",
-      "fr": "Incarnation",
-      "de": "Menschwerdung",
-      "pt": "Encarnação"
-     },
-     "definition": {
-      "en": "God made man; Christmas and the hidden life of Jesus."
-     }
-    },
-    {
-     "key": "cross",
-     "item": "Q48398",
-     "names": {
-      "en": "The Cross",
-      "it": "La Croce",
-      "es": "La Cruz",
-      "fr": "La Croix",
-      "de": "Das Kreuz",
-      "pt": "A Cruz"
-     },
-     "definition": {
-      "en": "The Passion and death of Christ; carrying one's cross."
-     }
-    },
-    {
-     "key": "resurrection",
-     "item": "Q47925",
-     "names": {
-      "en": "Resurrection",
-      "it": "Risurrezione",
-      "es": "Resurrección",
-      "fr": "Résurrection",
-      "de": "Auferstehung",
-      "pt": "Ressurreição"
-     },
-     "definition": {
-      "en": "The Resurrection of Christ and new life over death."
-     }
-    },
-    {
-     "key": "eucharist",
-     "item": "Q47926",
-     "names": {
-      "en": "Eucharist",
-      "it": "Eucaristia",
-      "es": "Eucaristía",
-      "fr": "Eucharistie",
-      "de": "Eucharistie",
-      "pt": "Eucaristia"
-     },
-     "definition": {
-      "en": "The Mass, Holy Communion and Eucharistic devotion."
-     }
-    },
-    {
-     "key": "mary",
-     "item": "Q48002",
-     "names": {
-      "en": "Mary",
-      "it": "Maria",
-      "es": "María",
-      "fr": "Marie",
-      "de": "Maria",
-      "pt": "Maria"
-     },
-     "definition": {
-      "en": "The Virgin Mary, Mother of God, and Marian devotion."
-     }
-    },
-    {
-     "key": "holiness",
-     "item": "Q47928",
-     "names": {
-      "en": "Holiness",
-      "it": "Santità",
-      "es": "Santidad",
-      "fr": "Sainteté",
-      "de": "Heiligkeit",
-      "pt": "Santidade"
-     },
-     "definition": {
-      "en": "The call to be holy; the witness of saints and martyrs."
-     }
-    },
-    {
-     "key": "prayer",
-     "item": "Q47929",
-     "names": {
-      "en": "Prayer",
-      "it": "Preghiera",
-      "es": "Oración",
-      "fr": "Prière",
-      "de": "Gebet",
-      "pt": "Oração"
-     },
-     "definition": {
-      "en": "Speaking with God; prayer, contemplation and worship."
-     }
-    }
-   ]
-  }
- ]
+  ],
+  "gospel_themes": []
 }
