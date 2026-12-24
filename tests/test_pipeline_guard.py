@@ -83,3 +83,21 @@ def test_config_rulings_of_2026_12_24():
     assert guard.excluded("Q646031", cfg)  # The Last Temptation of Christ
     assert guard.cleared("Q164543", cfg)  # Why I Am Not a Christian: kept, to critique it
     assert not {e["qid"] for e in cfg["sacred_cleared"]} & set(guard.never_propose(cfg))
+
+
+def test_a_cleared_row_whose_result_was_cleared_waits_for_screening():
+    from pipeline.publish import blocked
+    q = Queue(":memory:")
+    add(q, "Q5", "Faustus")
+    q.set_outcome("Q5", 5, "pass", {k: v for k, v in q.row("Q5").data[5].items() if k not in ("sacred", "held")})
+    assert blocked(q.row("Q5"), CLEARED) == "not screened (run screen)"
+
+
+def test_the_calibration_verdict_honours_a_clearance():
+    from pipeline.calibration import _verdict
+    q = Queue(":memory:")
+    add(q, "Q5", "Faustus", calibration=True)
+    q.set_outcome("Q5", 3, "pass", {"p": 0.9})
+    result = {**q.row("Q5").data[5], "sacred": 0.9, "held": False}
+    assert _verdict(q.row("Q5"), result, 0.25, CLEARED) == "would be proposed"
+    assert _verdict(q.row("Q5"), result, 0.25, {}).startswith("would be dropped: desecrating")
