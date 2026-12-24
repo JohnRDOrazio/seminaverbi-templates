@@ -62,12 +62,12 @@ def _verdict(row, result: dict, quick_drop: float) -> str:
     sacred = result.get("sacred")
     if sacred is not None and sacred >= SACRED_DROP:
         return f"would be dropped: desecrating {sacred:.2f}"
+    if not _kept(result) and not direct(result.get("connection", {})):
+        return f"would be dropped: no theme at {THEME_KEEP:.2f}"
     if sacred is not None and sacred >= SACRED_HOLD:
         return f"would be held for the author: desecrating {sacred:.2f}"
     if not _kept(result):
-        if direct(result.get("connection", {})):
-            return "would be proposed (direct connection)"
-        return f"would be dropped: no theme at {THEME_KEEP:.2f}"
+        return "would be proposed (direct connection)"
     return "would be proposed"
 
 

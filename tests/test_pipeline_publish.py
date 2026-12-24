@@ -803,3 +803,18 @@ def test_approved_report_leaves_out_held_and_listed_rows(q):
     q.set_outcome("Q2", 5, "pass", result(sacred=0.4, held=True))
     out = approved_report(q, {"never_propose": [{"qid": "Q3", "name": "x", "reason": "r"}]})
     assert "(Q1)" in out and "(Q2)" not in out and "(Q3)" not in out
+
+
+def test_ranking_leaves_listed_works_out_of_translation_suggestions(q):
+    q.add("Q9", "art", "s", {"en": "Listed"}, {}, calibration=True)
+    q.set_outcome("Q9", 1, "translation", {"have": ["en"], "missing": ["it"]})
+    assert "Listed" in ranking(q, {})
+    assert "Listed" not in ranking(q, {"never_propose": [{"qid": "Q9", "name": "x", "reason": "r"}]})
+
+
+def test_approved_report_leaves_out_an_unscreened_row(q):
+    add(q, "Q1", "One")
+    q.set_status("Q1", "approved", page=PREFIX + "One")
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {k: v for k, v in r.items() if k not in ("sacred", "held")})
+    assert "(Q1)" not in approved_report(q, {})

@@ -378,3 +378,21 @@ def test_a_published_row_redone_above_the_drop_is_held_not_dropped(q):
     q.set_status(r.qid, "open", page="Proposal:X")
     outcome, result = adjudicate(q.row(r.qid), FakeJudge("direct", A_THEME, sacred=0.9), DATA)
     assert outcome == "pass" and result["held"] is True
+
+
+def test_screen_lists_rows_scored_by_an_earlier_run_that_stopped(q):
+    from pipeline.stages import screen
+    for qid in ("Q1", "Q2"):
+        q.add(qid, "film", "s", {"en": qid}, {}, data={"count": 30})
+        q.set_outcome(qid, 4, "pass", {"notes": [note(text=f"About {qid}.")], "languages": {"en": 1}})
+        q.set_outcome(qid, 5, "pass", {"themes": []})
+
+    class Stops(FakeJudge):
+        def sacred(self, row, text):
+            if row.qid == "Q2":
+                raise RuntimeError("Jev down")
+            return 0.6
+
+    with pytest.raises(RuntimeError):
+        screen(q, Stops())
+    assert [r.qid for r in screen(q, FakeJudge(sacred=0.0))] == ["Q1"]  # dropped by its score, still listed

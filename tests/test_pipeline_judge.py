@@ -339,7 +339,8 @@ def test_sacred_is_one_noul_with_the_shared_wording_in_every_domain(queue):
     from pipeline.judge import SACRED
     fake = FakeJev({"sacred": 0.8})
     assert Judge(fake, queue, DATA).sacred(row(queue), "A dossier.") == 0.8
-    assert "desecrate" in SACRED and "does not count by that alone" in SACRED
+    assert "desecrate" in SACRED and "None of these counts by itself: arguing against Christian belief" in SACRED
+    assert "not only whether believers objected to it" in SACRED
 
 
 def test_curated_work_skips_the_quick_check(queue, monkeypatch):

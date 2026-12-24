@@ -255,19 +255,20 @@ def screen(queue, judge, domain: str | None = None) -> list:
     """Ask the sacred question (judge.SACRED) of every live row past stage 5 that has no score yet: rows from before
     the gate, open proposals included. A row at SACRED_HOLD or above is marked `held`, so publish no longer writes
     it; one at SACRED_DROP or above that was never published is dropped. Nothing published is withdrawn: open
-    rows are only held, for the author. Returns the rows at SACRED_HOLD or above, best first."""
-    flagged = []
+    rows are only held, for the author. Returns every live row whose stored score is SACRED_HOLD or above (held, or
+    dropped by the score), best first: read from the queue, so a run that stopped part way loses none of them."""
+    def eligible(row):
+        return not row.calibration and row.status != "declined" and (domain is None or row.domain == domain)
+
     for row in queue.with_outcome(5, "pass"):
         result = row.data.get(5, {})
-        if row.calibration or row.status == "declined" or "sacred" in result:
-            continue
-        if domain is not None and row.domain != domain:
+        if not eligible(row) or "sacred" in result:
             continue
         dossier = row.data.get(4, {"notes": []})
         p = judge.sacred(row, _dossier_text(_parts(dossier["notes"])[0]))
         result = {**result, "sacred": p, "held": p >= SACRED_HOLD}
         drop = p >= SACRED_DROP and row.status is None
         queue.set_outcome(row.qid, 5, "drop" if drop else "pass", result)
-        if p >= SACRED_HOLD:
-            flagged.append((p, row.qid))
-    return [queue.row(qid) for _, qid in sorted(flagged, reverse=True)]
+    scored = [r for r in queue.with_outcome(5, "pass") + queue.with_outcome(5, "drop")
+              if eligible(r) and r.data.get(5, {}).get("sacred", 0) >= SACRED_HOLD]
+    return sorted(scored, key=lambda r: (-r.data[5]["sacred"], r.qid))

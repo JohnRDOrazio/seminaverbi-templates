@@ -20,10 +20,12 @@ PLAUSIBLE = film.QUESTIONS["plausible"]
 CONNECTION = film.QUESTIONS["connection"]
 CONNECTIONS = film.QUESTIONS["connections"]
 # Asked of every domain at stage 5 (see stages.adjudicate). Verbatim: cached answers are keyed by a hash of this text.
-SACRED = ("Does the work described in `text` mock, desecrate or degrade what Christians hold sacred (God, Christ, "
-          "the Virgin Mary, the saints, the Eucharist and the sacraments, the Cross, the Scriptures), or is it "
-          "known chiefly for the scandal or offence it gave to believers? A work that shows suffering, violence or "
-          "sin truthfully, or that criticises the Church or Christians, does not count by that alone.")
+SACRED = ("Does the work described in `text` deliberately mock, desecrate or degrade what Christians hold sacred "
+          "(God, Christ, the Virgin Mary, the saints, the Eucharist and the sacraments, the Cross, the Scriptures), "
+          "treating them with contempt, or is it notorious chiefly for the scandal of such a treatment? Judge the "
+          "work's own character, not only whether believers objected to it. None of these counts by itself: arguing "
+          "against Christian belief, criticising the Church, the clergy or religious institutions, interpreting "
+          "biblical stories in an unconventional way, or showing suffering, violence or sin truthfully.")
 
 
 def qhash(name: str, instructions: str, state_text: str) -> str:

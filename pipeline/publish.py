@@ -185,7 +185,8 @@ def _retired(row) -> bool:
     return bool(row.data.get(0, {}).get("retired"))
 
 
-def ranking(queue) -> str:
+def ranking(queue, cfg=None) -> str:
+    cfg = load_config() if cfg is None else cfg
     rows = [r for r in queue.by_status_in(KEPT_STATUSES + ("open",)) if r.page and not r.calibration
             and not (r.status == "open" and _retired(r))]
     # "every three hours": the schedule of deploy/systemd/sv-pipeline-votes.timer, which rewrites this page
@@ -217,7 +218,8 @@ def ranking(queue) -> str:
     # existing articles (calibration rows) missing on some wikis are translation work too
     suggestions = queue.with_outcome(1, "translation") + [
         r for r in queue.with_outcome(1, "pass") if r.calibration and r.data.get(1, {}).get("missing")]
-    suggestions = [r for r in suggestions if not (r.calibration and r.data.get(0, {}).get("benchmark"))]  # held back
+    suggestions = [r for r in suggestions if not (r.calibration and r.data.get(0, {}).get("benchmark"))  # held back
+                   and not guard.excluded(r.qid, cfg)]  # a listed work is never shown
     if not suggestions:
         lines.append("''None.''")
     for r in suggestions:
@@ -314,7 +316,7 @@ def publish(queue, en, cfg, domain: str | None = None) -> int:
             written += _publish_row(queue, en, row)
         except SyncError as e:
             print(f"publish: {row.page or row.qid} skipped: {e}", file=sys.stderr)
-    if _write(en, RANKING_TITLE, lambda old: ranking(queue)):
+    if _write(en, RANKING_TITLE, lambda old: ranking(queue, cfg)):
         written += 1
     return written
 
@@ -462,7 +464,7 @@ def sync_votes(queue, en, cfg) -> dict:
             approved.append(row.qid)
         else:
             print(f"votes: {row.page} not approved: the saved page has status {saved!r}", file=sys.stderr)
-    _write(en, RANKING_TITLE, lambda old: ranking(queue))
+    _write(en, RANKING_TITLE, lambda old: ranking(queue, cfg))
     return {"approved": approved, "declined": declined}
 
 
@@ -475,7 +477,7 @@ def approved_report(queue, cfg=None) -> str:
     cfg = load_config() if cfg is None else cfg
     blocks = []
     for row in sorted(queue.by_status("approved"), key=lambda r: r.qid):
-        if guard.excluded(row.qid, cfg) or row.data.get(5, {}).get("held"):
+        if blocked(row, cfg):
             continue
         data = row.data.get(5) or {}
         urls = []

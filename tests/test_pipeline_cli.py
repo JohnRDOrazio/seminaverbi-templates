@@ -768,3 +768,12 @@ def test_report_shows_the_sacred_verdicts(sacred, verdict):
     q.set_outcome("Q1", 5, "pass", {**r, "sacred": sacred, "held": 0.25 <= sacred < 0.5})
     out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)
     assert f"| verdict | {verdict} |" in out and f"| sacred | {sacred:.2f} |" in out
+
+
+def test_report_drops_a_themeless_row_before_holding_it():
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"}, themes=())
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {**r, "sacred": 0.3, "held": True})
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)
+    assert "| verdict | would be dropped: no theme at 0.50 |" in out

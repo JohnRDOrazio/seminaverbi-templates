@@ -132,8 +132,10 @@ python -m pipeline publish | votes | approved
   `release-benchmark` refuses it. Calibration rows still run, so the list's works stay measurable.
 - Stage 5 asks Jev, in every domain, whether the work mocks, desecrates or degrades what Christians hold sacred, or
   is known chiefly for scandal (`judge.SACRED`). At `SACRED_DROP` (0.50) or above the row is dropped whatever its
-  themes; from `SACRED_HOLD` (0.25) it is held: never published, listed for the author. Works that show suffering
-  or sin truthfully, or criticise the Church, do not count by that alone. The calibration report shows the score.
+  themes; from `SACRED_HOLD` (0.25) it is held: never published, listed for the author. Criticism is not
+  desecration: arguing against the faith, criticising the Church or its institutions, reading biblical stories
+  unconventionally, or showing suffering or sin truthfully does not count by itself; the work's own character is
+  judged, not only whether believers objected to it. The calibration report shows the score.
 - `screen` asks the question of rows judged before the gate, open proposals included: an open proposal at 0.25 or
   above is held and listed for the author. Nothing is withdrawn: the page stays and the ranking lists it.
 - A listed, held or not-yet-screened row is never written by `publish`, never approved by `votes` (its votes are
