@@ -12,3 +12,9 @@ def excluded(qid: str, cfg: dict) -> str | None:
     """The reason a work is never proposed, or None when it is not listed."""
     entry = never_propose(cfg).get(qid)
     return entry["reason"] if entry else None
+
+
+def cleared(qid: str, cfg: dict) -> bool:
+    """The author has read the work's sacred score and ruled that it may be proposed (`sacred_cleared`): it is never
+    held or dropped by the sacred gate. The never-propose list still wins."""
+    return any(e["qid"] == qid for e in cfg.get("sacred_cleared", [])) and not excluded(qid, cfg)

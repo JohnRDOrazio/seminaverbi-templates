@@ -1,7 +1,7 @@
 """Pipeline stages: the shared stage loop, stage 1 ("already covered?"), stage 3 (quick judgment) and stage 5 (adjudication)."""
 import re
 
-from pipeline import load_config
+from pipeline import guard, load_config
 from sync import categories
 from sync.wiki import WikiClient
 
@@ -244,6 +244,8 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
               "sacred": sacred, "held": SACRED_HOLD <= sacred < SACRED_DROP}
     if row.calibration:
         return "pass", result
+    if guard.cleared(row.qid, load_config()):  # the author has ruled on this work: the score is kept, not applied
+        return ("pass" if themes or direct(connection) else "drop"), {**result, "held": False}
     if sacred >= SACRED_DROP and row.status is not None:  # already published (a redo): held, never withdrawn
         return "pass", {**result, "held": True}
     if sacred >= SACRED_DROP or (not themes and not direct(connection)):
@@ -257,8 +259,11 @@ def screen(queue, judge, domain: str | None = None) -> list:
     it; one at SACRED_DROP or above that was never published is dropped. Nothing published is withdrawn: open
     rows are only held, for the author. Returns every live row whose stored score is SACRED_HOLD or above (held, or
     dropped by the score), best first: read from the queue, so a run that stopped part way loses none of them."""
+    cfg = load_config()
+
     def eligible(row):
-        return not row.calibration and row.status != "declined" and (domain is None or row.domain == domain)
+        return (not row.calibration and row.status != "declined" and not guard.cleared(row.qid, cfg)
+                and (domain is None or row.domain == domain))
 
     for row in queue.with_outcome(5, "pass"):
         result = row.data.get(5, {})

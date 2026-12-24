@@ -56,3 +56,30 @@ def test_release_benchmark_refuses_a_listed_qid(tmp_path, monkeypatch, capsys):
     assert cli.main(["--domain", "art", "release-benchmark", "Q9", "--db", str(path)]) == 1
     assert "never-propose list" in capsys.readouterr().out
     assert Queue(path).row("Q9").calibration
+
+
+# --- the author's clearances: a work the author has ruled on is never held by the sacred gate ---
+
+CLEARED = {"sacred_cleared": [{"qid": "Q5", "name": "Doctor Faustus", "note": "a morality play"}],
+           "never_propose": [LISTED]}
+
+
+def test_a_cleared_work_is_published_though_its_score_holds_it():
+    q = Queue(":memory:")
+    add(q, "Q5", "Faustus")
+    q.set_outcome("Q5", 5, "pass", {**q.row("Q5").data[5], "sacred": 0.4, "held": True})
+    en = FakeEn()
+    publish(q, en, CLEARED)
+    assert any(e["title"].endswith("Faustus") for e in en.edits)
+
+
+def test_the_never_propose_list_wins_over_a_clearance():
+    cfg = {"sacred_cleared": [{"qid": "Q9", "name": "x", "note": "y"}], "never_propose": [LISTED]}
+    assert not guard.cleared("Q9", cfg) and guard.cleared("Q5", CLEARED)
+
+
+def test_config_rulings_of_2026_12_24():
+    cfg = json.loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
+    assert guard.excluded("Q646031", cfg)  # The Last Temptation of Christ
+    assert guard.cleared("Q164543", cfg)  # Why I Am Not a Christian: kept, to critique it
+    assert not {e["qid"] for e in cfg["sacred_cleared"]} & set(guard.never_propose(cfg))

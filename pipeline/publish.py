@@ -172,6 +172,8 @@ def blocked(row, cfg) -> str | None:
     reason = guard.excluded(row.qid, cfg)
     if reason:
         return f"never propose: {reason}"
+    if guard.cleared(row.qid, cfg):
+        return None
     result = row.data.get(5, {})
     if "sacred" not in result:
         return "not screened (run screen)"

@@ -138,6 +138,8 @@ python -m pipeline publish | votes | approved
   judged, not only whether believers objected to it. The calibration report shows the score.
 - `screen` asks the question of rows judged before the gate, open proposals included: an open proposal at 0.25 or
   above is held and listed for the author. Nothing is withdrawn: the page stays and the ranking lists it.
+- `sacred_cleared` lists the works the author has read and ruled may be proposed despite their score (with a
+  note): they are never held or dropped by the gate. The never-propose list wins over a clearance.
 - A listed, held or not-yet-screened row is never written by `publish`, never approved by `votes` (its votes are
   still counted), and is left out of `approved`. Run `screen` once after upgrading, before `publish` or `votes`.
   A published row whose redo scores at or above 0.50 is held, never dropped.

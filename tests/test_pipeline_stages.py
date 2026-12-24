@@ -396,3 +396,11 @@ def test_screen_lists_rows_scored_by_an_earlier_run_that_stopped(q):
     with pytest.raises(RuntimeError):
         screen(q, Stops())
     assert [r.qid for r in screen(q, FakeJudge(sacred=0.0))] == ["Q1"]  # dropped by its score, still listed
+
+
+def test_a_cleared_work_is_not_held_or_dropped_by_its_score(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["held"] is False and result["sacred"] == 0.9

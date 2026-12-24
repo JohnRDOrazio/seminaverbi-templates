@@ -9,7 +9,20 @@
       "qid": "Q2417715",
       "name": "Piss Christ (Andres Serrano)",
       "reason": "desecrating: the author's ruling of 2026-12-24"
+    },
+    {
+      "qid": "Q646031",
+      "name": "The Last Temptation of Christ (Scorsese, 1988)",
+      "reason": "scandalous treatment of Christ: the author's ruling of 2026-12-24"
     }
+  ],
+  "sacred_cleared": [
+    {"qid": "Q807742", "name": "Omen III: The Final Conflict", "note": "Antichrist horror; check its biblical connection"},
+    {"qid": "Q518863", "name": "The Omen (2006)", "note": "Antichrist horror"},
+    {"qid": "Q43377320", "name": "Good Omens (TV series)", "note": "biblical cosmology and the Apocalypse"},
+    {"qid": "Q2756710", "name": "Thaïs (Anatole France)", "note": "the conversion of a courtesan"},
+    {"qid": "Q50919", "name": "Doctor Faustus (Marlowe)", "note": "a morality play of damnation"},
+    {"qid": "Q164543", "name": "Why I Am Not a Christian (Russell)", "note": "kept so that the article critiques it"}
   ],
   "film": {
     "seeds": {
