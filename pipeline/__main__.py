@@ -19,10 +19,10 @@ import sys
 
 from typesafe_sdk import TypeSafeError
 
-from pipeline import calibration, load_config, stages
+from pipeline import calibration, guard, load_config, stages
 from pipeline.domains import DOMAINS, hold_benchmarks
 from pipeline.domains.common import domain_config
-from pipeline.publish import approved_report, publish, sync_votes
+from pipeline.publish import approved_report, display_name, publish, sync_votes
 from pipeline.press.fetch import load_press_config
 from pipeline.press import stages as press_stages
 from pipeline.press.enrich import ENRICH_TITLE, enrichment, publish_enrichment
@@ -114,6 +114,9 @@ def _show(label: str, counts: dict) -> None:
 
 def _triage_stage(domain, cfg):
     def fn(row):
+        reason = None if row.calibration else guard.excluded(row.qid, cfg)
+        if reason:  # the author's never-propose list, before any domain rule
+            return "drop", {"reason": f"never propose: {reason}"}
         outcome, reason = domain.triage(row, cfg)
         return outcome, {"reason": reason}
     return fn
@@ -251,7 +254,7 @@ def cmd_calibrate(args, queue, cfg):
     for stage in (1, 2, 3, 4, 5):
         _show(NAMES[stage], stages.run_stage(queue, stage, fns[stage], only=lambda r: r.calibration,
                                              domain=args.domain))
-    print(calibration.report(queue, wikis, tree=_tree(), unmapped=unmapped))
+    print(calibration.report(queue, wikis, tree=_tree(), unmapped=unmapped, domain=args.domain))
 
 
 def cmd_skip(args, queue, cfg):
@@ -399,12 +402,27 @@ def cmd_release_benchmark(args, queue, cfg):
     """Release benchmark rows one QID at a time; any QID that is not a benchmark row changes nothing."""
     refused = False
     for qid in args.qids:
-        if queue.release_calibration(qid):
+        reason = guard.excluded(qid, cfg)
+        if reason:
+            print(f"{qid} is on the never-propose list ({reason}), nothing changed")
+            refused = True
+        elif queue.release_calibration(qid):
             print(f"released {qid}")
         else:
             print(f"{qid} is not a benchmark row, nothing changed")
             refused = True
     return 1 if refused else 0
+
+
+def cmd_screen(args, queue, cfg):
+    """Ask the sacred question of the domain's rows already past stage 5 (open proposals included) and list the
+    ones held for the author. Nothing published is withdrawn."""
+    flagged = stages.screen(queue, _judge(queue), domain=args.domain)
+    for row in flagged:
+        result = row.data[5]
+        print(f"{row.qid}\t{display_name(row)}\tsacred {result['sacred']:.2f}\t"
+              f"{row.outcomes.get(5)}\t{row.status or '-'}\t{row.page or '-'}")
+    print(f"screen: {len(flagged)} held for the author")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -417,7 +435,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m pipeline", parents=[common])
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("candidates", "covered", "triage", "quick", "dossier", "adjudicate", "publish", "calibrate",
-                 "votes", "approved"):
+                 "votes", "approved", "screen"):
         sub.add_parser(name, parents=[common])
     run = sub.add_parser("run", parents=[common])
     run.add_argument("--publish", action="store_true")
@@ -450,7 +468,7 @@ def parse_args(argv=None, parser=None) -> argparse.Namespace:
 
 COMMANDS = {"candidates": cmd_candidates, "publish": cmd_publish, "run": cmd_run, "calibrate": cmd_calibrate,
             "votes": cmd_votes, "approved": cmd_approved, "redo": cmd_redo, "skip": cmd_skip, "press": cmd_press,
-            "release-benchmark": cmd_release_benchmark,
+            "release-benchmark": cmd_release_benchmark, "screen": cmd_screen,
             **{n: cmd_stage for n in NAMES.values()}}
 
 

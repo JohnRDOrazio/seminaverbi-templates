@@ -1,7 +1,7 @@
 """Pipeline stages: the shared stage loop, stage 1 ("already covered?"), stage 3 (quick judgment) and stage 5 (adjudication)."""
 import re
 
-from pipeline import load_config
+from pipeline import guard, load_config
 from sync import categories
 from sync.wiki import WikiClient
 
@@ -89,7 +89,12 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
     The synopsis is the Wikipedia lead in the first of en, it, es, fr, de, pt the row has a sitelink for (a
     series with none of its own: the stage-0 `lead_sitelinks`, those of its best volume).
     Calibration rows always pass, with the probability recorded; a row with no Wikipedia sitelink, or whose
-    lead is empty, is dropped without asking Jev (calibration rows pass)."""
+    lead is empty, is dropped without asking Jev (calibration rows pass).
+    A work on its domain's curated list (`works`) skips the check: the author chose it, and the check's question
+    discounts one devotional image among many, which a famous work can look like from its lead alone."""
+    cfg = load_config()
+    if any(w["qid"] == row.qid for w in cfg.get(row.domain, {}).get("works", [])):
+        return "pass", {"skipped": "curated list"}
     sitelinks = row.sitelinks
     if not any(f"{lang}wiki" in sitelinks for lang in LANGS):  # a literary series borrows its best volume's page
         sitelinks = row.data.get(0, {}).get("lead_sitelinks", {})
@@ -103,7 +108,7 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
             break
     else:
         return ("pass", {}) if row.calibration else ("drop", {"reason": "no wikipedia sitelink"})
-    if row.calibration or p >= load_config()["quick_drop"]:
+    if row.calibration or p >= cfg["quick_drop"]:
         return "pass", {"p": p}
     return "drop", {"p": p}
 
@@ -111,6 +116,8 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
 THEME_KEEP = 0.50  # a theme is proposed at this probability or above
 MAX_THEMES = 8  # the most themes one proposal lists, best first
 DIRECT_PASS = 0.80  # a direct Christian or biblical influence this probable is proposed even with no kept theme
+SACRED_DROP = 0.50  # a work this likely to mock, desecrate or degrade the sacred, or to be known for scandal, is dropped
+SACRED_HOLD = 0.25  # from here up to SACRED_DROP it is held: never published, listed for the author
 EXCERPT_WORDS = 25
 MAX_DOSSIER_CHARS = 20_000  # the most dossier text one Jev question is sent
 MAX_PARTS = 5  # a longer dossier is read in parts of MAX_DOSSIER_CHARS for the themes, at most this many
@@ -199,11 +206,16 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
     A theme is kept when its status is applied or author and its probability is at least THEME_KEEP; the best
     MAX_THEMES are listed. A row with no kept theme is dropped unless Jev finds a direct Christian or biblical
     influence at DIRECT_PASS or above (calibration rows pass with the result kept); the connection type is
-    shown on the proposal and never drops a row."""
+    shown on the proposal and never drops a row.
+
+    Every domain is also asked whether the work mocks, desecrates or degrades what Christians hold sacred, or is
+    known chiefly for scandal (judge.SACRED): at SACRED_DROP or above the row is dropped whatever its themes, and
+    from SACRED_HOLD it passes `held`, which publish never writes. Calibration rows pass with the score kept."""
     dossier = row.data.get(4, {"notes": [], "languages": {}})
     parts = _parts(dossier["notes"])
     text = _dossier_text(parts[0])
     connection = judge.connection(row, text)
+    sacred = judge.sacred(row, text)
     field = judge.field(row, text)
     names = {n.key: n.names["en"] for n in categories.leaf_themes(data)}
     best: dict[str, tuple[dict, int]] = {}
@@ -228,7 +240,46 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
                + ["Discernment", "See also", "References"])
     result = {"connection": connection, "field": field, "themes": themes, "outline": outline,
               "first_wiki": _first_wiki(dossier["languages"]),
-              "theme_scores": {k: v["p"] for k, (v, _) in best.items()}}
-    if not themes and not direct(connection) and not row.calibration:
+              "theme_scores": {k: v["p"] for k, (v, _) in best.items()},
+              "sacred": sacred, "held": SACRED_HOLD <= sacred < SACRED_DROP}
+    if row.calibration:
+        return "pass", result
+    if guard.cleared(row.qid, load_config()):  # the author has ruled on this work: the score is kept, not applied
+        return ("pass" if themes or direct(connection) else "drop"), {**result, "held": False}
+    if sacred >= SACRED_DROP and row.status is not None:  # already published (a redo): held, never withdrawn
+        return "pass", {**result, "held": True}
+    if sacred >= SACRED_DROP or (not themes and not direct(connection)):
         return "drop", result
     return "pass", result
+
+
+def screen(queue, judge, domain: str | None = None) -> list:
+    """Ask the sacred question (judge.SACRED) of every live row past stage 5 that has no score yet: rows from before
+    the gate, open proposals included. A row at SACRED_HOLD or above is marked `held`, so publish no longer writes
+    it; one at SACRED_DROP or above that was never published is dropped. Nothing published is withdrawn: open
+    rows are only held, for the author. Returns every live row whose stored score is SACRED_HOLD or above (held, or
+    dropped by the score), best first: read from the queue, so a run that stopped part way loses none of them. A work
+    the author cleared is scored too, so publish sees it screened, but it is never held, dropped or listed."""
+    cfg = load_config()
+
+    def live(row):
+        return row.status != "declined" and not row.calibration and (domain is None or row.domain == domain)
+
+    def eligible(row):
+        return live(row) and not guard.cleared(row.qid, cfg)
+
+    for row in queue.with_outcome(5, "pass"):
+        result = row.data.get(5, {})
+        if not live(row) or "sacred" in result:
+            continue
+        dossier = row.data.get(4, {"notes": []})
+        p = judge.sacred(row, _dossier_text(_parts(dossier["notes"])[0]))
+        if guard.cleared(row.qid, cfg):  # the author has ruled: the score is recorded, never applied
+            queue.set_outcome(row.qid, 5, "pass", {**result, "sacred": p, "held": False})
+            continue
+        result = {**result, "sacred": p, "held": p >= SACRED_HOLD}
+        drop = p >= SACRED_DROP and row.status is None
+        queue.set_outcome(row.qid, 5, "drop" if drop else "pass", result)
+    scored = [r for r in queue.with_outcome(5, "pass") + queue.with_outcome(5, "drop")
+              if eligible(r) and r.data.get(5, {}).get("sacred", 0) >= SACRED_HOLD]
+    return sorted(scored, key=lambda r: (-r.data[5]["sacred"], r.qid))

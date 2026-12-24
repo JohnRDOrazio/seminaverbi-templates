@@ -73,8 +73,7 @@ editions, and art copies, are dropped at triage. Run `python -m pipeline calibra
 `architecture`) and read the report before the first `publish` of that domain.
 
 **Art benchmark.** `calibrate --domain art` also adds a benchmark of 21 works (strong, implicit and controls) held back as
-calibration rows. Open item: the author approves the benchmark list in `art.benchmark` before the first live art
-run; this is not done yet. A benchmark work is released one QID at a time with
+calibration rows. The author approved the list in `art.benchmark` on 2026-12-24. A benchmark work is released one QID at a time with
 `python -m pipeline release-benchmark QID [QID ...]`, which turns it into a live candidate that runs stages 1-5 again:
 the sitelink floor, the quick drop and `max_new_per_run` apply to it as to any candidate, so it becomes a proposal
 only if it passes them, not because it passed them as calibration (a QID that is not a benchmark row changes nothing
@@ -122,8 +121,31 @@ python -m pipeline calibrate          # add the articles SeminaVerbi already has
 python -m pipeline redo STAGE [--qid Q]   # clear that stage and later ones (STAGE 0 is refused)
 python -m pipeline skip QID --reason TEXT # drop a row that breaks a stage, at its next stage without an outcome
 python -m pipeline release-benchmark QID [QID ...]   # art, architecture: turn held-back benchmark works into candidates
+python -m pipeline screen             # ask the sacred question of rows judged before the gate; list the held ones
 python -m pipeline publish | votes | approved
 ```
+
+**Nothing scandalous or desecrating is proposed** (the author's ruling of 2026-12-24, in every domain):
+
+- `never_propose` in `config/pipeline.json` lists works ruled out by QID, with the reason. A listed work is dropped
+  at triage whatever source brought it in (the queries, a curated list, the press), is never published, and
+  `release-benchmark` refuses it. Calibration rows still run, so the list's works stay measurable.
+- Stage 5 asks Jev, in every domain, whether the work mocks, desecrates or degrades what Christians hold sacred, or
+  is known chiefly for scandal (`judge.SACRED`). At `SACRED_DROP` (0.50) or above the row is dropped whatever its
+  themes; from `SACRED_HOLD` (0.25) it is held: never published, listed for the author. Criticism is not
+  desecration: arguing against the faith, criticising the Church or its institutions, reading biblical stories
+  unconventionally, or showing suffering or sin truthfully does not count by itself; the work's own character is
+  judged, not only whether believers objected to it. The calibration report shows the score.
+- `screen` asks the question of rows judged before the gate, open proposals included: an open proposal at 0.25 or
+  above is held and listed for the author. Nothing is withdrawn: the page stays and the ranking lists it.
+- `sacred_cleared` lists the works the author has read and ruled may be proposed despite their score (with a
+  note): they are never held or dropped by the gate. The never-propose list wins over a clearance.
+- A listed, held or not-yet-screened row is never written by `publish`, never approved by `votes` (its votes are
+  still counted), and is left out of `approved`. Run `screen` once after upgrading, before `publish` or `votes`.
+  A published row whose redo scores at or above 0.50 is held, never dropped.
+
+A work on its domain's curated list (`works`) skips the quick check (stage 3): the author chose it, and the quick
+question discounts "one devotional image among many", which a famous work can look like from its lead alone.
 
 `calibrate` prints, per existing article, Jev's connection, field and themes beside the item's `SV field` and
 `SV Gospel theme` statements, plus the pages that could not be mapped to Wikidata. Read it before posting anything;

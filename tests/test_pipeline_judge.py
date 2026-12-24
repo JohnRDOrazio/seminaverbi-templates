@@ -333,3 +333,21 @@ def test_an_art_row_is_asked_the_art_wording_and_a_film_row_the_film_wording(que
                      film.QUESTIONS["plausible"], film.QUESTIONS["connection"]]
     assert set(fake.calls[1]["questions"]["connection"].criteria) == set(art.QUESTIONS["connections"])
     assert art.QUESTIONS["plausible"] != film.QUESTIONS["plausible"]
+
+
+def test_sacred_is_one_noul_with_the_shared_wording_in_every_domain(queue):
+    from pipeline.judge import SACRED
+    fake = FakeJev({"sacred": 0.8})
+    assert Judge(fake, queue, DATA).sacred(row(queue), "A dossier.") == 0.8
+    assert "desecrate" in SACRED and "None of these counts by itself: arguing against Christian belief" in SACRED
+    assert "not only whether believers objected to it" in SACRED
+
+
+def test_curated_work_skips_the_quick_check(queue, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"quick_drop": 0.25, "art": {"works": [{"qid": "Q5"}]}})
+    queue.add("Q5", "art", "list", {"en": "Christ Crucified"}, {"enwiki": "Christ Crucified (Velázquez)"},
+              data={"count": 40})
+    j = FakeJudge(0.16)
+    assert quick(queue.row("Q5"), j, FakeWikipedia) == ("pass", {"skipped": "curated list"})
+    assert j.seen == []  # Jev is not asked

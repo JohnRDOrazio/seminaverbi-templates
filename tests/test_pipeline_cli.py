@@ -253,6 +253,9 @@ class CalibrationJudge:
     def plausible(self, row, synopsis):
         return 0.9
 
+    def sacred(self, row, text):
+        return 0.0
+
     def connection(self, row, text):
         return {"choice": "direct", "probabilities": {"direct": 0.8}, "confidence": 0.9}
 
@@ -586,6 +589,9 @@ class DomainJudge:
     def plausible(self, row, synopsis):
         return 0.9
 
+    def sacred(self, row, text):
+        return 0.0
+
     def connection(self, row, text):
         return {"choice": "seeds", "probabilities": {"seeds": 0.8}, "confidence": 0.9}
 
@@ -724,3 +730,50 @@ def test_a_command_the_domain_has_no_functions_for_says_so_before_any_work(argv,
     assert cli.main([*argv, "--domain", "partial", "--db", str(base)]) == 1
     assert capsys.readouterr().err == f"ERROR: the partial domain has no {missing} yet: {argv[0]} is not possible\n"
     assert done == [] and Queue(base).row("Q1").outcomes == {0: "pass"}
+
+
+def test_screen_lists_the_held_rows(base, monkeypatch, capsys):
+    queue = Queue(base)
+    queue.add("Q7", "film", "s", {"en": "Scandal"}, {}, data={"count": 30})
+    queue.set_outcome("Q7", 4, "pass", {"notes": [], "languages": {}})
+    queue.set_outcome("Q7", 5, "pass", {"themes": []})
+    queue.set_status("Q7", "open", page="Proposal:Scandal")
+
+    class J:
+        def sacred(self, row, text):
+            return 0.7
+
+    monkeypatch.setattr(cli, "_judge", lambda q: J())
+    assert cli.main(["screen", "--db", str(base)]) == 0
+    out = capsys.readouterr().out
+    assert "Q7\tScandal\tsacred 0.70\tpass\topen\tProposal:Scandal" in out and "screen: 1 held" in out
+
+
+def test_report_shows_only_the_domain_asked():
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"})
+    q.add("Q2", "art", "calibration", {"en": "A Painting"}, {}, calibration=True)
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE, domain="art")
+    assert "A Painting (Q2)" in out and "The Film" not in out
+    assert "The Film (Q1)" in calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)  # no domain: every row
+
+
+@pytest.mark.parametrize("sacred,verdict", [(0.7, "would be dropped: desecrating 0.70"),
+                                             (0.3, "would be held for the author: desecrating 0.30"),
+                                             (0.1, "would be proposed")])
+def test_report_shows_the_sacred_verdicts(sacred, verdict):
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"})
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {**r, "sacred": sacred, "held": 0.25 <= sacred < 0.5})
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)
+    assert f"| verdict | {verdict} |" in out and f"| sacred | {sacred:.2f} |" in out
+
+
+def test_report_drops_a_themeless_row_before_holding_it():
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"}, themes=())
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {**r, "sacred": 0.3, "held": True})
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)
+    assert "| verdict | would be dropped: no theme at 0.50 |" in out

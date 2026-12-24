@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 
-from pipeline import load_config
+from pipeline import guard, load_config
 from pipeline.publish import display_name
-from pipeline.stages import THEME_KEEP, _local_item, direct
+from pipeline.stages import SACRED_DROP, SACRED_HOLD, THEME_KEEP, _local_item, direct
 from sync import categories
 from sync.wiki import repo_client
 
@@ -54,19 +54,24 @@ def _kept(result: dict) -> list[dict]:
     return [t for t in result.get("themes", []) if t["p"] >= THEME_KEEP]
 
 
-def _verdict(row, result: dict, quick_drop: float) -> str:
-    """What the pipeline would do with this work if it were a new candidate."""
+def _verdict(row, result: dict, quick_drop: float, cfg: dict | None = None) -> str:
+    """What the pipeline would do with this work if it were a new candidate (the author's clearances applied)."""
     quick = (row.data.get(3) or {}).get("p")
     if quick is not None and quick < quick_drop:
         return f"would be dropped: quick check {quick:.2f} < {quick_drop:.2f}"
-    if not _kept(result):
-        if direct(result.get("connection", {})):
-            return "would be proposed (direct connection)"
+    sacred = None if guard.cleared(row.qid, cfg or {}) else result.get("sacred")
+    if sacred is not None and sacred >= SACRED_DROP:
+        return f"would be dropped: desecrating {sacred:.2f}"
+    if not _kept(result) and not direct(result.get("connection", {})):
         return f"would be dropped: no theme at {THEME_KEEP:.2f}"
+    if sacred is not None and sacred >= SACRED_HOLD:
+        return f"would be held for the author: desecrating {sacred:.2f}"
+    if not _kept(result):
+        return "would be proposed (direct connection)"
     return "would be proposed"
 
 
-def _row_block(row, repo, props, keys, ancestors, quick_drop) -> str:
+def _row_block(row, repo, props, keys, ancestors, quick_drop, cfg=None) -> str:
     lines = [f"### {_cell(display_name(row))} ({row.qid})", "", "| | Jev | SeminaVerbi item |", "| --- | --- | --- |"]
     result = row.data.get(5)
     if not result:
@@ -77,10 +82,12 @@ def _row_block(row, repo, props, keys, ancestors, quick_drop) -> str:
     if item:
         item_field = {keys.get(q, q) for q in repo.item_values(item, props["sv_field"])}
         item_themes = {keys.get(q, q) for q in repo.item_values(item, props["sv_theme"])}
-    lines.append(f"| verdict | {_verdict(row, result, quick_drop)} | |")
+    lines.append(f"| verdict | {_verdict(row, result, quick_drop, cfg)} | |")
     conn = result["connection"]
     p = conn.get("probabilities", {}).get(conn["choice"])
     lines.append(f"| connection | {conn['choice']}" + (f" ({p:.2f})" if p is not None else "") + " | |")
+    if result.get("sacred") is not None:
+        lines.append(f"| sacred | {result['sacred']:.2f} | |")
     jev_field = result.get("field", {}).get("choice")
     verdict = _field_verdict(jev_field, item_field, ancestors)
     lines.append(f"| field | {_cell(jev_field)} | {_cell(', '.join(sorted(item_field)) or 'none')} ({verdict}) |")
@@ -98,17 +105,19 @@ def _row_block(row, repo, props, keys, ancestors, quick_drop) -> str:
     return "\n".join(lines)
 
 
-def report(queue, wikis, tree=None, unmapped=()) -> str:
-    """Markdown: one table per calibration article, then the pages that could not be mapped to Wikidata."""
+def report(queue, wikis, tree=None, unmapped=(), domain: str | None = None) -> str:
+    """Markdown: one table per calibration article (of `domain`, when given), then the pages that could not be
+    mapped to Wikidata."""
     tree = tree or categories.load(ROOT)
     props = json.loads((ROOT / "config" / "wikibase.json").read_text(encoding="utf-8"))
     keys = _item_keys(tree)
     ancestors = _ancestors(tree)
-    quick_drop = load_config()["quick_drop"]
+    cfg = load_config()
+    quick_drop = cfg["quick_drop"]
     repo = repo_client(wikis)
-    rows = sorted((r for r in queue.calibration_rows()), key=lambda r: r.qid)
+    rows = sorted((r for r in queue.calibration_rows() if domain is None or r.domain == domain), key=lambda r: r.qid)
     blocks = ["# Calibration report", ""]
-    blocks += [_row_block(r, repo, props, keys, ancestors, quick_drop) + "\n" for r in rows]
+    blocks += [_row_block(r, repo, props, keys, ancestors, quick_drop, cfg) + "\n" for r in rows]
     if not rows:
         blocks.append("No calibration rows.\n")
     blocks.append("## Pages not mapped to a Wikidata item\n")

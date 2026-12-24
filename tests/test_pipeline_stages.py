@@ -141,9 +141,12 @@ EN = {n.key: n.names["en"] for n in categories.leaf_themes(DATA)}
 
 
 class FakeJudge:
-    def __init__(self, choice="direct", themes=None, pick=0):
-        self.choice, self._themes, self.pick = choice, themes or {}, pick
+    def __init__(self, choice="direct", themes=None, pick=0, sacred=0.0):
+        self.choice, self._themes, self.pick, self._sacred = choice, themes or {}, pick, sacred
         self.evidence_calls = []
+
+    def sacred(self, row, text):
+        return self._sacred
 
     def connection(self, row, text):
         self.text = text
@@ -315,3 +318,100 @@ def test_press_evidence_carries_the_note_label_and_other_evidence_does_not(q):
                                                "label": "Avvenire (2026-03-01): Titolo"}
     _, result = adjudicate(r, FakeJudge(themes={T1: {"p": 0.8, "status": "applied"}}, pick=1), DATA)
     assert result["themes"][0]["evidence"] == {"url": "http://w/1", "excerpt": "Some text."}
+
+
+# --- the sacred gate: no proposal that mocks, desecrates or degrades what Christians hold sacred ---
+
+A_THEME = {T1: {"p": 0.9, "status": "applied"}}
+
+
+def test_sacred_at_drop_threshold_drops_a_live_row(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.50), DATA)
+    assert outcome == "drop" and result["sacred"] == 0.50 and result["held"] is False
+
+
+def test_sacred_between_thresholds_passes_held(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.30), DATA)
+    assert outcome == "pass" and result["held"] is True
+
+
+def test_sacred_below_hold_is_not_held(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.24), DATA)
+    assert outcome == "pass" and result["held"] is False and result["sacred"] == 0.24
+
+
+def test_calibration_row_keeps_its_sacred_score_and_passes(q):
+    r = make_row(q, notes=[note()], languages={"en": 1}, calibration=True)
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["sacred"] == 0.9
+
+
+def test_screen_scores_only_unscored_rows_and_lists_the_held(q):
+    from pipeline.stages import screen
+    for qid, sacred in (("Q1", None), ("Q2", None), ("Q3", 0.1)):
+        q.add(qid, "film", "s", {"en": qid}, {}, data={"count": 30})
+        q.set_outcome(qid, 4, "pass", {"notes": [note(text=f"About {qid}.")], "languages": {"en": 1}})
+        q.set_outcome(qid, 5, "pass", {"themes": []} if sacred is None else {"themes": [], "sacred": sacred, "held": False})
+    q.set_status("Q2", "open", page="Proposal:Q2")
+
+    class Scores(FakeJudge):
+        def __init__(self):
+            super().__init__(); self.asked = []
+
+        def sacred(self, row, text):
+            self.asked.append(row.qid)
+            return {"Q1": 0.1, "Q2": 0.6}[row.qid]
+
+    judge = Scores()
+    flagged = screen(q, judge)
+    assert sorted(judge.asked) == ["Q1", "Q2"]  # Q3 already has a score
+    assert [r.qid for r in flagged] == ["Q2"]
+    assert q.row("Q2").outcomes[5] == "pass" and q.row("Q2").data[5]["held"] is True  # open: held, never dropped
+    assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.1, "held": False}
+
+
+def test_a_published_row_redone_above_the_drop_is_held_not_dropped(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    q.set_status(r.qid, "open", page="Proposal:X")
+    outcome, result = adjudicate(q.row(r.qid), FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["held"] is True
+
+
+def test_screen_lists_rows_scored_by_an_earlier_run_that_stopped(q):
+    from pipeline.stages import screen
+    for qid in ("Q1", "Q2"):
+        q.add(qid, "film", "s", {"en": qid}, {}, data={"count": 30})
+        q.set_outcome(qid, 4, "pass", {"notes": [note(text=f"About {qid}.")], "languages": {"en": 1}})
+        q.set_outcome(qid, 5, "pass", {"themes": []})
+
+    class Stops(FakeJudge):
+        def sacred(self, row, text):
+            if row.qid == "Q2":
+                raise RuntimeError("Jev down")
+            return 0.6
+
+    with pytest.raises(RuntimeError):
+        screen(q, Stops())
+    assert [r.qid for r in screen(q, FakeJudge(sacred=0.0))] == ["Q1"]  # dropped by its score, still listed
+
+
+def test_a_cleared_work_is_not_held_or_dropped_by_its_score(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["held"] is False and result["sacred"] == 0.9
+
+
+def test_screen_scores_a_cleared_row_without_holding_or_listing_it(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    q.add("Q1", "film", "s", {"en": "Q1"}, {}, data={"count": 30})
+    q.set_outcome("Q1", 4, "pass", {"notes": [note(text="About Q1.")], "languages": {"en": 1}})
+    q.set_outcome("Q1", 5, "pass", {"themes": []})
+    assert stages.screen(q, FakeJudge(sacred=0.9)) == []
+    assert q.row("Q1").outcomes[5] == "pass"
+    assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.9, "held": False}

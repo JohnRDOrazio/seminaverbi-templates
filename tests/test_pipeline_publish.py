@@ -45,7 +45,7 @@ def result(**kw):
             "field": {"choice": "cinema", "probabilities": {"cinema": 0.7}},
             "themes": [{"key": "mercy", "p": 0.6, "status": "applied",
                         "evidence": {"url": "http://x/a", "excerpt": "He forgave | them }} all"}}],
-            "outline": ["Lead", "Story"], "first_wiki": "en"}
+            "outline": ["Lead", "Story"], "first_wiki": "en", "sacred": 0.0, "held": False}
     base.update(kw)
     return base
 
@@ -755,3 +755,66 @@ def test_a_retired_part_is_not_counted_or_approved_but_a_decline_is_read_back(q)
     assert sync_votes(q, en, CFG) == {"approved": [], "declined": ["Q2"]}
     assert q.row("Q1").status == "open" and q.row("Q2").status == "declined"
     assert not [e for e in en.edits if e["title"] == PREFIX + "One"]
+
+
+# --- the sacred gate: held rows are never written; rows from before the gate are screened, not guessed ---
+
+def test_publish_skips_held_rows_but_ranking_lists_open_ones(q):
+    add(q, "Q1", "One"); add(q, "Q2", "Held")
+    q.set_outcome("Q2", 5, "pass", result(sacred=0.3, held=True))
+    q.set_status("Q2", "open", page=PREFIX + "Held")
+    en = FakeEn()
+    publish_all(q, en, {})
+    assert [e["title"] for e in en.edits][:-1] == [PREFIX + "One"]
+    assert f"[[{PREFIX}Held|" in en.edits[-1]["text"]  # still listed: nothing open is withdrawn
+
+
+def test_unscreened_row_is_not_published_until_screened(q, capsys):
+    add(q, "Q1", "One")
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {k: v for k, v in r.items() if k not in ("sacred", "held")})  # before the gate
+    en = FakeEn()
+    publish_all(q, en, {})
+    assert [e["title"] for e in en.edits] == [RANK]
+    assert "not screened (run screen)" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("how", ["held", "listed", "unscreened"])
+def test_votes_never_approve_a_blocked_proposal(q, capsys, how):
+    en = FakeEn()
+    open_page(q, en, "Q1", "One")
+    data = q.row("Q1").data[5]
+    if how == "held":
+        q.set_outcome("Q1", 5, "pass", {**data, "sacred": 0.3, "held": True})
+    elif how == "unscreened":
+        q.set_outcome("Q1", 5, "pass", {k: v for k, v in data.items() if k not in ("sacred", "held")})
+    cfg = {**CFG, "never_propose": [{"qid": "Q1", "name": "One", "reason": "desecrating"}] if how == "listed" else []}
+    en.votes[PREFIX + "One"] = 9
+    assert sync_votes(q, en, cfg) == {"approved": [], "declined": []}
+    assert q.row("Q1").status == "open" and q.row("Q1").votes == 9  # counted, not approved
+    assert "status=open" in en.pages[PREFIX + "One"][1]
+    assert "not approved" in capsys.readouterr().err
+
+
+def test_approved_report_leaves_out_held_and_listed_rows(q):
+    for qid in ("Q1", "Q2", "Q3"):
+        add(q, qid, f"T{qid}")
+        q.set_status(qid, "approved", page=PREFIX + f"T{qid}")
+    q.set_outcome("Q2", 5, "pass", result(sacred=0.4, held=True))
+    out = approved_report(q, {"never_propose": [{"qid": "Q3", "name": "x", "reason": "r"}]})
+    assert "(Q1)" in out and "(Q2)" not in out and "(Q3)" not in out
+
+
+def test_ranking_leaves_listed_works_out_of_translation_suggestions(q):
+    q.add("Q9", "art", "s", {"en": "Listed"}, {}, calibration=True)
+    q.set_outcome("Q9", 1, "translation", {"have": ["en"], "missing": ["it"]})
+    assert "Listed" in ranking(q, {})
+    assert "Listed" not in ranking(q, {"never_propose": [{"qid": "Q9", "name": "x", "reason": "r"}]})
+
+
+def test_approved_report_leaves_out_an_unscreened_row(q):
+    add(q, "Q1", "One")
+    q.set_status("Q1", "approved", page=PREFIX + "One")
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {k: v for k, v in r.items() if k not in ("sacred", "held")})
+    assert "(Q1)" not in approved_report(q, {})
