@@ -111,6 +111,8 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
 THEME_KEEP = 0.50  # a theme is proposed at this probability or above
 MAX_THEMES = 8  # the most themes one proposal lists, best first
 DIRECT_PASS = 0.80  # a direct Christian or biblical influence this probable is proposed even with no kept theme
+SACRED_DROP = 0.50  # a work this likely to mock, desecrate or degrade the sacred, or to be known for scandal, is dropped
+SACRED_HOLD = 0.25  # from here up to SACRED_DROP it is held: never published, listed for the author
 EXCERPT_WORDS = 25
 MAX_DOSSIER_CHARS = 20_000  # the most dossier text one Jev question is sent
 MAX_PARTS = 5  # a longer dossier is read in parts of MAX_DOSSIER_CHARS for the themes, at most this many
@@ -199,11 +201,16 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
     A theme is kept when its status is applied or author and its probability is at least THEME_KEEP; the best
     MAX_THEMES are listed. A row with no kept theme is dropped unless Jev finds a direct Christian or biblical
     influence at DIRECT_PASS or above (calibration rows pass with the result kept); the connection type is
-    shown on the proposal and never drops a row."""
+    shown on the proposal and never drops a row.
+
+    Every domain is also asked whether the work mocks, desecrates or degrades what Christians hold sacred, or is
+    known chiefly for scandal (judge.SACRED): at SACRED_DROP or above the row is dropped whatever its themes, and
+    from SACRED_HOLD it passes `held`, which publish never writes. Calibration rows pass with the score kept."""
     dossier = row.data.get(4, {"notes": [], "languages": {}})
     parts = _parts(dossier["notes"])
     text = _dossier_text(parts[0])
     connection = judge.connection(row, text)
+    sacred = judge.sacred(row, text)
     field = judge.field(row, text)
     names = {n.key: n.names["en"] for n in categories.leaf_themes(data)}
     best: dict[str, tuple[dict, int]] = {}
@@ -228,7 +235,10 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
                + ["Discernment", "See also", "References"])
     result = {"connection": connection, "field": field, "themes": themes, "outline": outline,
               "first_wiki": _first_wiki(dossier["languages"]),
-              "theme_scores": {k: v["p"] for k, (v, _) in best.items()}}
-    if not themes and not direct(connection) and not row.calibration:
+              "theme_scores": {k: v["p"] for k, (v, _) in best.items()},
+              "sacred": sacred, "held": SACRED_HOLD <= sacred < SACRED_DROP}
+    if row.calibration:
+        return "pass", result
+    if sacred >= SACRED_DROP or (not themes and not direct(connection)):
         return "drop", result
     return "pass", result

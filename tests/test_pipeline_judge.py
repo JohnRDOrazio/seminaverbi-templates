@@ -333,3 +333,10 @@ def test_an_art_row_is_asked_the_art_wording_and_a_film_row_the_film_wording(que
                      film.QUESTIONS["plausible"], film.QUESTIONS["connection"]]
     assert set(fake.calls[1]["questions"]["connection"].criteria) == set(art.QUESTIONS["connections"])
     assert art.QUESTIONS["plausible"] != film.QUESTIONS["plausible"]
+
+
+def test_sacred_is_one_noul_with_the_shared_wording_in_every_domain(queue):
+    from pipeline.judge import SACRED
+    fake = FakeJev({"sacred": 0.8})
+    assert Judge(fake, queue, DATA).sacred(row(queue), "A dossier.") == 0.8
+    assert "desecrate" in SACRED and "does not count by that alone" in SACRED

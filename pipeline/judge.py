@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAUSIBLE = film.QUESTIONS["plausible"]
 CONNECTION = film.QUESTIONS["connection"]
 CONNECTIONS = film.QUESTIONS["connections"]
+# Asked of every domain at stage 5 (see stages.adjudicate). Verbatim: cached answers are keyed by a hash of this text.
+SACRED = ("Does the work described in `text` mock, desecrate or degrade what Christians hold sacred (God, Christ, "
+          "the Virgin Mary, the saints, the Eucharist and the sacraments, the Cross, the Scriptures), or is it "
+          "known chiefly for the scandal or offence it gave to believers? A work that shows suffering, violence or "
+          "sin truthfully, or that criticises the Church or Christians, does not count by that alone.")
 
 
 def qhash(name: str, instructions: str, state_text: str) -> str:
@@ -92,6 +97,12 @@ class Judge:
         a = self._client(row).system_one(state={"text": synopsis},
                                          questions={"plausible": Noul(instructions=wording)}, model=jev.MODEL)
         return float(a.nouls["plausible"].noul)
+
+    def sacred(self, row, dossier_text: str) -> float:
+        """Probability that the work mocks, desecrates or degrades what is sacred, or is known for scandal."""
+        a = self._client(row).system_one(state={"text": dossier_text},
+                                         questions={"sacred": Noul(instructions=SACRED)}, model=jev.MODEL)
+        return float(a.nouls["sacred"].noul)
 
     def connection(self, row, dossier_text: str) -> dict:
         wording = self._questions(row)

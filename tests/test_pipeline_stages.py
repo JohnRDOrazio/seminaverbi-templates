@@ -141,9 +141,12 @@ EN = {n.key: n.names["en"] for n in categories.leaf_themes(DATA)}
 
 
 class FakeJudge:
-    def __init__(self, choice="direct", themes=None, pick=0):
-        self.choice, self._themes, self.pick = choice, themes or {}, pick
+    def __init__(self, choice="direct", themes=None, pick=0, sacred=0.0):
+        self.choice, self._themes, self.pick, self._sacred = choice, themes or {}, pick, sacred
         self.evidence_calls = []
+
+    def sacred(self, row, text):
+        return self._sacred
 
     def connection(self, row, text):
         self.text = text
@@ -315,3 +318,32 @@ def test_press_evidence_carries_the_note_label_and_other_evidence_does_not(q):
                                                "label": "Avvenire (2026-03-01): Titolo"}
     _, result = adjudicate(r, FakeJudge(themes={T1: {"p": 0.8, "status": "applied"}}, pick=1), DATA)
     assert result["themes"][0]["evidence"] == {"url": "http://w/1", "excerpt": "Some text."}
+
+
+# --- the sacred gate: no proposal that mocks, desecrates or degrades what Christians hold sacred ---
+
+A_THEME = {T1: {"p": 0.9, "status": "applied"}}
+
+
+def test_sacred_at_drop_threshold_drops_a_live_row(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.50), DATA)
+    assert outcome == "drop" and result["sacred"] == 0.50 and result["held"] is False
+
+
+def test_sacred_between_thresholds_passes_held(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.30), DATA)
+    assert outcome == "pass" and result["held"] is True
+
+
+def test_sacred_below_hold_is_not_held(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.24), DATA)
+    assert outcome == "pass" and result["held"] is False and result["sacred"] == 0.24
+
+
+def test_calibration_row_keeps_its_sacred_score_and_passes(q):
+    r = make_row(q, notes=[note()], languages={"en": 1}, calibration=True)
+    outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["sacred"] == 0.9

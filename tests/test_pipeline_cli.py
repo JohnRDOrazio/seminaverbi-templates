@@ -253,6 +253,9 @@ class CalibrationJudge:
     def plausible(self, row, synopsis):
         return 0.9
 
+    def sacred(self, row, text):
+        return 0.0
+
     def connection(self, row, text):
         return {"choice": "direct", "probabilities": {"direct": 0.8}, "confidence": 0.9}
 
@@ -585,6 +588,9 @@ class DomainJudge:
 
     def plausible(self, row, synopsis):
         return 0.9
+
+    def sacred(self, row, text):
+        return 0.0
 
     def connection(self, row, text):
         return {"choice": "seeds", "probabilities": {"seeds": 0.8}, "confidence": 0.9}
