@@ -135,3 +135,10 @@ def test_the_passage_takes_the_size_of_an_sv_quote():
     assert ".bibleget-quote .results p" in css and "font-size: inherit" in css
     # an SV quote is a <blockquote>: the text size on desktop, Minerva's 1.1em on mobile
     assert "body.skin-minerva .bibleget-quote .results" in css and "font-size: 1.1em" in css
+
+
+def test_heading_and_verse_numbers_are_not_bold():
+    from conftest import ROOT
+    css = (ROOT / "templates" / "SV Bible quote" / "styles.css").read_text(encoding="utf-8")
+    rule = css.split(".bibleget-quote .results .bookChapter,", 1)[1].split("}", 1)[0]
+    assert ".bibleget-quote .results .verseNum" in rule and "font-weight: normal" in rule

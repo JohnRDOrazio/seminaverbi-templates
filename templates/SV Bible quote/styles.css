@@ -10,3 +10,9 @@
 body.skin-minerva .bibleget-quote .results {
 	font-size: 1.1em;
 }
+
+/* The book and chapter heading and the verse numbers in normal weight: BibleGet makes them bold. */
+.bibleget-quote .results .bookChapter,
+.bibleget-quote .results .verseNum {
+	font-weight: normal;
+}
