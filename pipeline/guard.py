@@ -1,0 +1,14 @@
+"""The never-propose list (`never_propose` in config/pipeline.json): works the author has ruled out, for example as
+desecrating. A listed work is dropped at triage whatever source brought it in, is never published, and is never
+released from a benchmark. Calibration rows still run, so that the list's works stay measurable."""
+
+
+def never_propose(cfg: dict) -> dict[str, dict]:
+    """QID -> its entry (qid, name, reason)."""
+    return {e["qid"]: e for e in cfg.get("never_propose", [])}
+
+
+def excluded(qid: str, cfg: dict) -> str | None:
+    """The reason a work is never proposed, or None when it is not listed."""
+    entry = never_propose(cfg).get(qid)
+    return entry["reason"] if entry else None

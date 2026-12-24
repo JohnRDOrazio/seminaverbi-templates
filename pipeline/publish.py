@@ -2,6 +2,7 @@
 import re
 import sys
 
+from pipeline import guard
 from sync.wiki import SyncError
 
 PREFIX = "Semina Verbi:Article proposals/"
@@ -287,7 +288,7 @@ def publish(queue, en, cfg, domain: str | None = None) -> int:
     then the ranking page. A wiki error on one page skips it with a note; the others go on."""
     written = 0
     for row in queue.with_outcome(5, "pass"):
-        if (row.calibration or row.status == "declined" or _retired(row)
+        if (row.calibration or row.status == "declined" or _retired(row) or guard.excluded(row.qid, cfg)
                 or (domain is not None and row.domain != domain)):
             continue
         try:

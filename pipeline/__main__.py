@@ -19,7 +19,7 @@ import sys
 
 from typesafe_sdk import TypeSafeError
 
-from pipeline import calibration, load_config, stages
+from pipeline import calibration, guard, load_config, stages
 from pipeline.domains import DOMAINS, hold_benchmarks
 from pipeline.domains.common import domain_config
 from pipeline.publish import approved_report, publish, sync_votes
@@ -114,6 +114,9 @@ def _show(label: str, counts: dict) -> None:
 
 def _triage_stage(domain, cfg):
     def fn(row):
+        reason = None if row.calibration else guard.excluded(row.qid, cfg)
+        if reason:  # the author's never-propose list, before any domain rule
+            return "drop", {"reason": f"never propose: {reason}"}
         outcome, reason = domain.triage(row, cfg)
         return outcome, {"reason": reason}
     return fn
@@ -399,7 +402,11 @@ def cmd_release_benchmark(args, queue, cfg):
     """Release benchmark rows one QID at a time; any QID that is not a benchmark row changes nothing."""
     refused = False
     for qid in args.qids:
-        if queue.release_calibration(qid):
+        reason = guard.excluded(qid, cfg)
+        if reason:
+            print(f"{qid} is on the never-propose list ({reason}), nothing changed")
+            refused = True
+        elif queue.release_calibration(qid):
             print(f"released {qid}")
         else:
             print(f"{qid} is not a benchmark row, nothing changed")

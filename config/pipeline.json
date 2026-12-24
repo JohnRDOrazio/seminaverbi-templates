@@ -4,6 +4,13 @@
   "sitelink_floor": 15,
   "quick_drop": 0.25,
   "dossier_languages": 3,
+  "never_propose": [
+    {
+      "qid": "Q2417715",
+      "name": "Piss Christ (Andres Serrano)",
+      "reason": "desecrating: the author's ruling of 2026-12-24"
+    }
+  ],
   "film": {
     "seeds": {
       "vatican_page": "Vatican's list of films",
