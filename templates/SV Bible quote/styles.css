@@ -1,0 +1,12 @@
+/* SV Bible quote, shown as a block (inline=0): the passage takes the size of an SV quote's text.
+   BibleGet puts the verses in <p> elements outside any <blockquote>, so without this they take the size the
+   skins and the site CSS give every paragraph of an article: MediaWiki:Global.css's 1.4em on desktop,
+   Minerva's reader text-size setting on mobile. An SV quote is a <blockquote>, whose text keeps the size of
+   the page's text on desktop and Minerva's 1.1em on mobile. The heading (book and chapter) and the verse
+   numbers keep their size relative to the verses. */
+.bibleget-quote .results p {
+	font-size: inherit;
+}
+body.skin-minerva .bibleget-quote .results {
+	font-size: 1.1em;
+}
