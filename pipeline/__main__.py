@@ -22,7 +22,7 @@ from typesafe_sdk import TypeSafeError
 from pipeline import calibration, guard, load_config, stages
 from pipeline.domains import DOMAINS, hold_benchmarks
 from pipeline.domains.common import domain_config
-from pipeline.publish import approved_report, publish, sync_votes
+from pipeline.publish import approved_report, display_name, publish, sync_votes
 from pipeline.press.fetch import load_press_config
 from pipeline.press import stages as press_stages
 from pipeline.press.enrich import ENRICH_TITLE, enrichment, publish_enrichment
@@ -414,6 +414,17 @@ def cmd_release_benchmark(args, queue, cfg):
     return 1 if refused else 0
 
 
+def cmd_screen(args, queue, cfg):
+    """Ask the sacred question of the domain's rows already past stage 5 (open proposals included) and list the
+    ones held for the author. Nothing published is withdrawn."""
+    flagged = stages.screen(queue, _judge(queue), domain=args.domain)
+    for row in flagged:
+        result = row.data[5]
+        print(f"{row.qid}\t{display_name(row)}\tsacred {result['sacred']:.2f}\t"
+              f"{row.outcomes.get(5)}\t{row.status or '-'}\t{row.page or '-'}")
+    print(f"screen: {len(flagged)} held for the author")
+
+
 def build_parser() -> argparse.ArgumentParser:
     # the common options are accepted before or after the command
     common = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
@@ -424,7 +435,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m pipeline", parents=[common])
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("candidates", "covered", "triage", "quick", "dossier", "adjudicate", "publish", "calibrate",
-                 "votes", "approved"):
+                 "votes", "approved", "screen"):
         sub.add_parser(name, parents=[common])
     run = sub.add_parser("run", parents=[common])
     run.add_argument("--publish", action="store_true")
@@ -457,7 +468,7 @@ def parse_args(argv=None, parser=None) -> argparse.Namespace:
 
 COMMANDS = {"candidates": cmd_candidates, "publish": cmd_publish, "run": cmd_run, "calibrate": cmd_calibrate,
             "votes": cmd_votes, "approved": cmd_approved, "redo": cmd_redo, "skip": cmd_skip, "press": cmd_press,
-            "release-benchmark": cmd_release_benchmark,
+            "release-benchmark": cmd_release_benchmark, "screen": cmd_screen,
             **{n: cmd_stage for n in NAMES.values()}}
 
 

@@ -347,3 +347,27 @@ def test_calibration_row_keeps_its_sacred_score_and_passes(q):
     r = make_row(q, notes=[note()], languages={"en": 1}, calibration=True)
     outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
     assert outcome == "pass" and result["sacred"] == 0.9
+
+
+def test_screen_scores_only_unscored_rows_and_lists_the_held(q):
+    from pipeline.stages import screen
+    for qid, sacred in (("Q1", None), ("Q2", None), ("Q3", 0.1)):
+        q.add(qid, "film", "s", {"en": qid}, {}, data={"count": 30})
+        q.set_outcome(qid, 4, "pass", {"notes": [note(text=f"About {qid}.")], "languages": {"en": 1}})
+        q.set_outcome(qid, 5, "pass", {"themes": []} if sacred is None else {"themes": [], "sacred": sacred, "held": False})
+    q.set_status("Q2", "open", page="Proposal:Q2")
+
+    class Scores(FakeJudge):
+        def __init__(self):
+            super().__init__(); self.asked = []
+
+        def sacred(self, row, text):
+            self.asked.append(row.qid)
+            return {"Q1": 0.1, "Q2": 0.6}[row.qid]
+
+    judge = Scores()
+    flagged = screen(q, judge)
+    assert sorted(judge.asked) == ["Q1", "Q2"]  # Q3 already has a score
+    assert [r.qid for r in flagged] == ["Q2"]
+    assert q.row("Q2").outcomes[5] == "pass" and q.row("Q2").data[5]["held"] is True  # open: held, never dropped
+    assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.1, "held": False}

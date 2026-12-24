@@ -289,6 +289,7 @@ def publish(queue, en, cfg, domain: str | None = None) -> int:
     written = 0
     for row in queue.with_outcome(5, "pass"):
         if (row.calibration or row.status == "declined" or _retired(row) or guard.excluded(row.qid, cfg)
+                or row.data.get(5, {}).get("held")  # the sacred gate: listed for the author, never written
                 or (domain is not None and row.domain != domain)):
             continue
         try:

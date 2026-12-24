@@ -730,3 +730,20 @@ def test_a_command_the_domain_has_no_functions_for_says_so_before_any_work(argv,
     assert cli.main([*argv, "--domain", "partial", "--db", str(base)]) == 1
     assert capsys.readouterr().err == f"ERROR: the partial domain has no {missing} yet: {argv[0]} is not possible\n"
     assert done == [] and Queue(base).row("Q1").outcomes == {0: "pass"}
+
+
+def test_screen_lists_the_held_rows(base, monkeypatch, capsys):
+    queue = Queue(base)
+    queue.add("Q7", "film", "s", {"en": "Scandal"}, {}, data={"count": 30})
+    queue.set_outcome("Q7", 4, "pass", {"notes": [], "languages": {}})
+    queue.set_outcome("Q7", 5, "pass", {"themes": []})
+    queue.set_status("Q7", "open", page="Proposal:Scandal")
+
+    class J:
+        def sacred(self, row, text):
+            return 0.7
+
+    monkeypatch.setattr(cli, "_judge", lambda q: J())
+    assert cli.main(["screen", "--db", str(base)]) == 0
+    out = capsys.readouterr().out
+    assert "Q7\tScandal\tsacred 0.70\tpass\topen\tProposal:Scandal" in out and "screen: 1 held" in out

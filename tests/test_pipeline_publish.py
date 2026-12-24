@@ -755,3 +755,22 @@ def test_a_retired_part_is_not_counted_or_approved_but_a_decline_is_read_back(q)
     assert sync_votes(q, en, CFG) == {"approved": [], "declined": ["Q2"]}
     assert q.row("Q1").status == "open" and q.row("Q2").status == "declined"
     assert not [e for e in en.edits if e["title"] == PREFIX + "One"]
+
+
+# --- the sacred gate: held rows are never written; rows from before the gate are screened, not guessed ---
+
+def test_publish_skips_held_rows_but_ranking_lists_open_ones(q):
+    add(q, "Q1", "One"); add(q, "Q2", "Held")
+    q.set_outcome("Q2", 5, "pass", result(sacred=0.3, held=True))
+    q.set_status("Q2", "open", page=PREFIX + "Held")
+    en = FakeEn()
+    publish_all(q, en, {})
+    assert [e["title"] for e in en.edits][:-1] == [PREFIX + "One"]
+    assert f"[[{PREFIX}Held|" in en.edits[-1]["text"]  # still listed: nothing open is withdrawn
+
+
+def test_unscreened_row_is_published(q):
+    add(q, "Q1", "One")  # a result from before the gate: no sacred score
+    en = FakeEn()
+    publish_all(q, en, {})
+    assert en.edits[0]["title"] == PREFIX + "One"
