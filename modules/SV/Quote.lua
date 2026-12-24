@@ -54,6 +54,14 @@ local function langLabel(code, wikiLang)
 	return '<div class="sv-quote-lang">' .. Util.escape(name) .. '</div>'
 end
 
+-- The text on lines of its own, so MediaWiki wraps every paragraph in <p>, the first one too: on the line of
+-- the opening <div> the first paragraph stayed bare while those after a blank line became <p>, and the rules
+-- skins and site CSS give `p` (Minerva's text size, the farm's paragraph font) changed the font mid-quote.
+-- On its own line a leading list or table is also recognised. styles.css gives those <p> the quote's font.
+local function onOwnLines(text)
+	return '\n' .. text .. '\n'
+end
+
 function p.quote(frame)
 	local args = Args.get(frame)
 	local wikiLang = Util.lang()
@@ -69,10 +77,10 @@ function p.quote(frame)
 	local textCode = langCode(args.text_lang)
 	if args.original then
 		local code = langCode(args.original_lang)
-		out[#out + 1] = '<div class="sv-quote-original"' .. langAttrs(code) .. '>' .. args.original .. '</div>'
+		out[#out + 1] = '<div class="sv-quote-original"' .. langAttrs(code) .. '>' .. onOwnLines(args.original) .. '</div>'
 		out[#out + 1] = langLabel(code, wikiLang)  -- nil (no label) appends nothing
 	end
-	out[#out + 1] = '<div class="sv-quote-text"' .. langAttrs(textCode) .. '>' .. args.text .. '</div>'
+	out[#out + 1] = '<div class="sv-quote-text"' .. langAttrs(textCode) .. '>' .. onOwnLines(args.text) .. '</div>'
 	if args.original then
 		-- an omitted text_lang is the wiki's language; a malformed one names no language, so no label
 		local labelCode = wikiLang

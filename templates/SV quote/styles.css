@@ -1,3 +1,23 @@
+/* SV quote: every paragraph of a version is a <p> (the module puts the text on lines of its own). They take
+   the quote's own font, whatever the skin or the site CSS gives paragraphs (Minerva sizes every `p` by the
+   reader's text-size setting; MediaWiki:Global.css sets the farm's paragraph font), with no extra space
+   above the first one or below the last. */
+.sv-quote-text p,
+.sv-quote-original p {
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	text-align: inherit;
+}
+.sv-quote-text > p:first-child,
+.sv-quote-original > p:first-child {
+	margin-top: 0;
+}
+.sv-quote-text > p:last-child,
+.sv-quote-original > p:last-child {
+	margin-bottom: 0;
+}
+
 /* SV quote: the language of each version, in small text below it. */
 .sv-quote-lang {
 	margin: 0.1em 0 0.6em;

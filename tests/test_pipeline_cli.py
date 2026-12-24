@@ -6,7 +6,7 @@ from pipeline.domains import film
 from pipeline.queue import Queue
 from sync.wiki import REPO_WIKI
 
-SV_FIELD, SV_THEME = "P10768", "P10769"
+SV_FIELD, SV_THEME = "P32", "P33"
 
 
 class FakeJudge:
@@ -274,7 +274,7 @@ def test_calibrate_end_to_end_asks_only_the_repository(base, use_repository, mon
     repo = RepoWiki(en_members if REPO_WIKI == "en" else {},
                     {("en", "Ordet"): "Q10", ("it", "Ordet"): "Q10", ("enwiki", "Ordet (film)"): "Q10"},
                     {"Q10": {"en": "Ordet", "it": "Ordet", "enwiki": "Ordet (film)"}},
-                    {("Q10", SV_FIELD): ["Q48192"]})
+                    {("Q10", SV_FIELD): ["Q113"]})
     wikis = {lang: ClientWiki() for lang in cli.LANGS}
     wikis["en"] = ClientWiki(en_members)
     wikis["it"] = ClientWiki({"Category:Lungometraggi": [("Ordet", 0)]})
