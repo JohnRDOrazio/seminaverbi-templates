@@ -46,11 +46,6 @@ def test_inline_is_the_extension_tag():
     assert render("en", ref="Jn 3:16") == biblequote("Jn 3:16", "NABRE")
 
 
-@pytest.mark.parametrize("value", ["0", "false", "no"])
-def test_block_is_the_extension_tag(value):
-    assert render("en", ref="Jn 3:16", inline=value) == biblequote("Jn 3:16", "NABRE", inline="false")
-
-
 def test_note_follows_the_tag():
     assert render("fr", ref="Jean 3,16").startswith(biblequote("Jean 3,16", "NVBSE") + ' <small class="sv-bible-note">')
 
@@ -115,3 +110,35 @@ def test_book_names_bibleget_does_not_know_are_sent_in_a_form_it_does(lang, ref,
 ])
 def test_other_references_are_sent_unchanged(lang, ref):
     assert f"ref={ref}," in render(lang, ref=ref)
+
+
+def styles():
+    return tag("templatestyles", src="SV Bible quote/styles.css")
+
+
+@pytest.mark.parametrize("value", ["0", "false", "no"])
+def test_a_block_quote_loads_its_styles_before_the_passage(value):
+    # the passage is a <p> outside any block quote: without its own styles it takes the size skins and site
+    # CSS give every paragraph (Minerva's text-size setting, the farm's 1.4em on desktop), not an SV quote's
+    out = render("en", ref="Jn 3:16", inline=value)
+    assert out == styles() + biblequote("Jn 3:16", "NABRE", inline="false")
+
+
+def test_a_hover_quote_needs_no_styles():
+    # its popup is added outside the page content, where TemplateStyles do not reach
+    assert "templatestyles" not in render("en", ref="Jn 3:16")
+
+
+def test_the_passage_takes_the_size_of_an_sv_quote():
+    from conftest import ROOT
+    css = (ROOT / "templates" / "SV Bible quote" / "styles.css").read_text(encoding="utf-8")
+    assert ".bibleget-quote .results p" in css and "font-size: inherit" in css
+    # an SV quote is a <blockquote>: the text size on desktop, Minerva's 1.1em on mobile
+    assert "body.skin-minerva .bibleget-quote .results" in css and "font-size: 1.1em" in css
+
+
+def test_heading_and_verse_numbers_are_not_bold():
+    from conftest import ROOT
+    css = (ROOT / "templates" / "SV Bible quote" / "styles.css").read_text(encoding="utf-8")
+    rule = css.split(".bibleget-quote .results .bookChapter,", 1)[1].split("}", 1)[0]
+    assert ".bibleget-quote .results .verseNum" in rule and "font-weight: normal" in rule

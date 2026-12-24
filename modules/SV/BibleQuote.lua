@@ -61,11 +61,17 @@ function p._render(args, lang, frame)
 
 	-- A tag returned as a string is shown as text; it has to go through extensionTag, which hands the
 	-- values to the extension as they are (the extension escapes them).
+	local inline = isInline(args.inline)
 	local out = frame:extensionTag('biblequote', args.ref, {
 		ref = queryRef(args.ref, bible.query_books and bible.query_books[lang]),
 		version = version,
-		inline = isInline(args.inline) and 'true' or 'false',
+		inline = inline and 'true' or 'false',
 	})
+	if not inline then
+		-- A block passage takes the size of an SV quote's text (see the stylesheet). A hover quote needs
+		-- nothing: its popup is added outside the page content, where TemplateStyles do not reach.
+		out = frame:extensionTag('templatestyles', '', { src = 'SV Bible quote/styles.css' }) .. out
+	end
 	local versionLang = bible.version_lang[version]
 	if versionLang and versionLang ~= lang then
 		local name = Util.msg('langname_' .. versionLang, lang)
