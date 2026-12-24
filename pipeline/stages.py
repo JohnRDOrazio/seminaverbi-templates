@@ -258,19 +258,25 @@ def screen(queue, judge, domain: str | None = None) -> list:
     the gate, open proposals included. A row at SACRED_HOLD or above is marked `held`, so publish no longer writes
     it; one at SACRED_DROP or above that was never published is dropped. Nothing published is withdrawn: open
     rows are only held, for the author. Returns every live row whose stored score is SACRED_HOLD or above (held, or
-    dropped by the score), best first: read from the queue, so a run that stopped part way loses none of them."""
+    dropped by the score), best first: read from the queue, so a run that stopped part way loses none of them. A work
+    the author cleared is scored too, so publish sees it screened, but it is never held, dropped or listed."""
     cfg = load_config()
 
+    def live(row):
+        return row.status != "declined" and not row.calibration and (domain is None or row.domain == domain)
+
     def eligible(row):
-        return (not row.calibration and row.status != "declined" and not guard.cleared(row.qid, cfg)
-                and (domain is None or row.domain == domain))
+        return live(row) and not guard.cleared(row.qid, cfg)
 
     for row in queue.with_outcome(5, "pass"):
         result = row.data.get(5, {})
-        if not eligible(row) or "sacred" in result:
+        if not live(row) or "sacred" in result:
             continue
         dossier = row.data.get(4, {"notes": []})
         p = judge.sacred(row, _dossier_text(_parts(dossier["notes"])[0]))
+        if guard.cleared(row.qid, cfg):  # the author has ruled: the score is recorded, never applied
+            queue.set_outcome(row.qid, 5, "pass", {**result, "sacred": p, "held": False})
+            continue
         result = {**result, "sacred": p, "held": p >= SACRED_HOLD}
         drop = p >= SACRED_DROP and row.status is None
         queue.set_outcome(row.qid, 5, "drop" if drop else "pass", result)

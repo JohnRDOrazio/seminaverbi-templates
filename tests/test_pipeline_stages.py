@@ -404,3 +404,14 @@ def test_a_cleared_work_is_not_held_or_dropped_by_its_score(q, monkeypatch):
     r = make_row(q, notes=[note()], languages={"en": 1})
     outcome, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.9), DATA)
     assert outcome == "pass" and result["held"] is False and result["sacred"] == 0.9
+
+
+def test_screen_scores_a_cleared_row_without_holding_or_listing_it(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    q.add("Q1", "film", "s", {"en": "Q1"}, {}, data={"count": 30})
+    q.set_outcome("Q1", 4, "pass", {"notes": [note(text="About Q1.")], "languages": {"en": 1}})
+    q.set_outcome("Q1", 5, "pass", {"themes": []})
+    assert stages.screen(q, FakeJudge(sacred=0.9)) == []
+    assert q.row("Q1").outcomes[5] == "pass"
+    assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.9, "held": False}
