@@ -2,7 +2,7 @@
 import re
 import sys
 
-from pipeline import guard
+from pipeline import guard, load_config
 from sync.wiki import SyncError
 
 PREFIX = "Semina Verbi:Article proposals/"
@@ -165,6 +165,21 @@ def _display(title: str) -> str:
     return title.removeprefix(PREFIX)
 
 
+def blocked(row, cfg) -> str | None:
+    """Why the sacred gate keeps this row from being written or approved, or None. A listed work
+    (`never_propose`), a held row (sacred score from SACRED_HOLD), and a row judged before the gate (no sacred
+    score yet: run `screen`) are never written, counted to approval or handed to the writers."""
+    reason = guard.excluded(row.qid, cfg)
+    if reason:
+        return f"never propose: {reason}"
+    result = row.data.get(5, {})
+    if "sacred" not in result:
+        return "not screened (run screen)"
+    if result.get("held"):
+        return f"held for the author (sacred {result['sacred']:.2f})"
+    return None
+
+
 def _retired(row) -> bool:
     """A part folded into its whole after its proposal was published (see domains.common._fold_into_whole)."""
     return bool(row.data.get(0, {}).get("retired"))
@@ -288,9 +303,12 @@ def publish(queue, en, cfg, domain: str | None = None) -> int:
     then the ranking page. A wiki error on one page skips it with a note; the others go on."""
     written = 0
     for row in queue.with_outcome(5, "pass"):
-        if (row.calibration or row.status == "declined" or _retired(row) or guard.excluded(row.qid, cfg)
-                or row.data.get(5, {}).get("held")  # the sacred gate: listed for the author, never written
+        if (row.calibration or row.status == "declined" or _retired(row)
                 or (domain is not None and row.domain != domain)):
+            continue
+        why = blocked(row, cfg)
+        if why:  # the sacred gate: listed for the author, never written
+            print(f"publish: {row.page or row.qid} not written: {why}", file=sys.stderr)
             continue
         try:
             written += _publish_row(queue, en, row)
@@ -426,6 +444,10 @@ def sync_votes(queue, en, cfg) -> dict:
         queue.set_votes(row.qid, n)
         if n < cfg["vote_threshold"]:
             continue
+        why = blocked(row, cfg)
+        if why:  # counted, never approved: the author rules on it first
+            print(f"votes: {row.page} not approved: {why}", file=sys.stderr)
+            continue
         try:
             if not _write(en, row.page, _approver(row.qid)):
                 continue
@@ -447,10 +469,14 @@ def sync_votes(queue, en, cfg) -> dict:
 NOTE_CHARS = 400  # of each dossier note in the approved report
 
 
-def approved_report(queue) -> str:
-    """One block per approved row: what the article writer needs to start, the dossier notes included."""
+def approved_report(queue, cfg=None) -> str:
+    """One block per approved row: what the article writer needs to start, the dossier notes included. A row
+    the sacred gate blocks (see `blocked`) is left out."""
+    cfg = load_config() if cfg is None else cfg
     blocks = []
     for row in sorted(queue.by_status("approved"), key=lambda r: r.qid):
+        if guard.excluded(row.qid, cfg) or row.data.get(5, {}).get("held"):
+            continue
         data = row.data.get(5) or {}
         urls = []
         for note in (row.data.get(4) or {}).get("notes", []):

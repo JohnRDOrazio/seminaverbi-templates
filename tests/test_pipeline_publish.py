@@ -45,7 +45,7 @@ def result(**kw):
             "field": {"choice": "cinema", "probabilities": {"cinema": 0.7}},
             "themes": [{"key": "mercy", "p": 0.6, "status": "applied",
                         "evidence": {"url": "http://x/a", "excerpt": "He forgave | them }} all"}}],
-            "outline": ["Lead", "Story"], "first_wiki": "en"}
+            "outline": ["Lead", "Story"], "first_wiki": "en", "sacred": 0.0, "held": False}
     base.update(kw)
     return base
 
@@ -769,8 +769,37 @@ def test_publish_skips_held_rows_but_ranking_lists_open_ones(q):
     assert f"[[{PREFIX}Held|" in en.edits[-1]["text"]  # still listed: nothing open is withdrawn
 
 
-def test_unscreened_row_is_published(q):
-    add(q, "Q1", "One")  # a result from before the gate: no sacred score
+def test_unscreened_row_is_not_published_until_screened(q, capsys):
+    add(q, "Q1", "One")
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {k: v for k, v in r.items() if k not in ("sacred", "held")})  # before the gate
     en = FakeEn()
     publish_all(q, en, {})
-    assert en.edits[0]["title"] == PREFIX + "One"
+    assert [e["title"] for e in en.edits] == [RANK]
+    assert "not screened (run screen)" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("how", ["held", "listed", "unscreened"])
+def test_votes_never_approve_a_blocked_proposal(q, capsys, how):
+    en = FakeEn()
+    open_page(q, en, "Q1", "One")
+    data = q.row("Q1").data[5]
+    if how == "held":
+        q.set_outcome("Q1", 5, "pass", {**data, "sacred": 0.3, "held": True})
+    elif how == "unscreened":
+        q.set_outcome("Q1", 5, "pass", {k: v for k, v in data.items() if k not in ("sacred", "held")})
+    cfg = {**CFG, "never_propose": [{"qid": "Q1", "name": "One", "reason": "desecrating"}] if how == "listed" else []}
+    en.votes[PREFIX + "One"] = 9
+    assert sync_votes(q, en, cfg) == {"approved": [], "declined": []}
+    assert q.row("Q1").status == "open" and q.row("Q1").votes == 9  # counted, not approved
+    assert "status=open" in en.pages[PREFIX + "One"][1]
+    assert "not approved" in capsys.readouterr().err
+
+
+def test_approved_report_leaves_out_held_and_listed_rows(q):
+    for qid in ("Q1", "Q2", "Q3"):
+        add(q, qid, f"T{qid}")
+        q.set_status(qid, "approved", page=PREFIX + f"T{qid}")
+    q.set_outcome("Q2", 5, "pass", result(sacred=0.4, held=True))
+    out = approved_report(q, {"never_propose": [{"qid": "Q3", "name": "x", "reason": "r"}]})
+    assert "(Q1)" in out and "(Q2)" not in out and "(Q3)" not in out

@@ -244,6 +244,8 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
               "sacred": sacred, "held": SACRED_HOLD <= sacred < SACRED_DROP}
     if row.calibration:
         return "pass", result
+    if sacred >= SACRED_DROP and row.status is not None:  # already published (a redo): held, never withdrawn
+        return "pass", {**result, "held": True}
     if sacred >= SACRED_DROP or (not themes and not direct(connection)):
         return "drop", result
     return "pass", result

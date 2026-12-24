@@ -371,3 +371,10 @@ def test_screen_scores_only_unscored_rows_and_lists_the_held(q):
     assert [r.qid for r in flagged] == ["Q2"]
     assert q.row("Q2").outcomes[5] == "pass" and q.row("Q2").data[5]["held"] is True  # open: held, never dropped
     assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.1, "held": False}
+
+
+def test_a_published_row_redone_above_the_drop_is_held_not_dropped(q):
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    q.set_status(r.qid, "open", page="Proposal:X")
+    outcome, result = adjudicate(q.row(r.qid), FakeJudge("direct", A_THEME, sacred=0.9), DATA)
+    assert outcome == "pass" and result["held"] is True

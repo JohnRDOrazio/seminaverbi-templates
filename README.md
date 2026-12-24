@@ -135,7 +135,10 @@ python -m pipeline publish | votes | approved
   themes; from `SACRED_HOLD` (0.25) it is held: never published, listed for the author. Works that show suffering
   or sin truthfully, or criticise the Church, do not count by that alone. The calibration report shows the score.
 - `screen` asks the question of rows judged before the gate, open proposals included: an open proposal at 0.25 or
-  above is held (its page is no longer rewritten; nothing is withdrawn) and listed for the author.
+  above is held and listed for the author. Nothing is withdrawn: the page stays and the ranking lists it.
+- A listed, held or not-yet-screened row is never written by `publish`, never approved by `votes` (its votes are
+  still counted), and is left out of `approved`. Run `screen` once after upgrading, before `publish` or `votes`.
+  A published row whose redo scores at or above 0.50 is held, never dropped.
 
 A work on its domain's curated list (`works`) skips the quick check (stage 3): the author chose it, and the quick
 question discounts "one devotional image among many", which a famous work can look like from its lead alone.
