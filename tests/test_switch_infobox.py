@@ -7,7 +7,7 @@ from tools.switch_infobox import Unresolved, Value
 
 MAPPING = si.load_mapping()
 P = MAPPING["props"]
-FILM, PERSON = "Q13367", "Q13121"  # local items config/infobox_types.json maps to film / person
+FILM, PERSON = "Q145", "Q144"  # local items config/infobox_types.json maps to film / person
 
 
 def item_dv(q):
@@ -455,7 +455,7 @@ def test_bio_becomes_sv_bio_with_free_text():
     plan = si.plan_page(bio_page(), claims_of(repo.entity("Q200")), MAPPING, resolver("it", repo=repo, wikidata=wd))
     assert plan.blocked is None, plan.unresolved
     written = {prop: dv for prop, dv, _ in plan.writes}
-    assert written[P["sex_or_gender"]] == item_dv("Q246")
+    assert written[P["sex_or_gender"]] == item_dv("Q1")
     assert written[P["birth_place"]] == item_dv("Q30")
     assert written[P["birth_date"]]["value"]["time"] == "+1940-02-18T00:00:00Z"
     assert written[P["occupation"]] == item_dv("Q31")
@@ -519,7 +519,7 @@ def test_a_bio_page_without_an_infobox_needs_a_person_item():
 
 
 def test_bio_facts_on_the_item_are_not_written():
-    repo, wd = bio_world(sex_or_gender=[item_dv("Q246")], birth_place=[item_dv("Q30")],
+    repo, wd = bio_world(sex_or_gender=[item_dv("Q1")], birth_place=[item_dv("Q30")],
                          occupation=[item_dv("Q31")], country_of_citizenship=[item_dv("Q32")],
                          birth_date=[{"type": "time", "value": {"time": "+1940-02-18T00:00:00Z", "precision": 11}}])
     plan = si.plan_page(bio_page(), claims_of(repo.entity("Q200")), MAPPING, resolver("it", repo=repo, wikidata=wd))
@@ -624,7 +624,7 @@ def test_interwiki_wikipedia_links_resolve_on_that_wikipedia():
 def test_the_items_known_type_wins_over_the_old_box():
     # it.wiki's {{Artista musicale}} boxes bands too: the item says musical group
     text = "{{Artista musicale\n| immagine = Beatles.jpg\n}}\nTesto."
-    repo = Repo([entity("Q100", ["Q2404"], {"it": "The Beatles"})])
+    repo = Repo([entity("Q100", ["Q137"], {"it": "The Beatles"})])
     client = Client("it", repo, {}, images={"Beatles.jpg": "commons"})
     plan = si.plan_page(page(text, "it", "Beatles"), claims_of(repo.entity("Q100")), MAPPING,
                         resolver("it", repo=repo, client=client))
@@ -732,7 +732,7 @@ def test_missing_image_is_dropped_not_blocking(capsys):
 def test_a_row_the_shown_layout_lacks_is_still_written():
     # Infobox film on an item typed as a TV series: the tv layout has no director row, the fact stays
     repo, client = film_world()
-    repo.entity("Q100")["claims"][P["instance_of"]] = [statement(item_dv("Q6022"))]
+    repo.entity("Q100")["claims"][P["instance_of"]] = [statement(item_dv("Q140"))]
     plan = si.plan_page(page(FILM_TEXT), claims_of(repo.entity("Q100")), MAPPING, resolver(repo=repo, client=client))
     assert plan.layout == "tv"
     assert (P["director"], item_dv("Q501")) in [(p, dv) for p, dv, _ in plan.writes]
@@ -741,7 +741,7 @@ def test_a_row_the_shown_layout_lacks_is_still_written():
 
 def test_a_row_the_shown_layout_lacks_is_unresolved_when_unconvertible():
     repo, client = film_world()
-    repo.entity("Q100")["claims"][P["instance_of"]] = [statement(item_dv("Q6022"))]
+    repo.entity("Q100")["claims"][P["instance_of"]] = [statement(item_dv("Q140"))]
     text = FILM_TEXT.replace("[[Dave Wilson (director)|Dave Wilson]]", "Dave Wilson")
     plan = si.plan_page(page(text), claims_of(repo.entity("Q100")), MAPPING, resolver(repo=repo, client=client))
     assert ("director", "Dave Wilson") in plan.unresolved and plan.blocked
@@ -848,7 +848,7 @@ Text."""
 
 
 def tv_plan(first, released):
-    repo = Repo([entity("Q100", ["Q6022"], {"en": "Fringe"})], {("en", "Fringe"): "Q100"})
+    repo = Repo([entity("Q100", ["Q140"], {"en": "Fringe"})], {("en", "Fringe"): "Q100"})
     return si.plan_page(page(TV % (first, released), title="Fringe", label="Fringe"),
                         claims_of(repo.entity("Q100")), MAPPING, resolver(repo=repo))
 

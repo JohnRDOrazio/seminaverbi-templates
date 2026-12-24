@@ -47,7 +47,7 @@ def test_bible_defaults_cover_all_wikis():
 def test_data_loads_in_lua():
     data = LuaEnv().require("Module:SV/Data")
     assert data.bible.defaults.fr == "NVBSE"
-    assert data.wikibase.author == "P3990"
+    assert data.wikibase.author == "P3"
     assert data.i18n.it.discernment_heading == "Semi del Verbo e punti di attenzione"
 
 

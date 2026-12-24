@@ -8,20 +8,20 @@ LOTR = {
     "labels": {"en": "The Lord of the Rings", "it": "Il Signore degli Anelli"},
     "sitelinks": {"it": "Il Signore degli Anelli", "itwiki": "Il Signore degli Anelli"},
     "claims": {
-        "P725": [text("El Señor de los Anillos lectura.jpg")],
-        "P458": [mono("The Lord of the Rings", "en"), mono("Il Signore degli Anelli", "it")],
-        "P3990": [item("Q10")],
-        "P4788": [time("+1954-07-29T00:00:00Z", 11)],
-        "P501": [item("Q11")],
+        "P25": [text("El Señor de los Anillos lectura.jpg")],
+        "P2": [mono("The Lord of the Rings", "en"), mono("Il Signore degli Anelli", "it")],
+        "P3": [item("Q10")],
+        "P16": [time("+1954-07-29T00:00:00Z", 11)],
+        "P29": [item("Q11")],
     },
 }
 ENTITIES = {
     "Q4178": LOTR,
     "Q10": {"labels": {"en": "J. R. R. Tolkien", "it": "J. R. R. Tolkien"}, "sitelinks": {"itwiki": "J. R. R. Tolkien"}},
     "Q11": {"labels": {"it": "Il Silmarillion"}, "sitelinks": {"it": "Il Silmarillion"}},
-    "P3990": {"labels": {"en": "author", "it": "autore"}},
-    "P4788": {"labels": {"en": "publication date", "it": "data di pubblicazione"}},
-    "P501": {"labels": {"en": "followed by", "it": "seguito da"}},
+    "P3": {"labels": {"en": "author", "it": "autore"}},
+    "P16": {"labels": {"en": "publication date", "it": "data di pubblicazione"}},
+    "P29": {"labels": {"en": "followed by", "it": "seguito da"}},
 }
 
 
@@ -56,7 +56,7 @@ def test_param_overrides_item():
 
 def test_time_precision():
     assert row("data di pubblicazione", "j F Y|1954-07-29") in render()
-    year = dict(ENTITIES, Q4178=dict(LOTR, claims={"P4788": [time("+1954-00-00T00:00:00Z", 9)]}))
+    year = dict(ENTITIES, Q4178=dict(LOTR, claims={"P16": [time("+1954-00-00T00:00:00Z", 9)]}))
     assert row("data di pubblicazione", "1954") in render(entities=year)
 
 
@@ -81,14 +81,14 @@ def test_label_fallback():
 
 
 def test_cast_max():
-    film = {"Q1": {"labels": {"en": "Film"}, "claims": {"P552": [item(f"Q{n}") for n in range(100, 108)]}}}
+    film = {"Q1": {"labels": {"en": "Film"}, "claims": {"P9": [item(f"Q{n}") for n in range(100, 108)]}}}
     out = render(lang="en", page_entity="Q1", entities=film, type="film")
     assert out.count("Q10") == 6
 
 
 def test_person():
     person = {"Q2": {"labels": {"en": "Bach"}, "claims": {
-        "P4712": [time("+1685-03-31T00:00:00Z", 11)], "P818": [item("Q3")]}},
+        "P13": [time("+1685-03-31T00:00:00Z", 11)], "P17": [item("Q3")]}},
         "Q3": {"labels": {"en": "Eisenach"}, "sitelinks": {"enwiki": "Eisenach"}}}
     out = render(kind="person", lang="en", page_entity="Q2", entities=person)
     assert '<table class="sv-infobox sv-infobox-person">' in out
@@ -98,10 +98,10 @@ def test_person():
 
 def test_person_place_climbs_to_the_town():
     # Q3467 neighborhood, Q7267 street: classes in the place rows' "climb" list
-    person = {"Q2": {"labels": {"en": "Bowie"}, "claims": {"P818": [item("Q40")], "P915": [item("Q42")]}},
-              "Q40": {"labels": {"en": "Brixton"}, "claims": {"P2016": [item("Q3467")], "P294": [item("Q41")]}},
+    person = {"Q2": {"labels": {"en": "Bowie"}, "claims": {"P17": [item("Q40")], "P18": [item("Q42")]}},
+              "Q40": {"labels": {"en": "Brixton"}, "claims": {"P1": [item("Q3467")], "P27": [item("Q41")]}},
               "Q41": {"labels": {"en": "London"}, "sitelinks": {"enwiki": "London"}},
-              "Q42": {"labels": {"en": "Lafayette Street"}, "claims": {"P2016": [item("Q7267")]}}}
+              "Q42": {"labels": {"en": "Lafayette Street"}, "claims": {"P1": [item("Q7267")]}}}
     out = render(kind="person", lang="en", page_entity="Q2", entities=person)
     assert row("birth_place", "[[wikipedia:en:London|London]]") in out
     # no located-in statement: the place as stored
@@ -109,16 +109,16 @@ def test_person_place_climbs_to_the_town():
 
 
 def test_two_places_climbing_to_one_town_show_it_once():
-    person = {"Q2": {"labels": {"en": "X"}, "claims": {"P818": [item("Q40"), item("Q43")]}},
-              "Q40": {"labels": {"en": "Brixton"}, "claims": {"P2016": [item("Q3467")], "P294": [item("Q41")]}},
-              "Q43": {"labels": {"en": "Soho"}, "claims": {"P2016": [item("Q3467")], "P294": [item("Q41")]}},
+    person = {"Q2": {"labels": {"en": "X"}, "claims": {"P17": [item("Q40"), item("Q43")]}},
+              "Q40": {"labels": {"en": "Brixton"}, "claims": {"P1": [item("Q3467")], "P27": [item("Q41")]}},
+              "Q43": {"labels": {"en": "Soho"}, "claims": {"P1": [item("Q3467")], "P27": [item("Q41")]}},
               "Q41": {"labels": {"en": "London"}, "sitelinks": {"enwiki": "London"}}}
     out = render(kind="person", lang="en", page_entity="Q2", entities=person)
     assert row("birth_place", "[[wikipedia:en:London|London]]") in out
 
 
 def test_values_are_escaped():
-    evil = {"Q5": {"labels": {"en": 'A <b>"x"'}, "claims": {"P3990": [item("Q6")]}}, "Q6": {"labels": {"en": "<i>y"}}}
+    evil = {"Q5": {"labels": {"en": 'A <b>"x"'}, "claims": {"P3": [item("Q6")]}}, "Q6": {"labels": {"en": "<i>y"}}}
     out = render(lang="en", page_entity="Q5", entities=evil)
     assert "<b>" not in out and "<i>" not in out
 
@@ -136,17 +136,17 @@ def with_claims(**claims):
 
 def test_bc_date_is_year_only():
     # formatDate cannot take a negative year (e.g. Virgil, born 15 October 70 BC, day precision)
-    out = render(entities=with_claims(P4788=[time("-0070-10-15T00:00:00Z", 11)]))
+    out = render(entities=with_claims(P16=[time("-0070-10-15T00:00:00Z", 11)]))
     assert row("data di pubblicazione", "70 a.C.") in out
 
 
 def test_early_year_zero_padded():
-    out = render(entities=with_claims(P4788=[time("+0354-11-13T00:00:00Z", 11)]))
+    out = render(entities=with_claims(P16=[time("+0354-11-13T00:00:00Z", 11)]))
     assert row("data di pubblicazione", "j F Y|0354-11-13") in out
 
 
 def test_only_first_image():
-    out = render(entities=with_claims(P725=[text("One.jpg"), text("Two.jpg")]))
+    out = render(entities=with_claims(P25=[text("One.jpg"), text("Two.jpg")]))
     assert "[[File:One.jpg|frameless|upright=1.15]]" in out
     assert "Two.jpg" not in out
 
@@ -157,19 +157,19 @@ def ranked(statement, rank):
 
 def test_preferred_rank_wins():
     # Wikibase shows the preferred statements when there are any
-    out = render(entities=with_claims(P725=[ranked(text("One.jpg"), "normal"), ranked(text("Two.jpg"), "preferred")]))
+    out = render(entities=with_claims(P25=[ranked(text("One.jpg"), "normal"), ranked(text("Two.jpg"), "preferred")]))
     assert "[[File:Two.jpg|frameless|upright=1.15]]" in out
     assert "One.jpg" not in out
 
 
 def test_julian_leap_day_kept():
     # 29 February 1500 exists in the Julian calendar only; formatDate would roll it to 1 March
-    out = render(entities=with_claims(P4788=[time("+1500-02-29T00:00:00Z", 11)]))
+    out = render(entities=with_claims(P16=[time("+1500-02-29T00:00:00Z", 11)]))
     assert row("data di pubblicazione", "29 F Y|1500-02-01") in out
 
 
 def date_row(iso, precision, lang="it"):
-    out = render(lang=lang, entities=with_claims(P4788=[time(iso, precision)]))
+    out = render(lang=lang, entities=with_claims(P16=[time(iso, precision)]))
     label = "data di pubblicazione" if lang == "it" else "publication date"
     return out, label
 
@@ -199,13 +199,13 @@ def test_bc_century():
     assert row(label, "V secolo a.C.") in out
 
 
-# --- categories from the item's SV field / SV Gospel theme statements (P10768 / P10769) ---
+# --- categories from the item's SV field / SV Gospel theme statements (P32 / P33) ---
 
-MUSIC, FAITH, LOVE = "Q47743", "Q47888", None
+MUSIC, FAITH, LOVE = "Q15", "Q47888", None
 
 
 def cat_entities(field=(MUSIC,), themes=(FAITH,), extra=None):
-    claims = {"P10768": [item(q) for q in field], "P10769": [item(q) for q in themes]}
+    claims = {"P32": [item(q) for q in field], "P33": [item(q) for q in themes]}
     ents = dict(ENTITIES)
     ents["Q4178"] = dict(LOTR, claims=dict(LOTR["claims"], **claims))
     ents[MUSIC] = {"labels": {"it": "Musica"}, "sitelinks": {"it": "Categoria:Musica", "en": "Category:Music"}}
@@ -254,7 +254,7 @@ def test_theme_value_that_is_a_field_is_not_a_theme():
 
 
 def test_two_fields_first_used_and_tracked():
-    ents = cat_entities(field=(MUSIC, "Q47734"), extra={"Q47734": {"sitelinks": {"it": "Categoria:Arti"}}})
+    ents = cat_entities(field=(MUSIC, "Q6"), extra={"Q6": {"sitelinks": {"it": "Categoria:Arti"}}})
     out = categories(entities=ents)
     assert "[[Category:Musica]]" in out and "Categoria:Arti" not in out and "[[Category:Arti]]" not in out
     assert f"[[Category:{msg('it', 'category_two_fields')}]]" in out
@@ -276,28 +276,28 @@ def test_item_param_names_the_item():
     assert "[[Category:Musica]]" in categories(page_entity=None, item="Q4178")
 
 
-# --- {{SV infobox}}: the layout follows the item's instance of (P2016) ---
+# --- {{SV infobox}}: the layout follows the item's instance of (P1) ---
 
 def auto(instance_of, lang="it", **args):
     ents = dict(ENTITIES)
-    ents["Q4178"] = dict(LOTR, claims=dict(LOTR["claims"], P2016=[item(q) for q in instance_of]))
+    ents["Q4178"] = dict(LOTR, claims=dict(LOTR["claims"], P1=[item(q) for q in instance_of]))
     env = LuaEnv(lang=lang, entities=ents, page_entity="Q4178", page_title="Pagina")
     ctx = env.lua.table_from({"lang": lang, "entity_id": "Q4178", "frame": env.frame()})
     return env.call("Module:SV/Infobox", "_render", "auto", env.lua.table_from(args), ctx)
 
 
 def test_auto_picks_film_from_instance_of():
-    assert '<table class="sv-infobox sv-infobox-film">' in auto(["Q13367"])
+    assert '<table class="sv-infobox sv-infobox-film">' in auto(["Q145"])
 
 
 def test_auto_type_param_wins():
-    assert '<table class="sv-infobox sv-infobox-tv">' in auto(["Q13367"], type="tv")
+    assert '<table class="sv-infobox sv-infobox-tv">' in auto(["Q145"], type="tv")
 
 
 def test_auto_first_mapped_instance_wins():
-    assert '<table class="sv-infobox sv-infobox-person">' in auto(["Q13121", "Q13367"])
-    assert '<table class="sv-infobox sv-infobox-film">' in auto(["Q13367", "Q13121"])
-    out = auto(["Q999", "Q13121"])  # an unmapped value first is skipped
+    assert '<table class="sv-infobox sv-infobox-person">' in auto(["Q144", "Q145"])
+    assert '<table class="sv-infobox sv-infobox-film">' in auto(["Q145", "Q144"])
+    out = auto(["Q999", "Q144"])  # an unmapped value first is skipped
     assert '<table class="sv-infobox sv-infobox-person">' in out
     assert msg("it", "infobox_unknown_type") not in out
 
@@ -313,11 +313,11 @@ def test_auto_no_instance_of_tracked():
 
 
 def test_auto_human_is_person():
-    assert '<table class="sv-infobox sv-infobox-person">' in auto(["Q13121"])
+    assert '<table class="sv-infobox sv-infobox-person">' in auto(["Q144"])
 
 
 def test_auto_group_layout():
-    assert '<table class="sv-infobox sv-infobox-group">' in auto(["Q2404"])
+    assert '<table class="sv-infobox sv-infobox-group">' in auto(["Q137"])
 
 
 def test_sortkey_space_entity_becomes_a_space():
@@ -327,7 +327,7 @@ def test_sortkey_space_entity_becomes_a_space():
 def test_person_occupation_capped_at_three():
     # David Bowie's item has 22 occupations: the row shows the first three, in item order
     jobs = {f"Q{n}": {"labels": {"en": f"job{n}"}} for n in range(300, 305)}
-    person = {"Q2": {"labels": {"en": "Bowie"}, "claims": {"P63": [item(q) for q in jobs]}}, **jobs}
+    person = {"Q2": {"labels": {"en": "Bowie"}, "claims": {"P11": [item(q) for q in jobs]}}, **jobs}
     out = render(kind="person", lang="en", page_entity="Q2", entities=person)
     assert row("occupation", "job300, job301, job302") in out
     assert "job303" not in out
@@ -344,7 +344,7 @@ def cal_time(iso, precision, model):
 
 
 def julian_row(iso, precision=11, model=JULIAN):
-    out = render(entities=with_claims(P4788=[cal_time(iso, precision, model)]))
+    out = render(entities=with_claims(P16=[cal_time(iso, precision, model)]))
     return out
 
 
@@ -426,23 +426,23 @@ def test_white_on_every_band_colour_meets_wcag_aa_and_the_kind_label_is_not_dimm
 
 
 def occupation_person(gender=None, lang="it"):
-    claims = {"P63": [item("Q50")]}
+    claims = {"P11": [item("Q50")]}
     if gender:
-        claims["P1018"] = [item(gender)]
+        claims["P12"] = [item(gender)]
     return render(kind="person", lang=lang, page_entity="Q2", entities={
         "Q2": {"labels": {"it": "X", "en": "X"}, "claims": claims},
         "Q50": {"labels": {"it": "cantautore", "en": "singer-songwriter"},
                 "sitelinks": {"itwiki": "Cantautore", "enwiki": "Singer-songwriter"},
-                "claims": {"P1451": [mono("cantautrice", "it")]}},
+                "claims": {"P34": [mono("cantautrice", "it")]}},
         "Q99": {"labels": {"it": "non binario"}}})
 
 
 def test_occupation_takes_the_female_form_for_a_woman():
-    assert "[[wikipedia:it:Cantautore|cantautrice]]" in occupation_person("Q247")
+    assert "[[wikipedia:it:Cantautore|cantautrice]]" in occupation_person("Q2")
 
 
 def test_occupation_keeps_the_label_for_a_man_or_no_stated_gender():
-    assert "[[wikipedia:it:Cantautore|cantautore]]" in occupation_person("Q246")
+    assert "[[wikipedia:it:Cantautore|cantautore]]" in occupation_person("Q1")
     assert "[[wikipedia:it:Cantautore|cantautore]]" in occupation_person()
 
 
@@ -452,21 +452,21 @@ def test_occupation_without_a_shared_form_falls_back_to_the_label():
 
 
 def test_english_occupation_without_female_form_keeps_the_label():
-    assert "[[wikipedia:en:Singer-songwriter|singer-songwriter]]" in occupation_person("Q247", lang="en")
+    assert "[[wikipedia:en:Singer-songwriter|singer-songwriter]]" in occupation_person("Q2", lang="en")
 
 
 def test_female_form_is_used_when_the_occupation_has_no_label():
     out = render(kind="person", lang="it", page_entity="Q2", entities={
-        "Q2": {"labels": {"it": "X"}, "claims": {"P63": [item("Q50")], "P1018": [item("Q247")]}},
-        "Q50": {"sitelinks": {"itwiki": "Cantautore"}, "claims": {"P1451": [mono("cantautrice", "it")]}}})
+        "Q2": {"labels": {"it": "X"}, "claims": {"P11": [item("Q50")], "P12": [item("Q2")]}},
+        "Q50": {"sitelinks": {"itwiki": "Cantautore"}, "claims": {"P34": [mono("cantautrice", "it")]}}})
     assert "[[wikipedia:it:Cantautore|cantautrice]]" in out
 
 
 def test_female_form_markup_is_shown_literally():
     out = render(kind="person", lang="it", page_entity="Q2", entities={
-        "Q2": {"labels": {"it": "X"}, "claims": {"P63": [item("Q50")], "P1018": [item("Q247")]}},
+        "Q2": {"labels": {"it": "X"}, "claims": {"P11": [item("Q50")], "P12": [item("Q2")]}},
         "Q50": {"labels": {"it": "cantautore"}, "sitelinks": {"itwiki": "Cantautore"},
-                "claims": {"P1451": [mono("canta]]utrice", "it")]}}})
+                "claims": {"P34": [mono("canta]]utrice", "it")]}}})
     assert "[[wikipedia:it:Cantautore|canta&#93;&#93;utrice]]" in out
 
 
@@ -499,20 +499,20 @@ def test_a_musical_work_shows_when_it_was_composed(layout):
 
 def test_a_composed_row_reads_the_inception_of_the_item():
     out = render(type="composition", lang="en", page_entity="Q90", entities={
-        "Q90": {"labels": {"en": "Legend"}, "claims": {"P4732": [time("+1883-00-00T00:00:00Z", 9)]}}})
+        "Q90": {"labels": {"en": "Legend"}, "claims": {"P15": [time("+1883-00-00T00:00:00Z", 9)]}}})
     assert row("composed", "1883") in out
 
 
 @pytest.mark.parametrize("instance_of, layout", [
-    ("Q48432", "composition"),  # musical work/composition (Legend, the Liturgy)
-    ("Q48444", "work"),         # Christmas tradition (Christmas tree)
-    ("Q47641", "work"),         # fictional extraterrestrial species (New Gods)
-    ("Q9210", "work"),          # fictional humanoid species (New Gods)
-    ("Q6116", "work"),          # tradition (Easter bread)
-    ("Q2259", "song"),          # song
-    ("Q6194", "song"),          # single (the Nek and Mannoia songs)
-    ("Q47518", "work"),         # serverless RDBMS (SQLite)
-    ("Q47517", "work"),         # public-domain software (SQLite)
+    ("Q150", "composition"),  # musical work/composition (Legend, the Liturgy)
+    ("Q151", "work"),         # Christmas tradition (Christmas tree)
+    ("Q153", "work"),         # fictional extraterrestrial species (New Gods)
+    ("Q143", "work"),          # fictional humanoid species (New Gods)
+    ("Q141", "work"),          # tradition (Easter bread)
+    ("Q136", "song"),          # song
+    ("Q142", "song"),          # single (the Nek and Mannoia songs)
+    ("Q147", "work"),         # serverless RDBMS (SQLite)
+    ("Q146", "work"),         # public-domain software (SQLite)
 ])
 def test_auto_maps_the_types_of_existing_articles(instance_of, layout):
     out = auto([instance_of])

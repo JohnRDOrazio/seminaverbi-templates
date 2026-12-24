@@ -46,18 +46,18 @@ NEK, BOWIE = "Q100", "Q200"
 SASSUOLO, LONDON, NEW_YORK = "Q10", "Q11", "Q12"
 SINGER, ACTOR = "Q20", "Q21"
 ITALY, UK = "Q30", "Q31"
-MALE, FEMALE = "Q246", "Q247"
+MALE, FEMALE = "Q1", "Q2"
 
 
 def nek(gender=MALE, **claims):
     base = {
-        "P4712": [time("+1972-01-06T00:00:00Z", 11)],
-        "P818": [item(SASSUOLO)],
-        "P63": [item(SINGER)],
-        "P1617": [item(ITALY)],
+        "P13": [time("+1972-01-06T00:00:00Z", 11)],
+        "P17": [item(SASSUOLO)],
+        "P11": [item(SINGER)],
+        "P20": [item(ITALY)],
     }
     if gender:
-        base["P1018"] = [item(gender)]
+        base["P12"] = [item(gender)]
     base.update(claims)
     return {"id": NEK, "labels": {lang: "Nek" for lang in ("it", "en", "es", "fr", "de", "pt")},
             "claims": {k: v for k, v in base.items() if v is not None}}
@@ -69,13 +69,13 @@ BASE = {
         "id": BOWIE,
         "labels": {"it": "David Bowie"},
         "claims": {
-            "P4712": [time("+1947-01-08T00:00:00Z", 11)],
-            "P818": [item(LONDON)],
-            "P4723": [time("+2016-01-10T00:00:00Z", 11)],
-            "P915": [item(NEW_YORK)],
-            "P63": [item(SINGER)],
-            "P1617": [item(UK)],
-            "P1018": [item(MALE)],
+            "P13": [time("+1947-01-08T00:00:00Z", 11)],
+            "P17": [item(LONDON)],
+            "P14": [time("+2016-01-10T00:00:00Z", 11)],
+            "P18": [item(NEW_YORK)],
+            "P11": [item(SINGER)],
+            "P20": [item(UK)],
+            "P12": [item(MALE)],
         },
     },
     SASSUOLO: {"labels": {"it": "Sassuolo", "en": "Sassuolo"}},
@@ -84,18 +84,18 @@ BASE = {
     SINGER: {
         "labels": {"it": "cantautore", "en": "singer-songwriter", "es": "cantautor",
                    "fr": "auteur-compositeur-interprète", "de": "Liedermacher", "pt": "cantautor"},
-        "claims": {"P1451": [mono("cantautrice", "it"), mono("cantautora", "es"),
+        "claims": {"P34": [mono("cantautrice", "it"), mono("cantautora", "es"),
                              mono("Liedermacherin", "de")]},
     },
-    ACTOR: {"labels": {"it": "attore", "en": "actor"}, "claims": {"P1451": [mono("attrice", "it")]}},
+    ACTOR: {"labels": {"it": "attore", "en": "actor"}, "claims": {"P34": [mono("attrice", "it")]}},
     ITALY: {
         "labels": {"it": "Italia"},
-        "claims": {"P489": [mono("italiano", "it"), mono("italiana", "it"), mono("Italian", "en"),
+        "claims": {"P30": [mono("italiano", "it"), mono("italiana", "it"), mono("Italian", "en"),
                             mono("italiano", "es"), mono("italiana", "es"), mono("italien", "fr"),
                             mono("italienne", "fr"), mono("italienisch", "de"), mono("Italiener", "de"),
                             mono("italiano", "pt")]},
     },
-    UK: {"labels": {"it": "Regno Unito"}, "claims": {"P489": [mono("britannico", "it")]}},
+    UK: {"labels": {"it": "Regno Unito"}, "claims": {"P30": [mono("britannico", "it")]}},
 }
 
 
@@ -135,7 +135,7 @@ def test_it_dead_male():
 
 
 def test_it_dead_female():
-    ents = dict(BASE, **{BOWIE: dict(BASE[BOWIE], claims=dict(BASE[BOWIE]["claims"], P1018=[item(FEMALE)]))})
+    ents = dict(BASE, **{BOWIE: dict(BASE[BOWIE], claims=dict(BASE[BOWIE]["claims"], P12=[item(FEMALE)]))})
     # "britannico" alone: its feminine follows the -o → -a rule
     assert bio(page_entity=BOWIE, entities=ents) == \
         "David Bowie (Londra, 8 gennaio 1947 – New York, 10 gennaio 2016) è stata una cantautrice britannica"
@@ -172,8 +172,8 @@ def test_unknown_gender():
 
 
 def test_missing_birth_data():
-    assert bio(entities=with_nek(P4712=None, P818=None)) == "Nek è un cantautore italiano"
-    assert bio("en", entities=with_nek(P4712=None, P818=None)) == "Nek is an Italian singer-songwriter"
+    assert bio(entities=with_nek(P13=None, P17=None)) == "Nek è un cantautore italiano"
+    assert bio("en", entities=with_nek(P13=None, P17=None)) == "Nek is an Italian singer-songwriter"
 
 
 def test_birth_place_only_reads_naturally_in_each_language():
@@ -185,16 +185,16 @@ def test_birth_place_only_reads_naturally_in_each_language():
         "pt": "Nek (Sassuolo) é um cantautor italiano",
     }
     for lang, text in expected.items():
-        assert bio(lang, entities=with_nek(P4712=None)) == text
+        assert bio(lang, entities=with_nek(P13=None)) == text
 
 
 def test_birth_place_only_or_date_only():
-    assert bio(entities=with_nek(P4712=None)) == "Nek (Sassuolo) è un cantautore italiano"
-    assert bio("en", entities=with_nek(P818=None)) == "Nek (born 6 January 1972) is an Italian singer-songwriter"
+    assert bio(entities=with_nek(P13=None)) == "Nek (Sassuolo) è un cantautore italiano"
+    assert bio("en", entities=with_nek(P17=None)) == "Nek (born 6 January 1972) is an Italian singer-songwriter"
 
 
 def test_no_occupation():
-    assert bio(entities=with_nek(P63=None), note=NOTE) == \
+    assert bio(entities=with_nek(P11=None), note=NOTE) == \
         "Nek, pseudonimo di Filippo Neviani (Sassuolo, 6 gennaio 1972)"
 
 
@@ -209,14 +209,14 @@ def test_name_param():
 
 
 def test_several_occupations():
-    ents = with_nek(P63=[item(SINGER), item(ACTOR)])
+    ents = with_nek(P11=[item(SINGER), item(ACTOR)])
     assert bio(entities=ents) == "Nek (Sassuolo, 6 gennaio 1972) è un cantautore e attore italiano"
-    ents = with_nek(gender=FEMALE, P63=[item(SINGER), item(ACTOR)])
+    ents = with_nek(gender=FEMALE, P11=[item(SINGER), item(ACTOR)])
     assert bio(entities=ents) == "Nek (Sassuolo, 6 gennaio 1972) è una cantautrice e attrice italiana"
 
 
 def test_occupation_without_label_in_language_is_left_out():
-    ents = with_nek(P63=[item(ACTOR), item(SINGER)])
+    ents = with_nek(P11=[item(ACTOR), item(SINGER)])
     assert bio("es", entities=ents) == "Nek (Sassuolo, 6 de enero de 1972) es un cantautor italiano"
 
 
@@ -232,7 +232,7 @@ def test_place_link():
 
 def test_no_categories_no_newline():
     for lang in ("it", "en", "es", "fr", "de", "pt"):
-        for ents in (BASE, with_nek(P63=None), with_nek(gender=None), {NEK: {"labels": {}, "claims": {}}}):
+        for ents in (BASE, with_nek(P11=None), with_nek(gender=None), {NEK: {"labels": {}, "claims": {}}}):
             out = bio(lang, entities=ents, ref="<ref>x</ref>")
             assert "[[Category:" not in out and "\n" not in out and "()" not in out
 
@@ -346,7 +346,7 @@ def test_en_article_whatever_the_gender():
         "Nek (born 6 January 1972 in Sassuolo) is an Italian singer-songwriter"
     assert bio("en", entities=with_nek(gender=FEMALE)) == \
         "Nek (born 6 January 1972 in Sassuolo) is an Italian singer-songwriter"
-    ents = dict(BASE, **{ITALY: {"claims": {"P489": [mono("European", "en")]}}})
+    ents = dict(BASE, **{ITALY: {"claims": {"P30": [mono("European", "en")]}}})
     assert bio("en", entities=ents) == "Nek (born 6 January 1972 in Sassuolo) is a European singer-songwriter"
 
 
@@ -394,24 +394,24 @@ def test_demonym_lone_feminine_pt():
 
 
 def test_novalue_death_means_living():
-    assert bio(entities=with_nek(P4723=[novalue()])) == "Nek (Sassuolo, 6 gennaio 1972) è un cantautore italiano"
-    assert bio("en", entities=with_nek(P915=[novalue()])) == \
+    assert bio(entities=with_nek(P14=[novalue()])) == "Nek (Sassuolo, 6 gennaio 1972) è un cantautore italiano"
+    assert bio("en", entities=with_nek(P18=[novalue()])) == \
         "Nek (born 6 January 1972 in Sassuolo) is an Italian singer-songwriter"
     # unknown value: dead, with an unknown death
-    assert bio(entities=with_nek(P4723=[somevalue()])) == \
+    assert bio(entities=with_nek(P14=[somevalue()])) == \
         "Nek (Sassuolo, 6 gennaio 1972 – ?) è stato un cantautore italiano"
 
 
 def test_unlabelled_place_left_out():
     ents = dict(BASE, **{SASSUOLO: {"labels": {"fr": "Sassuolo"}}})
     assert bio(entities=ents) == "Nek (6 gennaio 1972) è un cantautore italiano"
-    assert bio("en", entities=with_nek(P4712=None) | {SASSUOLO: {}}) == "Nek is an Italian singer-songwriter"
+    assert bio("en", entities=with_nek(P13=None) | {SASSUOLO: {}}) == "Nek is an Italian singer-songwriter"
 
 
 def test_occupations_capped_like_the_infobox():
     # Bach's item has 11 occupations: the sentence names the first three, in item order
     jobs = {f"Q{n}": {"labels": {"it": f"mestiere{n}"}} for n in range(300, 305)}
-    ents = dict(BASE, **jobs, **{NEK: nek(gender=None, P63=[item(q) for q in jobs])})
+    ents = dict(BASE, **jobs, **{NEK: nek(gender=None, P11=[item(q) for q in jobs])})
     assert bio(entities=ents) == \
         "Nek (Sassuolo, 6 gennaio 1972) è mestiere300, mestiere301 e mestiere302 italiano"
 
@@ -436,10 +436,10 @@ def test_bach_julian_birth_date_shown_gregorian():
     julian["mainsnak"]["datavalue"]["value"]["calendarmodel"] = "http://www.wikidata.org/entity/Q1985786"
     gregorian = time("+1685-03-31T00:00:00Z", 11)
     gregorian["mainsnak"]["datavalue"]["value"]["calendarmodel"] = "http://www.wikidata.org/entity/Q1985727"
-    assert bio("en", entities=with_nek(P4712=[julian, gregorian], P818=None)).startswith("Nek (born 31 March 1685)")
+    assert bio("en", entities=with_nek(P13=[julian, gregorian], P17=None)).startswith("Nek (born 31 March 1685)")
 
 
-# the local items' P489 values as EnrichItems copies them from Wikidata: singular and plural forms,
+# the local items' P30 values as EnrichItems copies them from Wikidata: singular and plural forms,
 # with no gender or number qualifiers (Italy Q46724, United States Q13089)
 ITALY_LIVE = {"it": ["italiano", "italiana", "italiani", "italiane"], "fr": ["Italienne", "Italien"],
               "de": ["Italiener", "Italienerin", "Italienerinnen"], "en": ["Italian"]}
@@ -484,7 +484,7 @@ def test_demonym_plurals_by_language():
 
 def test_bio_nationality_with_live_italy_values():
     forms = [mono(f, lang) for lang, fs in ITALY_LIVE.items() for f in fs]
-    ents = dict(BASE, **{ITALY: {"labels": {"it": "Italia"}, "claims": {"P489": forms}}})
+    ents = dict(BASE, **{ITALY: {"labels": {"it": "Italia"}, "claims": {"P30": forms}}})
     assert bio(entities=ents) == "Nek (Sassuolo, 6 gennaio 1972) è un cantautore italiano"
     assert bio("fr", entities=ents) == "Nek (Sassuolo, 6 janvier 1972) est un auteur-compositeur-interprète italien"
     assert bio("en", entities=ents) == "Nek (born 6 January 1972 in Sassuolo) is an Italian singer-songwriter"
@@ -493,7 +493,7 @@ def test_bio_nationality_with_live_italy_values():
 
 def test_it_dead_unknown_gender_takes_masculine_copula():
     # no gender statement: Italian's masculine default, "è stato" (never "è stata")
-    claims = {k: v for k, v in BASE[BOWIE]["claims"].items() if k != "P1018"}
+    claims = {k: v for k, v in BASE[BOWIE]["claims"].items() if k != "P12"}
     ents = dict(BASE, **{BOWIE: dict(BASE[BOWIE], claims=claims)})
     assert bio(page_entity=BOWIE, entities=ents) == \
         "David Bowie (Londra, 8 gennaio 1947 – New York, 10 gennaio 2016) è stato cantautore britannico"
@@ -501,8 +501,8 @@ def test_it_dead_unknown_gender_takes_masculine_copula():
 
 def test_rest_without_occupation():
     # nothing to predicate: rest follows the parenthesis directly
-    assert bio(entities=with_nek(P63=None), rest="è un cantante") == "Nek (Sassuolo, 6 gennaio 1972) è un cantante"
-    assert bio(entities=with_nek(P63=None), rest=", noto come Nek", ref="<ref>x</ref>") == \
+    assert bio(entities=with_nek(P11=None), rest="è un cantante") == "Nek (Sassuolo, 6 gennaio 1972) è un cantante"
+    assert bio(entities=with_nek(P11=None), rest=", noto come Nek", ref="<ref>x</ref>") == \
         "Nek (Sassuolo, 6 gennaio 1972), noto come Nek<ref>x</ref>"
     assert bio(entities={NEK: {"id": NEK, "labels": {"it": "Nek"}, "claims": {}}}, rest="è un cantante") == "Nek è un cantante"
 
@@ -513,8 +513,8 @@ FRANCE = "Q32"
 
 
 def with_citizenships(*statements):
-    ents = with_nek(P1617=list(statements))
-    ents[FRANCE] = {"labels": {"it": "Francia"}, "claims": {"P489": [mono("francese", "it")]}}
+    ents = with_nek(P20=list(statements))
+    ents[FRANCE] = {"labels": {"it": "Francia"}, "claims": {"P30": [mono("francese", "it")]}}
     return ents
 
 
@@ -546,15 +546,15 @@ EDGE = dict(BASE, **{
     ARTISTA: {"labels": {"it": "artista"}},
     JOURNALISTE: {"labels": {"fr": "journaliste"}},
     LIRICO: {"labels": {"it": "cantante lirico"}},
-    USA: {"labels": {"it": "Stati Uniti"}, "claims": {"P489": [
+    USA: {"labels": {"it": "Stati Uniti"}, "claims": {"P30": [
         mono("statunitense", "it"), mono("statunitensi", "it"), mono("estadounidense", "es")]}},
 })
 
 
 def edge(lang="it", gender=FEMALE, jobs=(CANTANTE,), country=ITALY, dead=False):
-    claims = {"P63": [item(j) for j in jobs], "P1617": [item(country)]}
+    claims = {"P11": [item(j) for j in jobs], "P20": [item(country)]}
     if dead:
-        claims["P4723"] = [time("+2016-01-10T00:00:00Z", 11)]
+        claims["P14"] = [time("+2016-01-10T00:00:00Z", 11)]
     return bio(lang, entities=dict(EDGE, **{NEK: nek(gender=gender, **claims)}))
 
 
@@ -616,9 +616,9 @@ BRIXTON, LAFAYETTE, MANHATTAN, EMILIA = "Q40", "Q42", "Q43", "Q44"
 def place(qid, label, instance_of=(), located_in=()):
     claims = {}
     if instance_of:
-        claims["P2016"] = [item(c) for c in instance_of]
+        claims["P1"] = [item(c) for c in instance_of]
     if located_in:
-        claims["P294"] = [s if isinstance(s, dict) else item(s) for s in located_in]
+        claims["P27"] = [s if isinstance(s, dict) else item(s) for s in located_in]
     return {"id": qid, "labels": {"it": label, "en": label}, "claims": claims}
 
 
@@ -632,7 +632,7 @@ PLACES = dict(BASE, **{
 
 
 def bowie_at(birth, death, entities=PLACES):
-    claims = dict(BASE[BOWIE]["claims"], P818=[item(birth)], P915=[item(death)])
+    claims = dict(BASE[BOWIE]["claims"], P17=[item(birth)], P18=[item(death)])
     return bio(page_entity=BOWIE, entities=dict(entities, **{BOWIE: dict(BASE[BOWIE], claims=claims)}))
 
 
@@ -685,7 +685,7 @@ def test_place_climb_is_capped_and_uses_the_best_rank():
     assert bowie_at(BRIXTON, NEW_YORK, ents).startswith("David Bowie (Londra, 8 gennaio 1947")
     # a deprecated class statement does not make the place climb
     ents = dict(PLACES, **{BRIXTON: {"id": BRIXTON, "labels": {"it": "Brixton"},
-                                     "claims": {"P2016": [item(NEIGHBOURHOOD, "deprecated")], "P294": [item(LONDON)]}}})
+                                     "claims": {"P1": [item(NEIGHBOURHOOD, "deprecated")], "P27": [item(LONDON)]}}})
     assert bowie_at(BRIXTON, NEW_YORK, ents).startswith("David Bowie (Brixton, 8 gennaio 1947")
 
 
@@ -694,11 +694,11 @@ def test_place_of_a_subclass_of_a_climb_class_climbs():
     hospital_building = "Q49001"
     ents = dict(PLACES, **{
         hospital_building: {"id": hospital_building, "labels": {"it": "edificio ospedaliero"},
-                            "claims": {"P1709": [item(BUILDING)]}},
+                            "claims": {"P26": [item(BUILDING)]}},
         BRIXTON: place(BRIXTON, "St Columba's Hospital", [hospital_building], [LONDON])})
     assert bowie_at(BRIXTON, NEW_YORK, ents).startswith("David Bowie (Londra, 8 gennaio 1947")
     # a class whose ancestors are not in the list (comune → settlement) stays put
-    ents = dict(PLACES, **{"Q49002": {"id": "Q49002", "labels": {}, "claims": {"P1709": [item("Q49003")]}},
+    ents = dict(PLACES, **{"Q49002": {"id": "Q49002", "labels": {}, "claims": {"P26": [item("Q49003")]}},
                            BRIXTON: place(BRIXTON, "Brixton", ["Q49002"], [LONDON])})
     assert bowie_at(BRIXTON, NEW_YORK, ents).startswith("David Bowie (Brixton, 8 gennaio 1947")
 
@@ -725,7 +725,7 @@ def test_a_subclass_path_through_a_shared_ancestor_is_found_at_any_branch_order(
     # parent is looked at first
     S, A, B, C, D = "Q49101", "Q49102", "Q49103", "Q49104", "Q49105"
     def cls(q, *parents):
-        return {"id": q, "labels": {}, "claims": {"P1709": [item(p) for p in parents]}}
+        return {"id": q, "labels": {}, "claims": {"P26": [item(p) for p in parents]}}
     for order in ((A, B), (B, A)):
         ents = dict(PLACES, **{S: cls(S, *order), A: cls(A, C), C: cls(C, D), B: cls(B, D), D: cls(D, BUILDING),
                                BRIXTON: place(BRIXTON, "Edificio", [S], [LONDON])})
@@ -738,11 +738,11 @@ def test_a_subclass_path_through_a_shared_ancestor_is_found_at_any_branch_order(
 
 def test_the_place_climb_properties_are_imported_from_wikidata():
     # the climb reads instance of, located in and subclass of: the importer must copy their Wikidata sources
-    # (local P2016 = P31, P294 = P131, P1709 = P279 in wbs_entity_mapping)
+    # (local P1 = P31, P27 = P131, P26 = P279 in wbs_entity_mapping)
     import json
     from lua_env import ROOT
     wb = json.loads((ROOT / "config" / "wikibase.json").read_text())
-    assert (wb["instance_of"], wb["located_in"], wb["subclass_of"]) == ("P2016", "P294", "P1709")
+    assert (wb["instance_of"], wb["located_in"], wb["subclass_of"]) == ("P1", "P27", "P26")
     imported = set((ROOT / "server" / "properties.txt").read_text().split())
     assert {"P31", "P131", "P279"} <= imported
 
