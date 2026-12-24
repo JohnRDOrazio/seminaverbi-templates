@@ -180,7 +180,184 @@
     "scene_classes": ["Q51628", "Q51636", "Q154326", "Q51633"],
     "iconclass_prefixes": ["7", "11"],
     "genres": ["Q2864737", "Q645717"],
-    "works": [],
+    "works": [
+      {
+        "qid": "Q567861",
+        "name": "Michelangelo, The Last Judgment"
+      },
+      {
+        "qid": "Q500242",
+        "name": "Michelangelo, The Creation of Adam"
+      },
+      {
+        "qid": "Q1878666",
+        "name": "Michelangelo, Rondanini Pietà"
+      },
+      {
+        "qid": "Q1333433",
+        "name": "Bernini, Ecstasy of Saint Teresa"
+      },
+      {
+        "qid": "Q328079",
+        "name": "Raphael, Sistine Madonna"
+      },
+      {
+        "qid": "Q2344437",
+        "name": "Raphael, Transfiguration"
+      },
+      {
+        "qid": "Q549953",
+        "name": "Raphael, Disputation of the Holy Sacrament"
+      },
+      {
+        "qid": "Q269342",
+        "name": "Leonardo, Virgin of the Rocks"
+      },
+      {
+        "qid": "Q1059211",
+        "name": "Verrocchio and Leonardo, The Baptism of Christ"
+      },
+      {
+        "qid": "Q546297",
+        "name": "Mantegna, Lamentation of Christ"
+      },
+      {
+        "qid": "Q977200",
+        "name": "Masaccio, Holy Trinity"
+      },
+      {
+        "qid": "Q1759631",
+        "name": "Masaccio, The Tribute Money"
+      },
+      {
+        "qid": "Q667202",
+        "name": "Duccio, Maestà"
+      },
+      {
+        "qid": "Q2016193",
+        "name": "Giotto, Ognissanti Madonna"
+      },
+      {
+        "qid": "Q1212920",
+        "name": "Piero della Francesca, Flagellation of Christ"
+      },
+      {
+        "qid": "Q430293",
+        "name": "Piero della Francesca, The Resurrection"
+      },
+      {
+        "qid": "Q2632688",
+        "name": "Piero della Francesca, The Baptism of Christ"
+      },
+      {
+        "qid": "Q488825",
+        "name": "Botticelli, Adoration of the Magi"
+      },
+      {
+        "qid": "Q2620028",
+        "name": "Perugino, Delivery of the Keys"
+      },
+      {
+        "qid": "Q2269343",
+        "name": "Bellini, San Zaccaria Altarpiece"
+      },
+      {
+        "qid": "Q1899740",
+        "name": "Titian, Assumption of the Virgin"
+      },
+      {
+        "qid": "Q318947",
+        "name": "Caravaggio, Supper at Emmaus"
+      },
+      {
+        "qid": "Q102852946",
+        "name": "Caravaggio, The Taking of Christ"
+      },
+      {
+        "qid": "Q1213151",
+        "name": "Caravaggio, The Entombment of Christ"
+      },
+      {
+        "qid": "Q2273517",
+        "name": "Caravaggio, Conversion on the Way to Damascus"
+      },
+      {
+        "qid": "Q2419166",
+        "name": "Caravaggio, The Incredulity of Saint Thomas"
+      },
+      {
+        "qid": "Q2626595",
+        "name": "Caravaggio, The Seven Works of Mercy"
+      },
+      {
+        "qid": "Q597114",
+        "name": "Caravaggio, Death of the Virgin"
+      },
+      {
+        "qid": "Q94802",
+        "name": "El Greco, The Burial of the Count of Orgaz"
+      },
+      {
+        "qid": "Q2653851",
+        "name": "Rubens, The Elevation of the Cross"
+      },
+      {
+        "qid": "Q2667782",
+        "name": "Rubens, The Descent from the Cross"
+      },
+      {
+        "qid": "Q2246489",
+        "name": "Rembrandt, The Storm on the Sea of Galilee"
+      },
+      {
+        "qid": "Q4310527",
+        "name": "Holbein, The Body of the Dead Christ in the Tomb"
+      },
+      {
+        "qid": "Q2528741",
+        "name": "Velázquez, Christ Crucified"
+      },
+      {
+        "qid": "Q1813497",
+        "name": "Wilton Diptych"
+      },
+      {
+        "qid": "Q546241",
+        "name": "Theotokos of Vladimir"
+      },
+      {
+        "qid": "Q573619",
+        "name": "Black Madonna of Częstochowa"
+      },
+      {
+        "qid": "Q960157",
+        "name": "Millais, Christ in the House of His Parents"
+      },
+      {
+        "qid": "Q1757920",
+        "name": "Holman Hunt, The Light of the World"
+      },
+      {
+        "qid": "Q500951",
+        "name": "Gauguin, The Yellow Christ"
+      },
+      {
+        "qid": "Q1764395",
+        "name": "Gauguin, Vision After the Sermon"
+      },
+      {
+        "qid": "Q3698207",
+        "name": "Chagall, White Crucifixion"
+      },
+      {
+        "qid": "Q30521",
+        "name": "Dalí, The Sacrament of the Last Supper"
+      },
+      {
+        "qid": "Q79961",
+        "name": "Landowski, Christ the Redeemer"
+      }
+    ],
     "benchmark": [
       {"qid": "Q570188", "name": "Rublev, Trinity", "kind": "strong"},
       {"qid": "Q591762", "name": "Grünewald, Isenheim Altarpiece", "kind": "strong"},

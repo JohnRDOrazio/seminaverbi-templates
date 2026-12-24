@@ -89,7 +89,12 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
     The synopsis is the Wikipedia lead in the first of en, it, es, fr, de, pt the row has a sitelink for (a
     series with none of its own: the stage-0 `lead_sitelinks`, those of its best volume).
     Calibration rows always pass, with the probability recorded; a row with no Wikipedia sitelink, or whose
-    lead is empty, is dropped without asking Jev (calibration rows pass)."""
+    lead is empty, is dropped without asking Jev (calibration rows pass).
+    A work on its domain's curated list (`works`) skips the check: the author chose it, and the check's question
+    discounts one devotional image among many, which a famous work can look like from its lead alone."""
+    cfg = load_config()
+    if any(w["qid"] == row.qid for w in cfg.get(row.domain, {}).get("works", [])):
+        return "pass", {"skipped": "curated list"}
     sitelinks = row.sitelinks
     if not any(f"{lang}wiki" in sitelinks for lang in LANGS):  # a literary series borrows its best volume's page
         sitelinks = row.data.get(0, {}).get("lead_sitelinks", {})
@@ -103,7 +108,7 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
             break
     else:
         return ("pass", {}) if row.calibration else ("drop", {"reason": "no wikipedia sitelink"})
-    if row.calibration or p >= load_config()["quick_drop"]:
+    if row.calibration or p >= cfg["quick_drop"]:
         return "pass", {"p": p}
     return "drop", {"p": p}
 

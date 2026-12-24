@@ -254,7 +254,7 @@ def cmd_calibrate(args, queue, cfg):
     for stage in (1, 2, 3, 4, 5):
         _show(NAMES[stage], stages.run_stage(queue, stage, fns[stage], only=lambda r: r.calibration,
                                              domain=args.domain))
-    print(calibration.report(queue, wikis, tree=_tree(), unmapped=unmapped))
+    print(calibration.report(queue, wikis, tree=_tree(), unmapped=unmapped, domain=args.domain))
 
 
 def cmd_skip(args, queue, cfg):

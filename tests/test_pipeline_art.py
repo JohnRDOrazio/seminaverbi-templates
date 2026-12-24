@@ -50,7 +50,16 @@ def test_classes_and_owns():
 def test_config_block():
     cfg = load_config()["art"]
     assert cfg["sitelink_floor"] == 15
-    assert cfg["scene_classes"] and cfg["works"] == [] and cfg["iconclass_prefixes"] == ["7", "11"]
+    assert cfg["scene_classes"] and cfg["iconclass_prefixes"] == ["7", "11"]
+    qids = [w["qid"] for w in cfg["works"]]
+    assert len(qids) == len(set(qids)) and all(w["name"] for w in cfg["works"])
+    assert "Q2528741" in qids  # Velázquez's Christ Crucified: on the list, so the quick check cannot drop it
+
+
+def test_no_seed_work_is_on_the_never_propose_list():
+    from pipeline import guard
+    full = load_config()
+    assert not [w for w in full["art"]["works"] if guard.excluded(w["qid"], full)]
 
 
 # --- stage 0: candidates ---

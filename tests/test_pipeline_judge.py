@@ -340,3 +340,13 @@ def test_sacred_is_one_noul_with_the_shared_wording_in_every_domain(queue):
     fake = FakeJev({"sacred": 0.8})
     assert Judge(fake, queue, DATA).sacred(row(queue), "A dossier.") == 0.8
     assert "desecrate" in SACRED and "does not count by that alone" in SACRED
+
+
+def test_curated_work_skips_the_quick_check(queue, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"quick_drop": 0.25, "art": {"works": [{"qid": "Q5"}]}})
+    queue.add("Q5", "art", "list", {"en": "Christ Crucified"}, {"enwiki": "Christ Crucified (Velázquez)"},
+              data={"count": 40})
+    j = FakeJudge(0.16)
+    assert quick(queue.row("Q5"), j, FakeWikipedia) == ("pass", {"skipped": "curated list"})
+    assert j.seen == []  # Jev is not asked

@@ -747,3 +747,24 @@ def test_screen_lists_the_held_rows(base, monkeypatch, capsys):
     assert cli.main(["screen", "--db", str(base)]) == 0
     out = capsys.readouterr().out
     assert "Q7\tScandal\tsacred 0.70\tpass\topen\tProposal:Scandal" in out and "screen: 1 held" in out
+
+
+def test_report_shows_only_the_domain_asked():
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"})
+    q.add("Q2", "art", "calibration", {"en": "A Painting"}, {}, calibration=True)
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE, domain="art")
+    assert "A Painting (Q2)" in out and "The Film" not in out
+    assert "The Film (Q1)" in calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)  # no domain: every row
+
+
+@pytest.mark.parametrize("sacred,verdict", [(0.7, "would be dropped: desecrating 0.70"),
+                                             (0.3, "would be held for the author: desecrating 0.30"),
+                                             (0.1, "would be proposed")])
+def test_report_shows_the_sacred_verdicts(sacred, verdict):
+    q = Queue(":memory:")
+    calibration_row(q, {"en": "The Film"}, {"enwiki": "The Film"})
+    r = q.row("Q1").data[5]
+    q.set_outcome("Q1", 5, "pass", {**r, "sacred": sacred, "held": 0.25 <= sacred < 0.5})
+    out = calibration.report(q, {REPO_WIKI: FakeWiki({})}, tree=TREE)
+    assert f"| verdict | {verdict} |" in out and f"| sacred | {sacred:.2f} |" in out
