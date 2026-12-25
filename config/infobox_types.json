@@ -29,7 +29,9 @@
     "Q926": "song",
     "Q241": "composition",
     "Q808": "book",
-    "Q235": "play"
+    "Q235": "play",
+    "Q855": "book",
+    "Q1077": "book"
   },
   "fit": {
     "book": [
