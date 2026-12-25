@@ -20,7 +20,16 @@
     "Q143": "work",
     "Q141": "work",
     "Q147": "work",
-    "Q146": "work"
+    "Q146": "work",
+    "Q252": "film",
+    "Q310": "tv",
+    "Q267": "person",
+    "Q814": "group",
+    "Q247": "album",
+    "Q926": "song",
+    "Q241": "composition",
+    "Q808": "book",
+    "Q235": "play"
   },
   "fit": {
     "book": [
