@@ -94,8 +94,14 @@ the page had by hand.
 The rebuild of 3 December left every article item without its field and themes. The items were refiled
 from the articles' text: Jev's field, and only the themes Jev scored ≥ 0.75 that the text argues (read
 article by article). The 109 strong themes below are not argued yet, so they are **not** filed: each is
-a sign the work may touch the theme. Write the section where the relationship is real, then file the theme;
-otherwise close the line as `removed`.
+a sign the work may touch the theme. Where the relationship is real, write the section, then file the theme
+only once every page that shows the item argues it: the item's pages on all six wikis, and any page that calls
+`{{SV infobox}}` or `{{SV categories}}` with `item=` that item (the editor skill's filing rule). Otherwise close
+the line as `removed`.
+
+The themes already filed in this pass were judged on one page per item (the en article where there is one,
+otherwise the first language); the item's other-language pages were taken to argue them as the same article.
+Check them when next editing those pages.
 
 | Item | Article | Theme | Finding | Proposed | Status |
 |------|---------|-------|---------|----------|--------|
