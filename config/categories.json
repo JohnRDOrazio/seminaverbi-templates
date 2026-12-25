@@ -2402,7 +2402,7 @@
   "themes": [
     {
       "key": "theological-virtues",
-      "item": "Q48043",
+      "item": "Q1004",
       "names": {
         "en": "Theological virtues",
         "it": "Virtù teologali",
@@ -2417,7 +2417,7 @@
       "children": [
         {
           "key": "faith",
-          "item": "Q47888",
+          "item": "Q1005",
           "names": {
             "en": "Faith",
             "it": "Fede",
@@ -2432,7 +2432,7 @@
         },
         {
           "key": "hope",
-          "item": "Q47889",
+          "item": "Q1006",
           "names": {
             "en": "Hope",
             "it": "Speranza",
@@ -2447,7 +2447,7 @@
         },
         {
           "key": "charity",
-          "item": "Q47890",
+          "item": "Q1007",
           "names": {
             "en": "Charity",
             "it": "Carità",
@@ -2464,7 +2464,7 @@
     },
     {
       "key": "cardinal-virtues",
-      "item": "Q48044",
+      "item": "Q1008",
       "names": {
         "en": "Cardinal virtues",
         "it": "Virtù cardinali",
@@ -2479,7 +2479,7 @@
       "children": [
         {
           "key": "prudence",
-          "item": "Q48382",
+          "item": "Q1009",
           "names": {
             "en": "Prudence",
             "it": "Prudenza",
@@ -2494,7 +2494,7 @@
         },
         {
           "key": "justice",
-          "item": "Q47893",
+          "item": "Q1010",
           "names": {
             "en": "Justice",
             "it": "Giustizia",
@@ -2509,7 +2509,7 @@
         },
         {
           "key": "fortitude",
-          "item": "Q48210",
+          "item": "Q1011",
           "names": {
             "en": "Fortitude",
             "it": "Fortezza",
@@ -2524,7 +2524,7 @@
         },
         {
           "key": "temperance",
-          "item": "Q48383",
+          "item": "Q1012",
           "names": {
             "en": "Temperance",
             "it": "Temperanza",
@@ -2541,7 +2541,7 @@
     },
     {
       "key": "sin-grace-salvation",
-      "item": "Q48384",
+      "item": "Q1013",
       "names": {
         "en": "Sin, grace and salvation",
         "it": "Peccato, grazia e salvezza",
@@ -2556,7 +2556,7 @@
       "children": [
         {
           "key": "sin",
-          "item": "Q47897",
+          "item": "Q1014",
           "names": {
             "en": "Sin",
             "it": "Peccato",
@@ -2571,7 +2571,7 @@
         },
         {
           "key": "temptation",
-          "item": "Q48385",
+          "item": "Q1015",
           "names": {
             "en": "Temptation",
             "it": "Tentazione",
@@ -2586,7 +2586,7 @@
         },
         {
           "key": "repentance",
-          "item": "Q47899",
+          "item": "Q1016",
           "names": {
             "en": "Repentance",
             "it": "Pentimento",
@@ -2601,7 +2601,7 @@
         },
         {
           "key": "conversion",
-          "item": "Q48386",
+          "item": "Q1017",
           "names": {
             "en": "Conversion",
             "it": "Conversione",
@@ -2616,7 +2616,7 @@
         },
         {
           "key": "forgiveness",
-          "item": "Q48387",
+          "item": "Q1018",
           "names": {
             "en": "Forgiveness",
             "it": "Perdono",
@@ -2631,7 +2631,7 @@
         },
         {
           "key": "mercy",
-          "item": "Q48388",
+          "item": "Q1019",
           "names": {
             "en": "Mercy",
             "it": "Misericordia",
@@ -2646,7 +2646,7 @@
         },
         {
           "key": "redemption",
-          "item": "Q48217",
+          "item": "Q1020",
           "names": {
             "en": "Redemption",
             "it": "Redenzione",
@@ -2661,7 +2661,7 @@
         },
         {
           "key": "grace",
-          "item": "Q48389",
+          "item": "Q1021",
           "names": {
             "en": "Grace",
             "it": "Grazia",
@@ -2676,7 +2676,7 @@
         },
         {
           "key": "sacrifice",
-          "item": "Q47905",
+          "item": "Q1022",
           "names": {
             "en": "Sacrifice",
             "it": "Sacrificio",
@@ -2693,7 +2693,7 @@
     },
     {
       "key": "human-person",
-      "item": "Q48390",
+      "item": "Q1023",
       "names": {
         "en": "The human person",
         "it": "La persona umana",
@@ -2708,7 +2708,7 @@
       "children": [
         {
           "key": "conscience",
-          "item": "Q48056",
+          "item": "Q1024",
           "names": {
             "en": "Conscience",
             "it": "Coscienza",
@@ -2723,7 +2723,7 @@
         },
         {
           "key": "freedom",
-          "item": "Q47992",
+          "item": "Q1025",
           "names": {
             "en": "Freedom",
             "it": "Libertà",
@@ -2738,7 +2738,7 @@
         },
         {
           "key": "human-dignity",
-          "item": "Q48391",
+          "item": "Q1026",
           "names": {
             "en": "Human dignity",
             "it": "Dignità umana",
@@ -2753,7 +2753,7 @@
         },
         {
           "key": "suffering",
-          "item": "Q47910",
+          "item": "Q1027",
           "names": {
             "en": "Suffering",
             "it": "Sofferenza",
@@ -2768,7 +2768,7 @@
         },
         {
           "key": "death",
-          "item": "Q47911",
+          "item": "Q1028",
           "names": {
             "en": "Death",
             "it": "Morte",
@@ -2783,7 +2783,7 @@
         },
         {
           "key": "eternal-life",
-          "item": "Q48392",
+          "item": "Q1029",
           "names": {
             "en": "Eternal life",
             "it": "Vita eterna",
@@ -2798,7 +2798,7 @@
         },
         {
           "key": "vocation",
-          "item": "Q48393",
+          "item": "Q1030",
           "names": {
             "en": "Vocation",
             "it": "Vocazione",
@@ -2815,7 +2815,7 @@
     },
     {
       "key": "communion-society",
-      "item": "Q48394",
+      "item": "Q1031",
       "names": {
         "en": "Communion and society",
         "it": "Comunione e società",
@@ -2830,7 +2830,7 @@
       "children": [
         {
           "key": "family",
-          "item": "Q47915",
+          "item": "Q1032",
           "names": {
             "en": "Family",
             "it": "Famiglia",
@@ -2845,7 +2845,7 @@
         },
         {
           "key": "marriage",
-          "item": "Q47997",
+          "item": "Q1033",
           "names": {
             "en": "Marriage",
             "it": "Matrimonio",
@@ -2860,7 +2860,7 @@
         },
         {
           "key": "friendship",
-          "item": "Q47917",
+          "item": "Q1034",
           "names": {
             "en": "Friendship",
             "it": "Amicizia",
@@ -2875,7 +2875,7 @@
         },
         {
           "key": "community",
-          "item": "Q47918",
+          "item": "Q1035",
           "names": {
             "en": "Community",
             "it": "Comunità",
@@ -2890,7 +2890,7 @@
         },
         {
           "key": "work",
-          "item": "Q47919",
+          "item": "Q1036",
           "names": {
             "en": "Work",
             "it": "Lavoro",
@@ -2905,7 +2905,7 @@
         },
         {
           "key": "peace",
-          "item": "Q47920",
+          "item": "Q1037",
           "names": {
             "en": "Peace",
             "it": "Pace",
@@ -2920,7 +2920,7 @@
         },
         {
           "key": "creation",
-          "item": "Q48395",
+          "item": "Q1038",
           "names": {
             "en": "Care for creation",
             "it": "Custodia del creato",
@@ -2937,7 +2937,7 @@
     },
     {
       "key": "christ-church",
-      "item": "Q48396",
+      "item": "Q1039",
       "names": {
         "en": "Christ and the Church",
         "it": "Cristo e la Chiesa",
@@ -2952,7 +2952,7 @@
       "children": [
         {
           "key": "incarnation",
-          "item": "Q48397",
+          "item": "Q1040",
           "names": {
             "en": "Incarnation",
             "it": "Incarnazione",
@@ -2967,7 +2967,7 @@
         },
         {
           "key": "cross",
-          "item": "Q48398",
+          "item": "Q1041",
           "names": {
             "en": "The Cross",
             "it": "La Croce",
@@ -2982,7 +2982,7 @@
         },
         {
           "key": "resurrection",
-          "item": "Q47925",
+          "item": "Q1042",
           "names": {
             "en": "Resurrection",
             "it": "Risurrezione",
@@ -2997,7 +2997,7 @@
         },
         {
           "key": "eucharist",
-          "item": "Q47926",
+          "item": "Q1043",
           "names": {
             "en": "Eucharist",
             "it": "Eucaristia",
@@ -3012,7 +3012,7 @@
         },
         {
           "key": "mary",
-          "item": "Q48002",
+          "item": "Q1044",
           "names": {
             "en": "Mary",
             "it": "Maria",
@@ -3027,7 +3027,7 @@
         },
         {
           "key": "holiness",
-          "item": "Q47928",
+          "item": "Q1045",
           "names": {
             "en": "Holiness",
             "it": "Santità",
@@ -3042,7 +3042,7 @@
         },
         {
           "key": "prayer",
-          "item": "Q47929",
+          "item": "Q1046",
           "names": {
             "en": "Prayer",
             "it": "Preghiera",

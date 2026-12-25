@@ -201,7 +201,7 @@ def test_bc_century():
 
 # --- categories from the item's SV field / SV Gospel theme statements (P32 / P33) ---
 
-MUSIC, FAITH, LOVE = "Q15", "Q47888", None
+MUSIC, FAITH, LOVE = "Q15", "Q1005", None
 
 
 def cat_entities(field=(MUSIC,), themes=(FAITH,), extra=None):
