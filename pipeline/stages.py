@@ -210,7 +210,10 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
 
     Every domain is also asked whether the work mocks, desecrates or degrades what Christians hold sacred, or is
     known chiefly for scandal (judge.SACRED): at SACRED_DROP or above the row is dropped whatever its themes, and
-    from SACRED_HOLD it passes `held`, which publish never writes. Calibration rows pass with the score kept."""
+    from SACRED_HOLD it passes `held`, which publish never writes. Calibration rows pass with the score kept.
+
+    A work the author cleared to critique (guard.critique) gets {"stance": "critique"} and an outline that
+    opens with what the work says and the Gospel's answer to it; a ruling made later needs `redo 5 --qid`."""
     dossier = row.data.get(4, {"notes": [], "languages": {}})
     parts = _parts(dossier["notes"])
     text = _dossier_text(parts[0])
@@ -236,15 +239,19 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
             if n.get("label"):  # a press note: its outlet, date and title, shown beside the URL
                 evidence["label"] = n["label"]
         themes.append({"key": key, "p": v["p"], "status": v["status"], "evidence": evidence})
-    outline = (["Lead", "Story and the Gospel"] + [f"Theme: {names[t['key']]}" for t in themes]
+    cfg = load_config()
+    stance = "critique" if guard.critique(row.qid, cfg) else None
+    opening = ["What the work says", "The Gospel's answer"] if stance else ["Story and the Gospel"]
+    outline = (["Lead", *opening] + [f"Theme: {names[t['key']]}" for t in themes]
                + ["Discernment", "See also", "References"])
     result = {"connection": connection, "field": field, "themes": themes, "outline": outline,
+              **({"stance": stance} if stance else {}),
               "first_wiki": _first_wiki(dossier["languages"]),
               "theme_scores": {k: v["p"] for k, (v, _) in best.items()},
               "sacred": sacred, "held": SACRED_HOLD <= sacred < SACRED_DROP}
     if row.calibration:
         return "pass", result
-    if guard.cleared(row.qid, load_config()):  # the author has ruled on this work: the score is kept, not applied
+    if guard.cleared(row.qid, cfg):  # the author has ruled on this work: the score is kept, not applied
         return ("pass" if themes or direct(connection) else "drop"), {**result, "held": False}
     if sacred >= SACRED_DROP and row.status is not None:  # already published (a redo): held, never withdrawn
         return "pass", {**result, "held": True}

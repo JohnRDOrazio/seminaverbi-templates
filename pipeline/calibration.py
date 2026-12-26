@@ -89,6 +89,8 @@ def _row_block(row, repo, props, keys, ancestors, quick_drop, cfg=None) -> str:
     conn = result["connection"]
     p = conn.get("probabilities", {}).get(conn["choice"])
     lines.append(f"| connection | {conn['choice']}" + (f" ({p:.2f})" if p is not None else "") + " | |")
+    if result.get("stance"):
+        lines.append(f"| stance | {_cell(result['stance'])} | |")
     if result.get("sacred") is not None:
         lines.append(f"| sacred | {result['sacred']:.2f} | |")
     jev_field = result.get("field", {}).get("choice")

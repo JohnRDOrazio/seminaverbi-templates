@@ -54,8 +54,10 @@ def _prob(decision: dict) -> str:
 def _params(row, result) -> list[tuple[str, str]]:
     p = [("qid", row.qid)]
     p += [(f"label_{lang}", row.labels[lang]) for lang in LANGS if row.labels.get(lang)]
-    p += [("domain", row.domain),
-          ("connection", result["connection"]["choice"]), ("connection_p", _prob(result["connection"])),
+    p += [("domain", row.domain)]
+    if result.get("stance") == "critique":
+        p.append(("stance", "critique"))
+    p += [("connection", result["connection"]["choice"]), ("connection_p", _prob(result["connection"])),
           ("field", result["field"]["choice"]), ("field_p", _prob(result["field"]))]
     for n, theme in enumerate(result["themes"], 1):
         ev = theme.get("evidence") or {}
@@ -471,6 +473,8 @@ def sync_votes(queue, en, cfg) -> dict:
 
 
 NOTE_CHARS = 400  # of each dossier note in the approved report
+CRITIQUE_NOTE = ("the author cleared it to be critiqued: present it as a work against the faith, or one using its "
+                 "imagery without faith, and answer it with the Gospel; never praise it")
 
 
 def approved_report(queue, cfg=None) -> str:
@@ -489,6 +493,7 @@ def approved_report(queue, cfg=None) -> str:
         lines = [f"{_display(row.page) if row.page else row.qid} ({row.qid})",
                  f"  first wiki: {data.get('first_wiki', '')}",
                  f"  connection: {data.get('connection', {}).get('choice', '')}",
+                 *([f"  stance: critique ({CRITIQUE_NOTE})"] if data.get("stance") == "critique" else []),
                  f"  field: {data.get('field', {}).get('choice', '')}", "  themes:"]
         for theme in data.get("themes", []):
             ev = theme.get("evidence") or {}

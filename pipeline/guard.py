@@ -18,3 +18,10 @@ def cleared(qid: str, cfg: dict) -> bool:
     """The author has read the work's sacred score and ruled that it may be proposed (`sacred_cleared`): it is never
     held or dropped by the sacred gate. The never-propose list still wins."""
     return any(e["qid"] == qid for e in cfg.get("sacred_cleared", [])) and not excluded(qid, cfg)
+
+
+def critique(qid: str, cfg: dict) -> bool:
+    """The author has cleared the work so that its article critiques it (`"critique": true` on its
+    `sacred_cleared` entry): a work against the faith, or one that uses its imagery without faith. Its proposal
+    and its article present it as such and answer it with the Gospel."""
+    return cleared(qid, cfg) and any(e["qid"] == qid and e.get("critique") for e in cfg.get("sacred_cleared", []))

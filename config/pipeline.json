@@ -27,11 +27,11 @@
     {"qid": "Q43377320", "name": "Good Omens (TV series)", "note": "biblical cosmology and the Apocalypse"},
     {"qid": "Q2756710", "name": "Thaïs (Anatole France)", "note": "the conversion of a courtesan"},
     {"qid": "Q50919", "name": "Doctor Faustus (Marlowe)", "note": "a morality play of damnation"},
-    {"qid": "Q164543", "name": "Why I Am Not a Christian (Russell)", "note": "kept so that the article critiques it"},
+    {"qid": "Q164543", "name": "Why I Am Not a Christian (Russell)", "note": "kept so that the article critiques it", "critique": true},
     {"qid": "Q597114", "name": "Death of the Virgin (Caravaggio)", "note": "rejected by its patrons for its realism; a devout work, the author's ruling of 2026-12-25"},
-    {"qid": "Q1971", "name": "Imagine (John Lennon)", "note": "a song against religion, kept so that the article critiques it: the author's ruling of 2026-12-26"},
-    {"qid": "Q969635", "name": "Hallelujah (Leonard Cohen)", "note": "biblical imagery used for entertainment, not inspired by faith: kept so that the article critiques it, the author's ruling of 2026-12-26"},
-    {"qid": "Q605342", "name": "Sympathy for the Devil (The Rolling Stones)", "note": "the Passion and Pilate in the devil's mouth: kept so that the article critiques it (sympathy for evil, or human complicity in sin), the author's ruling of 2026-12-26"}
+    {"qid": "Q1971", "name": "Imagine (John Lennon)", "note": "a song against religion, kept so that the article critiques it: the author's ruling of 2026-12-26", "critique": true},
+    {"qid": "Q969635", "name": "Hallelujah (Leonard Cohen)", "note": "biblical imagery used for entertainment, not inspired by faith: kept so that the article critiques it, the author's ruling of 2026-12-26", "critique": true},
+    {"qid": "Q605342", "name": "Sympathy for the Devil (The Rolling Stones)", "note": "the Passion and Pilate in the devil's mouth: kept so that the article critiques it (sympathy for evil, or human complicity in sin), the author's ruling of 2026-12-26", "critique": true}
   ],
   "film": {
     "seeds": {

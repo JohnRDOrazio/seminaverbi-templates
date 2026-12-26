@@ -13,6 +13,21 @@ work (book, film, TV series, album, song, play, artwork) or a person is **not a 
 - Distinguish genuine alignment with the Gospel from biblical imagery used for entertainment or
   curiosity. Such works can still be covered; say which it is.
 
+## Works to critique
+
+Some works are covered so that the article critiques them: a work against the faith (Lennon's *Imagine*,
+Russell's *Why I Am Not a Christian*), or one that uses its imagery without faith (Cohen's *Hallelujah*,
+*Sympathy for the Devil*). The author marks them (`"critique": true` in `sacred_cleared`,
+`config/pipeline.json`); their proposal says "To critique" and its outline opens with "What the work says"
+and "The Gospel's answer".
+
+- Say plainly in the lead that the work opposes the faith or uses its imagery without faith; never present
+  it as a seed of the Word, and never praise its message.
+- Report fairly what the work says, with its lines or passages, then answer it with the Gospel and the
+  teaching of the Church, quoting Scripture.
+- A Gospel theme is filed when the article argues the Gospel's answer on it (*Imagine*: peace without God,
+  and the peace Christ gives).
+
 ## Scripture
 
 - Name and **quote every Bible verse** the work references or alludes to, with

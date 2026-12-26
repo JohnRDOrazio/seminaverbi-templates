@@ -415,3 +415,22 @@ def test_screen_scores_a_cleared_row_without_holding_or_listing_it(q, monkeypatc
     assert stages.screen(q, FakeJudge(sacred=0.9)) == []
     assert q.row("Q1").outcomes[5] == "pass"
     assert q.row("Q1").data[5] == {"themes": [], "sacred": 0.9, "held": False}
+
+
+def test_a_work_cleared_to_critique_gets_the_critique_stance_and_outline(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [
+        {"qid": "Q1", "name": "Imagine", "note": "to critique", "critique": True}]})
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("seeds", A_THEME, sacred=0.1), DATA)
+    assert outcome == "pass" and result["stance"] == "critique"
+    assert result["outline"][:3] == ["Lead", "What the work says", "The Gospel's answer"]
+    assert "Story and the Gospel" not in result["outline"] and result["outline"][-3] == "Discernment"
+
+
+def test_a_cleared_work_without_the_flag_has_no_stance(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    _, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.1), DATA)
+    assert "stance" not in result and result["outline"][1] == "Story and the Gospel"
