@@ -79,8 +79,8 @@ the sitelink floor, the quick drop and `max_new_per_run` apply to it as to any c
 only if it passes them, not because it passed them as calibration (a QID that is not a benchmark row changes nothing
 and makes the command exit with an error).
 
-**Music benchmark.** `calibrate --domain music` adds a benchmark of 24 works held back the same way, weighted equally
-between sacred and gospel music and songwriters (`music.benchmark`, approved by the author on 2026-12-26): 13 strong,
+**Music benchmark.** `calibrate --domain music` adds a benchmark of 26 works held back the same way, weighted equally
+between sacred and gospel music and songwriters (`music.benchmark`, approved by the author on 2026-12-26): 15 strong,
 5 implicit, 3 controls and 3 `critique`: works kept so that the article critiques them, and cleared in
 `sacred_cleared` (Lennon's *Imagine*, against religion; Cohen's *Hallelujah*, biblical imagery used for entertainment;
 the Stones' *Sympathy for the Devil*, the Passion in the devil's mouth). One control, *Antichrist Superstar*, is also

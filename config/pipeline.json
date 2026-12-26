@@ -197,6 +197,8 @@
     "benchmark": [
       {"qid": "Q1576091", "name": "Allegri, Miserere", "kind": "strong"},
       {"qid": "Q207732", "name": "Handel, Messiah", "kind": "strong"},
+      {"qid": "Q379111", "name": "Bach, St Matthew Passion", "kind": "strong"},
+      {"qid": "Q172152", "name": "Silent Night", "kind": "strong"},
       {"qid": "Q207875", "name": "Mozart, Requiem", "kind": "strong"},
       {"qid": "Q643347", "name": "Pergolesi, Stabat Mater", "kind": "strong"},
       {"qid": "Q1683795", "name": "Messiaen, Quartet for the End of Time", "kind": "strong"},
