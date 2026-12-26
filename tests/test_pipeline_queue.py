@@ -127,3 +127,16 @@ def test_added_at_is_indexed_in_a_new_queue_and_in_one_made_before(tmp_path):
     assert [r.qid for r in q.pending(1)] == ["Q1"]
     plan = " ".join(r["detail"] for r in q.db.execute("EXPLAIN QUERY PLAN SELECT MAX(added_at) FROM candidates"))
     assert "SEARCH candidates USING COVERING INDEX candidates_added_at" in plan
+
+
+def test_redo_of_a_domain_leaves_the_other_domains(q):
+    q.add("Q1", "music", "s", {}, {}); q.add("Q2", "art", "s", {}, {})
+    for qid in ("Q1", "Q2"):
+        for s in (1, 4, 5): q.set_outcome(qid, s, "pass")
+    assert q.redo(4, domain="music") == 2
+    assert sorted(q.row("Q1").outcomes) == [1] and sorted(q.row("Q2").outcomes) == [1, 4, 5]
+
+
+def test_redo_needs_a_qid_or_a_domain(q):
+    with pytest.raises(ValueError):
+        q.redo(1)
