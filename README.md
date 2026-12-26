@@ -79,11 +79,13 @@ the sitelink floor, the quick drop and `max_new_per_run` apply to it as to any c
 only if it passes them, not because it passed them as calibration (a QID that is not a benchmark row changes nothing
 and makes the command exit with an error).
 
-**Music benchmark.** `calibrate --domain music` adds a benchmark of 23 works held back the same way, weighted equally
-between sacred and gospel music and songwriters (`music.benchmark`, approved by the author on 2026-12-26): 14 strong,
-5 implicit, 3 controls and one `critique` (Lennon's *Imagine*, a song against religion kept so that the article
-critiques it, and cleared in `sacred_cleared`). One control, *Antichrist Superstar*, is also in `never_propose`: the run
-must never propose it. Music's benchmark works are held, like art's, whatever source brought them in.
+**Music benchmark.** `calibrate --domain music` adds a benchmark of 24 works held back the same way, weighted equally
+between sacred and gospel music and songwriters (`music.benchmark`, approved by the author on 2026-12-26): 13 strong,
+5 implicit, 3 controls and 3 `critique`: works kept so that the article critiques them, and cleared in
+`sacred_cleared` (Lennon's *Imagine*, against religion; Cohen's *Hallelujah*, biblical imagery used for entertainment;
+the Stones' *Sympathy for the Devil*, the Passion in the devil's mouth). One control, *Antichrist Superstar*, is also
+in `never_propose`: the run must never propose it. Music's benchmark works are held, like art's, whatever source
+brought them in.
 
 Sacred architecture (`--domain architecture`) runs the same stages over churches, cathedrals, basilicas, chapels, abbeys
 and monasteries (with their subclasses), for pages under the field `sacred-architecture`. Candidates are the buildings

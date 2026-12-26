@@ -330,13 +330,14 @@ def test_music_is_held_by_hold_benchmarks(q):
 def test_the_configured_benchmark_is_the_approved_list():
     cfg = load_config()
     bench = cfg["music"]["benchmark"]
-    assert len(bench) == 23 and len({b["qid"] for b in bench}) == 23
+    assert len(bench) == 24 and len({b["qid"] for b in bench}) == 24
     assert {b["kind"] for b in bench} == {"strong", "implicit", "control", "critique"}
     assert all(b["qid"].startswith("Q") and b["name"] for b in bench)
     kinds = {b["qid"]: b["kind"] for b in bench}
     assert kinds["Q575007"] == "control" and kinds["Q1971"] == "critique"  # Antichrist Superstar; Imagine, to critique
     assert "Q575007" in {w["qid"] for w in cfg["never_propose"]}
-    assert "Q1971" in {w["qid"] for w in cfg["sacred_cleared"]}
+    assert kinds["Q969635"] == kinds["Q605342"] == "critique"  # Hallelujah; Sympathy for the Devil
+    assert {"Q1971", "Q969635", "Q605342"} <= {w["qid"] for w in cfg["sacred_cleared"]}
 
 
 def test_a_released_benchmark_work_is_not_made_calibration_again(q):
