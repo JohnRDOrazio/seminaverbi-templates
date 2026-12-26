@@ -46,24 +46,35 @@ def problems(data: dict, qid: str) -> list[str]:
     lyrics, commentaries = data.get("lyrics"), data.get("commentaries") or []
     if not lyrics and not commentaries:
         out.append("neither lyrics nor commentaries")
-    if lyrics:
+    if lyrics and not isinstance(lyrics, dict):
+        out.append("lyrics: not an object")
+    elif lyrics:
         for key in ("summary", "url", "lang"):
             if _blank(lyrics.get(key)):
                 out.append(f"lyrics: no {key}")
-        lines = lyrics.get("lines") or []
-        if len(lines) > MAX_LINES:
-            out.append(f"lyrics: {len(lines)} lines quoted, at most {MAX_LINES}")
-        out += [f"lyrics: line {i} over {MAX_WORDS} words" for i, line in enumerate(lines, 1)
-                if _words(line) > MAX_WORDS]
+        lines = lyrics.get("lines", [])
+        if not isinstance(lines, list) or any(_blank(line) for line in lines):
+            out.append("lyrics: lines must be a list of quoted lines")
+        else:
+            if len(lines) > MAX_LINES:
+                out.append(f"lyrics: {len(lines)} lines quoted, at most {MAX_LINES}")
+            out += [f"lyrics: line {i} over {MAX_WORDS} words" for i, line in enumerate(lines, 1)
+                    if _words(line) > MAX_WORDS]
     if not isinstance(commentaries, list):
         return out + ["commentaries: not a list"]
     for i, c in enumerate(commentaries, 1):
+        if not isinstance(c, dict):
+            out.append(f"commentary {i}: not an object")
+            continue
         for key in ("source", "title", "url", "lang", "summary"):
             if _blank(c.get(key)):
                 out.append(f"commentary {i}: no {key}")
         if c.get("stance") not in STANCES:
             out.append(f"commentary {i}: stance {c.get('stance')!r}, not one of {', '.join(STANCES)}")
-        if c.get("quote") and _words(c["quote"]) > MAX_WORDS:
+        quote = c.get("quote")
+        if quote is not None and not isinstance(quote, str):
+            out.append(f"commentary {i}: quote must be text")
+        elif quote and _words(quote) > MAX_WORDS:
             out.append(f"commentary {i}: quote over {MAX_WORDS} words")
     return out
 
@@ -95,9 +106,11 @@ def notes(data: dict) -> list[dict]:
                     "about": "research", "text": text})
     for c in data.get("commentaries") or []:
         text = c["summary"].strip() + (f"\n\n{_quoted(c['quote'])}" if c.get("quote") else "")
-        out.append({"lang": c["lang"], "url": c["url"], "heading": f"Commentary: {c['source']}",
-                    "label": f"{c['source']}: {c['title']}", "about": "research", "stance": c["stance"],
-                    "text": text})
+        note = {"lang": c["lang"], "url": c["url"], "heading": f"Commentary: {c['source']}",
+                "label": f"{c['source']}: {c['title']}", "about": "research", "stance": c["stance"], "text": text}
+        if c["stance"] == "critical":  # read by the judge, never cited as a theme's support (as the press)
+            note["evidence"] = False
+        out.append(note)
     return out
 
 
@@ -153,8 +166,8 @@ def check(directory: Path) -> tuple[int, list[str]]:
     good, bad = 0, []
     for path in sorted(Path(directory).glob("*.json")) if Path(directory).is_dir() else []:
         try:
-            load(directory, path.stem)
+            notes(load(directory, path.stem))
             good += 1
-        except ResearchError as exc:
-            bad.append(str(exc))
+        except Exception as exc:  # noqa: BLE001 - any broken file is reported, never raised
+            bad.append(str(exc) if isinstance(exc, ResearchError) else f"{path}: {exc!r}")
     return good, bad

@@ -156,12 +156,14 @@ def _stage_functions(domain, queue, cfg) -> dict:
         path = getattr(queue, "path", ":memory:")
         if str(path) == ":memory:":
             return []
+        directory = research.research_dir(path)
         try:
-            found = research.load(research.research_dir(path), row.qid)
-        except research.ResearchError as exc:  # reported; the row goes on without its research
-            print(f"research: {exc}", file=sys.stderr)
+            found = research.load(directory, row.qid)
+            return research.notes(found) if found else []
+        except Exception as exc:  # noqa: BLE001 - reported; the row goes on without its research
+            where = str(exc) if isinstance(exc, research.ResearchError) else f"{directory / row.qid}.json: {exc!r}"
+            print(f"research: {where}", file=sys.stderr)
             return []
-        return research.notes(found) if found else []
 
     def dossier(row):
         outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
@@ -174,8 +176,8 @@ def _stage_functions(domain, queue, cfg) -> dict:
         elif outcome == "drop":
             return outcome, data
         data["notes"] = notes + data.get("notes", [])
-        languages = dict.fromkeys(data.get("languages") or {}, 0)  # counted again over the merged notes
-        for n in data["notes"]:
+        languages = dict(data.get("languages") or {})  # the domain's own counts (its rule), plus the new notes
+        for n in notes:
             languages[n["lang"]] = languages.get(n["lang"], 0) + 1
         data["languages"] = languages
         return outcome, data

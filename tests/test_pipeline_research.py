@@ -267,3 +267,55 @@ def test_the_todo_command_prints_one_line_per_work_and_a_count(tmp_path, capsys)
     assert cli.main(["--db", str(db), "--domain", "music", "research", "todo"]) == 0
     out = capsys.readouterr().out.splitlines()
     assert out == ["Q1  Q1  thin dossier (10 chars)", "research todo: 1 works"]
+
+
+# ---- review fixes ----
+
+@pytest.mark.parametrize("change", [
+    lambda d: d.update(lyrics="abc"),
+    lambda d: d.update(lyrics=["a"]),
+    lambda d: d.update(commentaries=["x"]),
+    lambda d: d["lyrics"].update(lines=5),
+    lambda d: d["lyrics"].update(lines=[5]),
+    lambda d: d["lyrics"].update(lines="abcd"),
+    lambda d: d["lyrics"].update(lines={"a": 1}),
+    lambda d: d["lyrics"].update(lines=[" "]),
+    lambda d: d["commentaries"][0].update(quote=5),
+    lambda d: d["commentaries"][0].update(quote=["a b"]),
+    lambda d: d["commentaries"][0].update(summary=5),
+])
+def test_an_odd_typed_value_is_refused_as_a_research_error(tmp_path, change):
+    data = valid()
+    change(data)
+    assert problems(data, "Q1")
+    write(tmp_path, data)
+    with pytest.raises(ResearchError, match="Q1.json"):
+        load(tmp_path, "Q1")
+
+
+def test_an_odd_typed_file_never_stops_stage_4_or_check(tmp_path, monkeypatch, capsys):
+    bad = valid()
+    bad["lyrics"] = "abc"
+    assert stage4(tmp_path, monkeypatch, file=json.dumps(bad)) == ("pass", WIKI)
+    assert "Q1.json" in capsys.readouterr().err
+    assert research.check(tmp_path / "research")[0] == 0
+
+
+def test_the_languages_keep_the_domain_rule_and_add_the_new_notes(tmp_path, monkeypatch):
+    wiki = {"notes": [{"lang": "it", "url": "w", "heading": "Lead", "text": "t"},
+                      {"lang": "en", "url": "wd", "heading": "Wikidata", "text": "facts"}],
+            "languages": {"it": 1}}
+    data = valid()
+    data["commentaries"][0]["lang"] = "en"
+    _, out = stage4(tmp_path, monkeypatch, data=wiki, file=json.dumps(data))
+    assert out["languages"] == {"it": 2, "en": 1}
+    from pipeline import stages
+    assert stages._first_wiki(out["languages"]) == "it"
+
+
+def test_a_critical_commentary_is_read_but_never_evidence():
+    data = valid()
+    data["commentaries"][0]["stance"] = "critical"
+    assert notes(data)[1]["evidence"] is False and "evidence" not in notes(data)[0]
+    data["commentaries"][0]["stance"] = "positive"
+    assert "evidence" not in notes(data)[1]
