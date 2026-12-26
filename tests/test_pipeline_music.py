@@ -275,3 +275,108 @@ def test_calibration_still_upgrades_a_music_row(q):
     q.add("Q8", "music", "form", {}, {}, data={"count": 30})
     music.add_calibration(q, FakeSparql({"VALUES ?item": [item("Q8", "Song", 50, "Q7366")]}), ["Q8"])
     assert q.row("Q8").calibration
+
+
+# --- the benchmark (as art and architecture) ---
+
+def test_benchmark_rows_are_flagged_and_held_back(q):
+    sparql = FakeSparql({"VALUES ?item": [item("Q1", "Song", 50, "Q7366"), item("Q2", "Hallelujah", 50, "Q7366")]})
+    music.add_calibration(q, sparql, ["Q1"], benchmark=[{"qid": "Q2", "name": "Hallelujah", "kind": "strong"}])
+    two = q.row("Q2")
+    assert two.calibration and two.data[0]["benchmark"] and two.data[0]["benchmark_kind"] == "strong"
+    assert q.row("Q1").calibration and not q.row("Q1").data[0].get("benchmark")
+    assert "Q2" not in [r.qid for r in q.open_rows("music")]
+
+
+def test_a_benchmark_work_need_not_be_of_a_work_class(q):
+    sparql = FakeSparql({"VALUES ?item { wd:Q2 }": [item("Q2", "Messiah", 40, "Q182832")]})
+    assert music.add_calibration(q, sparql, [], benchmark=[{"qid": "Q2", "name": "x", "kind": "control"}]) == 1
+    assert q.row("Q2").data[0]["benchmark_kind"] == "control"
+
+
+def test_the_benchmark_defaults_to_the_config(q, monkeypatch):
+    monkeypatch.setattr(music, "load_config", lambda: {"music": {"benchmark": [{"qid": "Q2", "name": "x", "kind": "implicit"}]}})
+    music.add_calibration(q, FakeSparql({"VALUES ?item { wd:Q2 }": [item("Q2", "B", 40, "Q7366")]}), [])
+    assert q.row("Q2").data[0]["benchmark"]
+
+
+def test_a_benchmark_row_with_a_status_is_left_alone(q, capsys):
+    q.add("Q2", "music", "form", {"en": "B"}, {"enwiki": "B"}, data={"count": 30})
+    q.set_status("Q2", "open")
+    music.add_calibration(q, FakeSparql({"VALUES ?item": [item("Q2", "B", 50, "Q7366")]}), [],
+                          benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}])
+    assert q.row("Q2").calibration is False and not q.row("Q2").data[0].get("benchmark")
+    assert "already open" in capsys.readouterr().out
+
+
+def test_candidates_hold_back_an_unreleased_benchmark_work(q):
+    cfg = load_config()
+    cfg["music"]["benchmark"] = [{"qid": "Q1", "name": "x", "kind": "strong"}]
+    sparql = FakeSparql({"wdt:P7937|wdt:P136|wdt:P31": [item("Q1", "A", 30, "Q7366"), item("Q3", "C", 30, "Q7366")]})
+    music.candidates(q, sparql, None, cfg)
+    one = q.row("Q1")
+    assert one.calibration and one.data[0]["benchmark"] and one.data[0]["benchmark_kind"] == "strong"
+    assert q.row("Q3").calibration is False
+    assert "Q1" not in [r.qid for r in q.open_rows("music")]
+
+
+def test_music_is_held_by_hold_benchmarks(q):
+    from pipeline.domains import hold_benchmarks
+    q.add("Q1", "music", "form", {"en": "A"}, {"enwiki": "A"}, data={"count": 30})
+    hold_benchmarks(q, {"music": {"benchmark": [{"qid": "Q1", "name": "x", "kind": "strong"}]}})
+    assert q.row("Q1").calibration and q.row("Q1").data[0]["benchmark"]
+
+
+def test_the_configured_benchmark_is_the_approved_list():
+    cfg = load_config()
+    bench = cfg["music"]["benchmark"]
+    assert len(bench) == 26 and len({b["qid"] for b in bench}) == 26
+    assert {b["kind"] for b in bench} == {"strong", "implicit", "control", "critique"}
+    assert all(b["qid"].startswith("Q") and b["name"] for b in bench)
+    kinds = {b["qid"]: b["kind"] for b in bench}
+    assert kinds["Q575007"] == "control" and kinds["Q1971"] == "critique"  # Antichrist Superstar; Imagine, to critique
+    assert "Q575007" in {w["qid"] for w in cfg["never_propose"]}
+    assert kinds["Q969635"] == kinds["Q605342"] == "critique"  # Hallelujah; Sympathy for the Devil
+    assert {"Q1971", "Q969635", "Q605342"} <= {w["qid"] for w in cfg["sacred_cleared"]}
+
+
+def test_a_released_benchmark_work_is_not_made_calibration_again(q):
+    bench = [{"qid": "Q2", "name": "x", "kind": "strong"}]
+    sparql = FakeSparql({"VALUES ?item": [item("Q2", "B", 50, "Q7366")]})
+    music.add_calibration(q, sparql, [], benchmark=bench)
+    for stage in (1, 2):
+        q.set_outcome("Q2", stage, "pass", {})
+    assert q.release_calibration("Q2")
+    assert music.add_calibration(q, sparql, ["Q2"], benchmark=bench) == 0  # also in a calibration category
+    row = q.row("Q2")
+    assert row.calibration is False and row.data[0]["released"]
+
+
+def test_a_settled_benchmark_work_is_left_out_of_the_ordinary_calibration(q):
+    q.add("Q2", "music", "form", {"en": "B"}, {"enwiki": "B"}, data={"count": 30})
+    q.set_status("Q2", "open")
+    music.add_calibration(q, FakeSparql({"VALUES ?item": [item("Q2", "B", 50, "Q7366")]}), ["Q2"],
+                          benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}])
+    assert q.row("Q2").calibration is False
+
+
+class FailingFirst(FakeSparql):
+    def select(self, query):
+        self.queries.append(query)
+        raise RuntimeError("timeout")
+
+
+def test_benchmark_rows_are_held_when_the_first_candidate_query_fails(q, tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")
+    q.add("Q1", "music", "form", {"en": "A"}, {"enwiki": "A"}, data={"count": 30})
+    cfg = load_config()
+    cfg["music"]["benchmark"] = [{"qid": "Q1", "name": "x", "kind": "strong"}]
+    with pytest.raises(RuntimeError, match="timeout"):
+        music.candidates(q, FailingFirst(), None, cfg)
+    assert q.row("Q1").calibration and "Q1" not in [r.qid for r in q.open_rows("music")]
+
+
+def test_a_benchmark_qid_that_is_a_band_is_skipped(q, capsys):
+    sparql = FakeSparql({"VALUES ?item { wd:Q2 }": [item("Q2", "Band", 50, "Q215380")]})
+    assert music.add_calibration(q, sparql, [], benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}]) == 0
+    assert q.row("Q2") is None and "benchmark Q2 skipped" in capsys.readouterr().out

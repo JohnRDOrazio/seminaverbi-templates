@@ -10,9 +10,11 @@ import re
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+from pipeline import load_config
 from sync import categories
 from sync.wikidata import WikidataClient
 
+from . import benchmark as benchmark_code
 from . import common, film
 
 # Musical work/composition, song, album, hymn, and the single (a release; Q134556, checked on Wikidata).
@@ -110,26 +112,29 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
     """Stage 0: add the form, genre, facet and seed-artist candidates to the queue; returns the rows added.
     Parts fold into their composition (never a song into its album); `wikipedia` and `wikidata` are unused. The
     queries keep only works at the floor of their source (the artist floor for the artists), as triage does."""
-    music = cfg["music"]
-    floors = {"artist": music["artist_sitelink_floor"]}
-    patterns: list[tuple[str, str, str]] = []
-    forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
-    patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
-    patterns.append(("genre", "genres",
-                     f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
-    patterns += [("facet", f"facet {d}", p) for d, p in common.facet_patterns(music) if d != "genres"]
-    artists = [a["qid"] for a in music["artists"]]
-    for i in range(0, len(artists), common.CHUNK):
-        chunk = common.values(artists[i:i + common.CHUNK])
-        patterns.append(("artist", f"artists {i // common.CHUNK + 1}",
-                         f"  VALUES ?a {{ {chunk} }}\n  ?item wdt:P175|wdt:P86|wdt:P676 ?a ."))
     added = 0
-    if covered is not None:
-        common.recheck_pending(queue, "music", covered)
-    for source, label, pattern in patterns:
-        rows = _gather(sparql, pattern, label, floors.get(source, music["sitelink_floor"]))
-        added += common.fold_parts(queue, sparql, rows, source, "music", FOLD_WHOLES, FOLD_STOP,
-                                    recheck=covered)
+    try:  # from the first query: a failed one still holds the benchmark works already queued
+        music = cfg["music"]
+        floors = {"artist": music["artist_sitelink_floor"]}
+        patterns: list[tuple[str, str, str]] = []
+        forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
+        patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
+        patterns.append(("genre", "genres",
+                         f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
+        patterns += [("facet", f"facet {d}", p) for d, p in common.facet_patterns(music) if d != "genres"]
+        artists = [a["qid"] for a in music["artists"]]
+        for i in range(0, len(artists), common.CHUNK):
+            chunk = common.values(artists[i:i + common.CHUNK])
+            patterns.append(("artist", f"artists {i // common.CHUNK + 1}",
+                             f"  VALUES ?a {{ {chunk} }}\n  ?item wdt:P175|wdt:P86|wdt:P676 ?a ."))
+        if covered is not None:
+            common.recheck_pending(queue, "music", covered)
+        for source, label, pattern in patterns:
+            rows = _gather(sparql, pattern, label, floors.get(source, music["sitelink_floor"]))
+            added += common.fold_parts(queue, sparql, rows, source, "music", FOLD_WHOLES, FOLD_STOP,
+                                        recheck=covered)
+    finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
+        hold_benchmark(queue, cfg)
     return added
 
 
@@ -275,10 +280,25 @@ def dossier_stage(row, cfg: dict, wiki_for, wikidata) -> tuple[str, dict]:
 
 # ---- calibration ----
 
-def add_calibration(queue, sparql, qids: list[str]) -> int:
-    """Add the music works SeminaVerbi already covers, flagged as calibration; returns the rows added. A QID that
-    answers to no work class, or is a person or group, or belongs to another domain, is reported and skipped."""
-    qids = [qid for qid in qids if not common.other_domain(queue, qid, "music")]
+def hold_benchmark(queue, cfg: dict) -> None:
+    """Hold back the configured benchmark works, whatever source found them (see domains.hold_benchmarks)."""
+    benchmark_code.hold(queue, "music", cfg.get("music", {}).get("benchmark", []))
+
+
+def add_calibration(queue, sparql, qids: list[str], benchmark: list[dict] | None = None) -> int:
+    """Add the music works SeminaVerbi already covers, flagged as calibration, and every benchmark work held back
+    until `release-benchmark` (stage-0 data {"benchmark": True, "benchmark_kind": kind}, as benchmark.add makes
+    it); returns the rows added. A QID that answers to no work class, or is a person or group, or belongs to
+    another domain, is reported and skipped; a benchmark work need not be of a work class, and one that is
+    released or already has a status is left alone."""
+    benchmark = load_config()["music"].get("benchmark", []) if benchmark is None else benchmark
+    benchmark_code.hold(queue, "music", benchmark)
+    kinds = {b["qid"]: b["kind"] for b in benchmark}
+    kinds = {qid: kind for qid, kind in kinds.items()
+             if not common.other_domain(queue, qid, "music") and not benchmark_code.released(queue, qid)
+             and not benchmark_code.settled(queue, "music", qid)}
+    every = {b["qid"] for b in benchmark}  # released and settled ones too: only the benchmark pass may touch them
+    qids = [qid for qid in qids if qid not in every and not common.other_domain(queue, qid, "music")]
     found: set[str] = set()
     added = 0
     for i in range(0, len(qids), common.CHUNK):
@@ -296,6 +316,13 @@ def add_calibration(queue, sparql, qids: list[str]) -> int:
     for qid in qids:
         if qid not in found:
             print(f"music calibration: {qid} skipped (a person or group)")
+    for row in (r for r in benchmark_code.listed(sparql, "music", list(kinds)) if r["item"] in kinds):
+        if _skippable(row):  # a band is no work here either; a work that is also of a group class stays
+            print(f"music calibration: benchmark {row['item']} skipped (a person or group)")
+            continue
+        labels, sitelinks, data = common.row_data(row)
+        data = {**data, "benchmark": True, "benchmark_kind": kinds[row["item"]]}
+        added += queue.add(row["item"], "music", "calibration", labels, sitelinks, True, data)
     return added
 
 

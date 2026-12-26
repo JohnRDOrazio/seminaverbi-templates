@@ -188,7 +188,7 @@ def test_publish_never_writes_a_held_row(wired):
 
 
 def test_domains_without_a_benchmark_have_nothing_to_hold():
-    assert [d for d, module in DOMAINS.items() if hasattr(module, "hold_benchmark")] == ["art", "architecture"]
+    assert [d for d, module in DOMAINS.items() if hasattr(module, "hold_benchmark")] == ["music", "art", "architecture"]
     hold_benchmarks(None, {})  # no domain configured: the queue is not touched
 
 

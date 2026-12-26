@@ -14,6 +14,11 @@
       "qid": "Q646031",
       "name": "The Last Temptation of Christ (Scorsese, 1988)",
       "reason": "scandalous treatment of Christ: the author's ruling of 2026-12-24"
+    },
+    {
+      "qid": "Q575007",
+      "name": "Antichrist Superstar (Marilyn Manson, 1996)",
+      "reason": "desecrating: the author's ruling of 2026-12-26 (a control of the music benchmark)"
     }
   ],
   "sacred_cleared": [
@@ -23,7 +28,10 @@
     {"qid": "Q2756710", "name": "Thaïs (Anatole France)", "note": "the conversion of a courtesan"},
     {"qid": "Q50919", "name": "Doctor Faustus (Marlowe)", "note": "a morality play of damnation"},
     {"qid": "Q164543", "name": "Why I Am Not a Christian (Russell)", "note": "kept so that the article critiques it"},
-    {"qid": "Q597114", "name": "Death of the Virgin (Caravaggio)", "note": "rejected by its patrons for its realism; a devout work, the author's ruling of 2026-12-25"}
+    {"qid": "Q597114", "name": "Death of the Virgin (Caravaggio)", "note": "rejected by its patrons for its realism; a devout work, the author's ruling of 2026-12-25"},
+    {"qid": "Q1971", "name": "Imagine (John Lennon)", "note": "a song against religion, kept so that the article critiques it: the author's ruling of 2026-12-26"},
+    {"qid": "Q969635", "name": "Hallelujah (Leonard Cohen)", "note": "biblical imagery used for entertainment, not inspired by faith: kept so that the article critiques it, the author's ruling of 2026-12-26"},
+    {"qid": "Q605342", "name": "Sympathy for the Devil (The Rolling Stones)", "note": "the Passion and Pilate in the devil's mouth: kept so that the article critiques it (sympathy for evil, or human complicity in sin), the author's ruling of 2026-12-26"}
   ],
   "film": {
     "seeds": {
@@ -185,6 +193,34 @@
       {"qid": "Q183256", "name": "Maurice Duruflé"},
       {"qid": "Q189534", "name": "Arvo Pärt"},
       {"qid": "Q730556", "name": "Marco Frisina"}
+    ],
+    "benchmark": [
+      {"qid": "Q1576091", "name": "Allegri, Miserere", "kind": "strong"},
+      {"qid": "Q207732", "name": "Handel, Messiah", "kind": "strong"},
+      {"qid": "Q379111", "name": "Bach, St Matthew Passion", "kind": "strong"},
+      {"qid": "Q172152", "name": "Silent Night", "kind": "strong"},
+      {"qid": "Q207875", "name": "Mozart, Requiem", "kind": "strong"},
+      {"qid": "Q643347", "name": "Pergolesi, Stabat Mater", "kind": "strong"},
+      {"qid": "Q1683795", "name": "Messiaen, Quartet for the End of Time", "kind": "strong"},
+      {"qid": "Q210211", "name": "Amazing Grace", "kind": "strong"},
+      {"qid": "Q2733942", "name": "Oh Happy Day", "kind": "strong"},
+      {"qid": "Q3365429", "name": "Take My Hand, Precious Lord", "kind": "strong"},
+      {"qid": "Q969635", "name": "Leonard Cohen, Hallelujah", "kind": "critique"},
+      {"qid": "Q1779453", "name": "Bob Dylan, Slow Train Coming", "kind": "strong"},
+      {"qid": "Q2412695", "name": "Johnny Cash, The Man Comes Around", "kind": "strong"},
+      {"qid": "Q1060948", "name": "U2, I Still Haven't Found What I'm Looking For", "kind": "strong"},
+      {"qid": "Q184259", "name": "The Beatles, Let It Be", "kind": "implicit"},
+      {"qid": "Q3910231", "name": "Fabrizio De André, Preghiera in gennaio / Si chiamava Gesù", "kind": "strong"},
+      {"qid": "Q106884090", "name": "Franco Battiato, E ti vengo a cercare", "kind": "strong"},
+      {"qid": "Q913700", "name": "Simon & Garfunkel, Bridge over Troubled Water", "kind": "implicit"},
+      {"qid": "Q655373", "name": "Bob Marley, Redemption Song", "kind": "implicit"},
+      {"qid": "Q380379", "name": "Michael Jackson, Man in the Mirror", "kind": "implicit"},
+      {"qid": "Q21813713", "name": "Fabrizio De André, La guerra di Piero", "kind": "implicit"},
+      {"qid": "Q327331", "name": "Ravel, Boléro", "kind": "control"},
+      {"qid": "Q11510350", "name": "Daft Punk, Get Lucky", "kind": "control"},
+      {"qid": "Q575007", "name": "Marilyn Manson, Antichrist Superstar", "kind": "control"},
+      {"qid": "Q1971", "name": "John Lennon, Imagine", "kind": "critique"},
+      {"qid": "Q605342", "name": "The Rolling Stones, Sympathy for the Devil", "kind": "critique"}
     ]
   },
   "art": {
