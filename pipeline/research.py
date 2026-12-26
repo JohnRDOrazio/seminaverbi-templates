@@ -16,6 +16,8 @@ from pathlib import Path
 
 MAX_LINES = 4
 MAX_WORDS = 25
+MAX_SUMMARY = 1500  # characters per summary, so that the research block fits in the dossier's first part
+MAX_COMMENTARIES = 8
 STANCES = ("positive", "critical", "mixed")
 LYRICS = "Lyrics (summary)"
 
@@ -43,15 +45,23 @@ def problems(data: dict, qid: str) -> list[str]:
     out = []
     if data.get("qid") != qid:
         out.append(f"qid is {data.get('qid')!r}, not {qid}")
-    lyrics, commentaries = data.get("lyrics"), data.get("commentaries") or []
-    if not lyrics and not commentaries:
-        out.append("neither lyrics nor commentaries")
-    if lyrics and not isinstance(lyrics, dict):
+    lyrics, commentaries = data.get("lyrics"), data.get("commentaries", [])
+    if "lyrics" in data and not isinstance(lyrics, dict):
         out.append("lyrics: not an object")
-    elif lyrics:
+        lyrics = None
+    if not isinstance(commentaries, list):
+        out.append("commentaries: not a list")
+        commentaries = []
+    if not lyrics and not commentaries and not out:
+        out.append("neither lyrics nor commentaries")
+    if len(commentaries) > MAX_COMMENTARIES:
+        out.append(f"{len(commentaries)} commentaries, at most {MAX_COMMENTARIES}")
+    if lyrics:
         for key in ("summary", "url", "lang"):
             if _blank(lyrics.get(key)):
                 out.append(f"lyrics: no {key}")
+        if isinstance(lyrics.get("summary"), str) and len(lyrics["summary"]) > MAX_SUMMARY:
+            out.append(f"lyrics: summary over {MAX_SUMMARY} characters")
         lines = lyrics.get("lines", [])
         if not isinstance(lines, list) or any(_blank(line) for line in lines):
             out.append("lyrics: lines must be a list of quoted lines")
@@ -60,8 +70,6 @@ def problems(data: dict, qid: str) -> list[str]:
                 out.append(f"lyrics: {len(lines)} lines quoted, at most {MAX_LINES}")
             out += [f"lyrics: line {i} over {MAX_WORDS} words" for i, line in enumerate(lines, 1)
                     if _words(line) > MAX_WORDS]
-    if not isinstance(commentaries, list):
-        return out + ["commentaries: not a list"]
     for i, c in enumerate(commentaries, 1):
         if not isinstance(c, dict):
             out.append(f"commentary {i}: not an object")
@@ -71,6 +79,8 @@ def problems(data: dict, qid: str) -> list[str]:
                 out.append(f"commentary {i}: no {key}")
         if c.get("stance") not in STANCES:
             out.append(f"commentary {i}: stance {c.get('stance')!r}, not one of {', '.join(STANCES)}")
+        if isinstance(c.get("summary"), str) and len(c["summary"]) > MAX_SUMMARY:
+            out.append(f"commentary {i}: summary over {MAX_SUMMARY} characters")
         quote = c.get("quote")
         if quote is not None and not isinstance(quote, str):
             out.append(f"commentary {i}: quote must be text")
@@ -151,7 +161,9 @@ def todo(queue, domain: str, directory: Path, calibration: bool = False) -> list
     out = []
     rows = queue.calibration_rows() if calibration else queue._rows("calibration=0", ())
     for row in sorted(rows, key=lambda r: r.qid):
-        if row.domain != domain or 4 not in row.data or row.skipped or row.status == "declined":
+        skipped = any(row.outcomes.get(stage) == "drop" and data.get("skipped") is True  # the author's skip
+                      for stage, data in row.data.items())
+        if row.domain != domain or 4 not in row.data or skipped or row.status == "declined":
             continue
         if (Path(directory) / f"{row.qid}.json").is_file():
             continue

@@ -220,7 +220,9 @@ Wikipedia is often not enough to judge a song or an album, so a work can have a 
 `data/research/<QID>.json` (beside the db, outside git). It holds a summary of what the lyrics say, in the
 researcher's own words, with at most 4 quoted lines of at most 25 words each and the link to the full text, and
 Christian commentaries (source, title, link, language, summary, an optional quote of at most 25 words, and the
-stance: `positive`, `critical` or `mixed`). A file over the limits, or naming another QID, is refused and never cut;
+stance: `positive`, `critical` or `mixed`), at most 8 of them; each summary is at most 1,500 characters, so the
+research block always fits in the first part of the dossier, which the judge reads whole. A `critical`
+commentary is read by the judge but never cited as a theme's evidence. A file over the limits, or naming another QID, is refused and never cut;
 full lyrics are never stored. Stage 4 adds the notes after the press notes and before the Wikipedia notes; like
 the press, they turn an empty dossier into one. A broken file is reported and the row goes on without it.
 

@@ -319,3 +319,40 @@ def test_a_critical_commentary_is_read_but_never_evidence():
     assert notes(data)[1]["evidence"] is False and "evidence" not in notes(data)[0]
     data["commentaries"][0]["stance"] = "positive"
     assert "evidence" not in notes(data)[1]
+
+
+# ---- CodeRabbit round 1 ----
+
+@pytest.mark.parametrize("change", [
+    lambda d: d.update(lyrics=[]),
+    lambda d: d.update(commentaries={}),
+    lambda d: d["lyrics"].update(summary="x" * (research.MAX_SUMMARY + 1)),
+    lambda d: d["commentaries"][0].update(summary="x" * (research.MAX_SUMMARY + 1)),
+    lambda d: d.update(commentaries=d["commentaries"] * (research.MAX_COMMENTARIES + 1)),
+])
+def test_a_wrongly_typed_section_or_an_oversized_file_is_refused(change):
+    data = valid()
+    change(data)
+    assert problems(data, "Q1")
+
+
+def test_omitted_sections_and_an_empty_commentary_list_stay_valid():
+    data = valid(commentaries=[])
+    assert problems(data, "Q1") == []
+    del data["commentaries"]
+    assert problems(data, "Q1") == []
+
+
+def test_the_research_block_fits_in_the_first_part_of_the_dossier():
+    from pipeline import stages
+    most = research.MAX_SUMMARY * (1 + research.MAX_COMMENTARIES) + 2000
+    assert most < stages.MAX_DOSSIER_CHARS
+
+
+def test_todo_keeps_a_curated_work_and_leaves_an_author_skip(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(10)])
+    q.set_outcome("Q1", 3, "pass", {"skipped": "curated list"})
+    row_with(q, "Q2", [own(10)])
+    q.set_outcome("Q2", 5, "drop", {"reason": "poison", "skipped": True})
+    assert reasons(q, tmp_path) == [("Q1", "thin dossier (10 chars)")]
