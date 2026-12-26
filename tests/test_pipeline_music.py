@@ -1,4 +1,5 @@
 import pytest
+import re
 
 from pipeline import load_config
 from pipeline.domains import DOMAINS, common, music
@@ -380,3 +381,44 @@ def test_a_benchmark_qid_that_is_a_band_is_skipped(q, capsys):
     sparql = FakeSparql({"VALUES ?item { wd:Q2 }": [item("Q2", "Band", 50, "Q215380")]})
     assert music.add_calibration(q, sparql, [], benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}]) == 0
     assert q.row("Q2") is None and "benchmark Q2 skipped" in capsys.readouterr().out
+
+
+def test_the_words_of_a_song_are_read_and_a_list_of_recordings_is_not():
+    pages = {("en", "wikipedia"): {"M": [("Words", "w"), ("Recording", "r"), ("Recordings", "x"),
+                                         ("Discography", "d")]},
+             ("it", "wikipedia"): {"M it": [("Parole", "p"), ("Registrazione", "r"),
+                                            ("Registrazioni dal vivo", "x"), ("Incisioni in studio", "x")]}}
+    d = music.dossier(drow({"enwiki": "M", "itwiki": "M it"}), DC, wiki_for_pages(pages),
+                      FakeWikidataEntities({"Q1": entity()}))
+    assert [n["heading"] for n in d["notes"]] == ["Words", "Recording", "Parole", "Registrazione"]
+
+
+def test_every_language_skips_lists_of_recordings():
+    assert set(music.UNWANTED) == set(common.LANGS)
+    assert not music._wanted("Recordings", "en") and music._wanted("Recording", "en")
+
+
+def test_the_dossier_reads_the_text_the_work_is_based_on():
+    wd = FakeWikidataEntities({"Q1": entity(P144=["T1"]), "T1": entity(sitelinks={"enwiki": "Psalm 51"})})
+    pages = {("en", "wikipedia"): {"M": [], "Psalm 51": [("Text", "have mercy"), ("Recordings", "x")],
+                                   "#lead:Psalm 51": "psalm lead"}}
+    d = music.dossier(drow({"enwiki": "M"}), DC, wiki_for_pages(pages), wd)
+    assert [(n["heading"], n["text"]) for n in d["notes"] if n["heading"] != "Wikidata"] == [
+        ("Psalm 51", "psalm lead"), ("Psalm 51 / Text", "have mercy")]
+
+
+def test_the_configured_text_is_read_when_wikidata_names_none():
+    wd = FakeWikidataEntities({"Q1": entity(), "T2": entity(sitelinks={"enwiki": "Stabat Mater"})})
+    pages = {("en", "wikipedia"): {"M": [], "Stabat Mater": [], "#lead:Stabat Mater": "Mary at the cross"}}
+    cfg = {**DC, "music": {"texts": [{"work": "Q1", "text": "T2", "name": "test"}]}}
+    d = music.dossier(drow({"enwiki": "M"}), cfg, wiki_for_pages(pages), wd)
+    assert [n["text"] for n in d["notes"]] == ["Mary at the cross"]
+    assert music.dossier(drow({"enwiki": "M"}), DC, wiki_for_pages(pages), wd)["notes"] == []
+
+
+def test_the_configured_texts_belong_to_benchmark_works():
+    music_cfg = load_config()["music"]
+    works = {b["qid"] for b in music_cfg["benchmark"]}
+    texts = music_cfg["texts"]
+    assert {t["work"] for t in texts} == {"Q643347", "Q207875", "Q379111"}
+    assert all(t["work"] in works and re.fullmatch(r"Q\d+", t["text"]) and t["name"] for t in texts)

@@ -66,7 +66,9 @@ Music (`--domain music`) and art (`--domain art`) run the same stages. Music can
 (songs, hymns, masses, oratorios, operas and the like, found through the class closure), genres, facets and artists;
 bands and groups are reported and skipped, as are people. Rows from facets and genres need 10 sitelinks, rows whose
 only source is an artist need 20 (`music.sitelink_floor`, `music.artist_sitelink_floor`); a part (a movement, an
-act) is folded into its whole. Art candidates come from what a work depicts, Iconclass codes (Wikidata's P1257
+act) is folded into its whole. A music dossier reads the sections holding the work's words (lyrics, text, words,
+poem, libretto) and skips lists of recordings; for a work that sets a text it also reads that text's page, from
+Wikidata's "based on" (P144) or, where the item does not say, `music.texts`. Art candidates come from what a work depicts, Iconclass codes (Wikidata's P1257
 only), genres and a curated list; the floor is 15 sitelinks (`art.sitelink_floor`) and rows from the curated
 `list` pass without it. Jev's quick question for art asks about significance, not plausibility. Recordings and
 editions, and art copies, are dropped at triage. Run `python -m pipeline calibrate --domain music` (or `art`,

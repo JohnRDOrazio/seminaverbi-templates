@@ -142,18 +142,27 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
 
 # lower-case fragments of the section headings worth reading, per language (matched at a word start)
 HEADINGS: dict[str, tuple[str, ...]] = {
-    "en": ("background", "composition", "writing", "recording", "lyrics", "text", "structure", "music", "theme",
-           "meaning", "reception", "liturgical"),
-    "it": ("contesto", "composizione", "scrittura", "registrazione", "testo", "struttura", "musica", "tema",
-           "temi", "significato", "accoglienza", "ricezione", "liturgic"),
-    "es": ("antecedentes", "contexto", "composición", "escritura", "grabación", "letra", "texto", "estructura",
-           "música", "tema", "significado", "recepción", "litúrgic"),
-    "fr": ("contexte", "composition", "écriture", "enregistrement", "paroles", "texte", "structure", "musique",
-           "thème", "signification", "accueil", "réception", "liturgi"),
-    "de": ("hintergrund", "entstehung", "komposition", "text", "liedtext", "aufbau", "struktur", "musik", "thema",
-           "themen", "bedeutung", "rezeption", "liturgi"),
-    "pt": ("antecedentes", "contexto", "composição", "escrita", "gravação", "letra", "texto", "estrutura",
-           "música", "tema", "significado", "recepção", "litúrgic"),
+    "en": ("background", "composition", "writing", "recording", "lyrics", "text", "words", "poem", "libretto",
+           "structure", "music", "theme", "meaning", "reception", "liturgical"),
+    "it": ("contesto", "composizione", "scrittura", "registrazione", "testo", "parole", "poesia", "libretto",
+           "struttura", "musica", "tema", "temi", "significato", "accoglienza", "ricezione", "liturgic"),
+    "es": ("antecedentes", "contexto", "composición", "escritura", "grabación", "letra", "texto", "poema",
+           "libreto", "estructura", "música", "tema", "significado", "recepción", "litúrgic"),
+    "fr": ("contexte", "composition", "écriture", "enregistrement", "paroles", "texte", "poème", "livret",
+           "structure", "musique", "thème", "signification", "accueil", "réception", "liturgi"),
+    "de": ("hintergrund", "entstehung", "komposition", "text", "liedtext", "worte", "gedicht", "libretto",
+           "aufbau", "struktur", "musik", "thema", "themen", "bedeutung", "rezeption", "liturgi"),
+    "pt": ("antecedentes", "contexto", "composição", "escrita", "gravação", "letra", "texto", "palavras", "poema",
+           "libreto", "estrutura", "música", "tema", "significado", "recepção", "litúrgic"),
+}
+# lists of recordings (a discography, not a song's recording history): never read, even when a word above matches
+UNWANTED: dict[str, tuple[str, ...]] = {
+    "en": ("recordings", "discography", "selected recordings"),
+    "it": ("registrazioni", "incisioni", "discografia"),
+    "es": ("grabaciones", "discografía"),
+    "fr": ("enregistrements", "discographie"),
+    "de": ("aufnahmen", "einspielungen", "diskografie", "diskographie"),
+    "pt": ("gravações", "discografia"),
 }
 BIBLE_BOOK = "Q29154430"  # book of the Bible
 CREATOR_PROPERTIES = ("P86", "P676", "P175")  # composer, lyricist, performer
@@ -162,6 +171,8 @@ WIKIDATA_FACTS = (("P86", "composer"), ("P676", "lyricist"), ("P175", "performer
 
 def _wanted(heading: str, lang: str) -> bool:
     low = heading.lower()
+    if any(re.search(rf"\b{re.escape(word)}", low) for word in UNWANTED[lang]):
+        return False
     return any(re.search(rf"\b{re.escape(word)}", low) for word in HEADINGS[lang])
 
 
@@ -223,12 +234,21 @@ def _part_pages(entity: dict, stage0: dict, wikidata) -> list[dict[str, str]]:
             for qid in qids]
 
 
+def _text_pages(entity: dict, texts: dict[str, str], wikidata) -> list[dict[str, str]]:
+    """Sitelinks of each text the work sets: what Wikidata says it is based on (P144), then the text
+    `music.texts` names for it (for works whose item does not say)."""
+    configured = [texts[entity["id"]]] if entity["id"] in texts else []
+    qids = list(dict.fromkeys([*common.qids(entity, "P144"), *configured]))
+    return [common.entity_sitelinks(wikidata.entity(qid)) for qid in qids]
+
+
 def dossier(row, cfg: dict, wiki_for, wikidata) -> dict:
     """Stage 4: research notes {"notes": [{lang, url, heading, text}], "languages": {lang: notes}}.
 
     Languages are the original language (P407, when it is one of the six), then en, it, es, fr, de, pt, limited
     to those the work has a Wikipedia page in and to cfg['dossier_languages']. Per language: the lead and wanted
-    sections of the work's page and of each part's page (headed "<part> / <heading>"); Wikiquote sections naming
+    sections of the work's page, of each part's page and of the page of each text it sets (P144, or
+    cfg['music']['texts']), headed "<page> / <heading>"; Wikiquote sections naming
     a composer, lyricist or performer. One Wikidata note closes the list (names and dates, never a text)."""
     entity = {**wikidata.entity(row.qid), "id": row.qid}
     stage0 = row.data.get(0, {})
@@ -237,7 +257,8 @@ def dossier(row, cfg: dict, wiki_for, wikidata) -> dict:
     wanted = [l for l in dict.fromkeys([original, "en", "it", *common.LANGS]) if l and f"{l}wiki" in row.sitelinks]
     languages = wanted[:cfg["dossier_languages"]]
     notes = []
-    parts = _part_pages(entity, stage0, wikidata)
+    texts = {t["work"]: t["text"] for t in cfg.get("music", {}).get("texts", [])}
+    parts = _part_pages(entity, stage0, wikidata) + _text_pages(entity, texts, wikidata)
     for lang in languages:
         wikipedia = wiki_for(lang, "wikipedia")
         title = row.sitelinks[f"{lang}wiki"]
