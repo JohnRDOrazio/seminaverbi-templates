@@ -111,3 +111,68 @@ def test_a_note_needs_a_url_and_a_summary():
     data["lyrics"]["summary"] = " "
     assert any("summary" in p for p in problems(data, "Q1"))
     assert research.MAX_LINES == 4 and research.MAX_WORDS == 25
+
+
+# ---- in the dossier (stage 4) ----
+
+from pipeline import __main__ as cli  # noqa: E402
+from pipeline.press.store import Mention, PressStore  # noqa: E402
+from pipeline.queue import Queue  # noqa: E402
+
+WIKI = {"notes": [{"lang": "en", "url": "https://en.wikipedia.org/wiki/F", "heading": "Lead", "text": "t"}],
+        "languages": {"en": 1}}
+
+
+def stage4(tmp_path, monkeypatch, outcome="pass", data=None, press=False, file=None):
+    queue = Queue(tmp_path / "pipeline.sqlite")
+    if file is not None:
+        (tmp_path / "research").mkdir()
+        (tmp_path / "research" / "Q1.json").write_text(file, encoding="utf-8")
+    if press:
+        store = PressStore.of(queue)
+        store.add_article("http://press/1", "avvenire", "it", "T", "2026-03-01")
+        store.add_mention(Mention("http://press/1", "Q1", "L", "work", "music", 0.9, ["x y"], "candidate"))
+
+    class Dom:
+        __name__ = "pipeline.domains.music"
+
+        @staticmethod
+        def dossier_stage(row, cfg, wiki_for, wikidata):
+            return outcome, json.loads(json.dumps(WIKI if data is None else data))
+
+    monkeypatch.setattr(cli, "_wikidata", lambda: None)
+    queue.add("Q1", "music", "s", {"en": "F"}, {})
+    row = queue._rows("qid=?", ("Q1",))[0]
+    return cli._stage_functions(Dom, queue, {})[4](row)
+
+
+def test_research_notes_come_after_press_and_before_the_domain_notes(tmp_path, monkeypatch):
+    outcome, data = stage4(tmp_path, monkeypatch, press=True, file=json.dumps(valid()))
+    assert outcome == "pass"
+    assert [n["url"] for n in data["notes"]] == ["http://press/1", "https://example.org/lyrics",
+                                                 "https://example.org/a", "https://en.wikipedia.org/wiki/F"]
+
+
+def test_research_notes_save_an_empty_dossier(tmp_path, monkeypatch):
+    outcome, data = stage4(tmp_path, monkeypatch, "drop", {"reason": "empty dossier", "notes": [], "languages": {}},
+                           file=json.dumps(valid()))
+    assert outcome == "pass" and "reason" not in data and len(data["notes"]) == 2
+
+
+def test_another_drop_stays_dropped_with_research(tmp_path, monkeypatch):
+    assert stage4(tmp_path, monkeypatch, "drop", {"reason": "other"}, file=json.dumps(valid())) == \
+        ("drop", {"reason": "other"})
+
+
+def test_a_broken_research_file_leaves_the_dossier_without_research_and_says_so(tmp_path, monkeypatch, capsys):
+    assert stage4(tmp_path, monkeypatch, file="{not json") == ("pass", WIKI)
+    assert "Q1.json" in capsys.readouterr().err
+
+
+def test_languages_are_counted_over_the_merged_notes(tmp_path, monkeypatch):
+    _, data = stage4(tmp_path, monkeypatch, press=True, file=json.dumps(valid()))
+    assert data["languages"] == {"en": 1, "it": 3}
+
+
+def test_no_research_file_leaves_the_domain_output_untouched(tmp_path, monkeypatch):
+    assert stage4(tmp_path, monkeypatch) == ("pass", WIKI)

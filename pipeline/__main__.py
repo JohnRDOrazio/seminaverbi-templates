@@ -19,7 +19,7 @@ import sys
 
 from typesafe_sdk import TypeSafeError
 
-from pipeline import calibration, guard, load_config, stages
+from pipeline import calibration, guard, load_config, research, stages
 from pipeline.domains import DOMAINS, hold_benchmarks
 from pipeline.domains.common import domain_config
 from pipeline.publish import approved_report, display_name, publish, sync_votes
@@ -141,17 +141,31 @@ def _stage_functions(domain, queue, cfg) -> dict:
     def wiki_for(lang, project="wikipedia"):
         return _wikipedia(lang, project)
 
-    def dossier(row):
-        outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
+    def _press(row) -> list[dict]:
         store = PressStore.of(queue)
         if not store.mentions(qid=row.qid):
-            return outcome, data
+            return []
         if "outlets" not in lazy:
             try:
                 lazy["outlets"] = {o["id"]: o["name"] for o in load_press_config()["outlets"]}
             except (OSError, ValueError, KeyError):
                 lazy["outlets"] = {}
-        notes = press_notes(store, row.qid, lazy["outlets"])
+        return press_notes(store, row.qid, lazy["outlets"])
+
+    def _research(row) -> list[dict]:
+        path = getattr(queue, "path", ":memory:")
+        if str(path) == ":memory:":
+            return []
+        try:
+            found = research.load(research.research_dir(path), row.qid)
+        except research.ResearchError as exc:  # reported; the row goes on without its research
+            print(f"research: {exc}", file=sys.stderr)
+            return []
+        return research.notes(found) if found else []
+
+    def dossier(row):
+        outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
+        notes = _press(row) + _research(row)  # press first, then research, then the domain's own notes
         if not notes:
             return outcome, data
         if outcome == "drop" and data.get("reason") == "empty dossier":  # press-only work: the press is its dossier
