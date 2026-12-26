@@ -242,14 +242,28 @@ def _text_pages(entity: dict, texts: dict[str, str], wikidata) -> list[dict[str,
     return [common.entity_sitelinks(wikidata.entity(qid)) for qid in qids]
 
 
+def _page_notes(wikipedia, lang: str, page: str, label: str, **extra) -> list[dict]:
+    """The lead (headed `label`) and wanted sections (headed "<label> / <heading>") of one page."""
+    notes = []
+    if lead := wikipedia.lead(page):
+        notes.append({"lang": lang, "url": wikipedia.url(page), "heading": label, "text": lead, **extra})
+    for heading, text in common.sections(wikipedia, page):
+        if text and _wanted(heading, lang):
+            notes.append({"lang": lang, "url": wikipedia.url(page), "heading": f"{label} / {heading}", "text": text,
+                          **extra})
+    return notes
+
+
 def dossier(row, cfg: dict, wiki_for, wikidata) -> dict:
     """Stage 4: research notes {"notes": [{lang, url, heading, text}], "languages": {lang: notes}}.
 
     Languages are the original language (P407, when it is one of the six), then en, it, es, fr, de, pt, limited
     to those the work has a Wikipedia page in and to cfg['dossier_languages']. Per language: the lead and wanted
-    sections of the work's page, of each part's page and of the page of each text it sets (P144, or
-    cfg['music']['texts']), headed "<page> / <heading>"; Wikiquote sections naming
-    a composer, lyricist or performer. One Wikidata note closes the list (names and dates, never a text)."""
+    sections of the work's page and of each part's page (headed "<part> / <heading>"); Wikiquote sections naming
+    a composer, lyricist or performer. Then, after every note about the work (so that they never push it out of
+    the part the sacred screen reads), the lead and wanted sections of the page of each text the work sets (P144,
+    or cfg['music']['texts']), headed "Text set: <page>" and marked {"about": "text"}. One Wikidata note closes
+    the list (names and dates, never a text)."""
     entity = {**wikidata.entity(row.qid), "id": row.qid}
     stage0 = row.data.get(0, {})
     original = next((film.ORIGINAL_LANGUAGES[q] for q in common.qids(entity, "P407")
@@ -257,33 +271,34 @@ def dossier(row, cfg: dict, wiki_for, wikidata) -> dict:
     wanted = [l for l in dict.fromkeys([original, "en", "it", *common.LANGS]) if l and f"{l}wiki" in row.sitelinks]
     languages = wanted[:cfg["dossier_languages"]]
     notes = []
-    texts = {t["work"]: t["text"] for t in cfg.get("music", {}).get("texts", [])}
-    parts = _part_pages(entity, stage0, wikidata) + _text_pages(entity, texts, wikidata)
+    parts = _part_pages(entity, stage0, wikidata)
+    read = {lang: {row.sitelinks[f"{lang}wiki"]} for lang in languages}
     for lang in languages:
         wikipedia = wiki_for(lang, "wikipedia")
         title = row.sitelinks[f"{lang}wiki"]
-        read = {title}
         if lead := wikipedia.lead(title):
             notes.append({"lang": lang, "url": wikipedia.url(title), "heading": "Lead", "text": lead})
         for heading, text in common.sections(wikipedia, title):
             if text and _wanted(heading, lang):
                 notes.append({"lang": lang, "url": wikipedia.url(title), "heading": heading, "text": text})
         for page in (p[f"{lang}wiki"] for p in parts if f"{lang}wiki" in p):
-            if page in read:
-                continue
-            read.add(page)
-            if lead := wikipedia.lead(page):
-                notes.append({"lang": lang, "url": wikipedia.url(page), "heading": page, "text": lead})
-            for heading, text in common.sections(wikipedia, page):
-                if text and _wanted(heading, lang):
-                    notes.append({"lang": lang, "url": wikipedia.url(page), "heading": f"{page} / {heading}",
-                                  "text": text})
+            if page not in read[lang]:
+                read[lang].add(page)
+                notes += _page_notes(wikipedia, lang, page, page)
         if lang in ("en", "it"):
             creators = _creator_names(entity, lang, wikidata)
             quote = wiki_for(lang, "wikiquote")
             for heading, text in common.sections(quote, title) if creators else []:
                 if text and any(name in heading.lower() for name in creators):
                     notes.append({"lang": lang, "url": quote.url(title), "heading": heading, "text": text})
+    texts = {t["work"]: t["text"] for t in cfg.get("music", {}).get("texts", [])}
+    text_pages = _text_pages(entity, texts, wikidata)
+    for lang in languages:
+        wikipedia = wiki_for(lang, "wikipedia")
+        for page in (p[f"{lang}wiki"] for p in text_pages if f"{lang}wiki" in p):
+            if page not in read[lang]:
+                read[lang].add(page)
+                notes += _page_notes(wikipedia, lang, page, f"Text set: {page}", about="text")
     counts = {lang: sum(n["lang"] == lang for n in notes) for lang in languages}
     note = wikidata_note(entity, lambda qid: _label(wikidata, qid),
                          lambda qid: BIBLE_BOOK in common.qids(wikidata.entity(qid), "P31"))
@@ -291,10 +306,12 @@ def dossier(row, cfg: dict, wiki_for, wikidata) -> dict:
 
 
 def dossier_stage(row, cfg: dict, wiki_for, wikidata) -> tuple[str, dict]:
-    """Stage 4 function for run_stage: a non-calibration row with no Wikipedia or Wikiquote note is dropped (the
-    Wikidata note alone is a list of names, not evidence)."""
+    """Stage 4 function for run_stage: a non-calibration row with no Wikipedia or Wikiquote note about the work is
+    dropped (the Wikidata note alone is a list of names, and the page of a text it sets is about the text, not
+    evidence about the work)."""
     result = dossier(row, cfg, wiki_for, wikidata)
-    if not any(n["heading"] != "Wikidata" for n in result["notes"]) and not row.calibration:
+    if not any(n["heading"] != "Wikidata" and n.get("about") != "text" for n in result["notes"]) \
+            and not row.calibration:
         return "drop", {"reason": "empty dossier"}
     return "pass", result
 

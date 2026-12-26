@@ -403,8 +403,25 @@ def test_the_dossier_reads_the_text_the_work_is_based_on():
     pages = {("en", "wikipedia"): {"M": [], "Psalm 51": [("Text", "have mercy"), ("Recordings", "x")],
                                    "#lead:Psalm 51": "psalm lead"}}
     d = music.dossier(drow({"enwiki": "M"}), DC, wiki_for_pages(pages), wd)
-    assert [(n["heading"], n["text"]) for n in d["notes"] if n["heading"] != "Wikidata"] == [
-        ("Psalm 51", "psalm lead"), ("Psalm 51 / Text", "have mercy")]
+    assert [(n["heading"], n["text"], n.get("about")) for n in d["notes"] if n["heading"] != "Wikidata"] == [
+        ("Text set: Psalm 51", "psalm lead", "text"), ("Text set: Psalm 51 / Text", "have mercy", "text")]
+
+
+def test_the_text_set_comes_after_every_note_about_the_work():
+    wd = FakeWikidataEntities({"Q1": entity(P144=["T1"], P86=["Q100"]), "Q100": entity("Allegri"),
+                               "T1": entity(sitelinks={"enwiki": "Psalm 51", "itwiki": "Salmo 51"})})
+    pages = {("en", "wikipedia"): {"M": [("Background", "b")], "Psalm 51": [], "#lead:Psalm 51": "ps"},
+             ("en", "wikiquote"): {"M": [("Allegri", "q")]},
+             ("it", "wikipedia"): {"M it": [("Testo", "t")], "Salmo 51": [], "#lead:Salmo 51": "sal"}}
+    d = music.dossier(drow({"enwiki": "M", "itwiki": "M it"}), DC, wiki_for_pages(pages), wd)
+    assert [n["heading"] for n in d["notes"] if n["heading"] != "Wikidata"] == [
+        "Background", "Allegri", "Testo", "Text set: Psalm 51", "Text set: Salmo 51"]
+
+
+def test_a_text_set_alone_does_not_save_an_empty_dossier():
+    wd = FakeWikidataEntities({"Q1": entity(P144=["T1"]), "T1": entity(sitelinks={"enwiki": "Psalm 51"})})
+    pages = wiki_for_pages({("en", "wikipedia"): {"M": [], "Psalm 51": [], "#lead:Psalm 51": "ps"}})
+    assert music.dossier_stage(drow({"enwiki": "M"}), DC, pages, wd) == ("drop", {"reason": "empty dossier"})
 
 
 def test_the_configured_text_is_read_when_wikidata_names_none():
@@ -412,7 +429,7 @@ def test_the_configured_text_is_read_when_wikidata_names_none():
     pages = {("en", "wikipedia"): {"M": [], "Stabat Mater": [], "#lead:Stabat Mater": "Mary at the cross"}}
     cfg = {**DC, "music": {"texts": [{"work": "Q1", "text": "T2", "name": "test"}]}}
     d = music.dossier(drow({"enwiki": "M"}), cfg, wiki_for_pages(pages), wd)
-    assert [n["text"] for n in d["notes"]] == ["Mary at the cross"]
+    assert [(n["heading"], n["text"]) for n in d["notes"]] == [("Text set: Stabat Mater", "Mary at the cross")]
     assert music.dossier(drow({"enwiki": "M"}), DC, wiki_for_pages(pages), wd)["notes"] == []
 
 
