@@ -197,3 +197,8 @@ def test_press_labels_name_the_evidence_and_sources():
     assert f"[https://b.example/y {shown}]" in out
     assert "[https://a.example/x " in out and "[https://a.example/x Avvenire" not in out  # unlabelled: as before
     assert "[[x]]" not in out
+
+
+def test_a_critique_proposal_says_so_in_the_page_language():
+    assert i18n("it")["proposal_stance_critique"] in render("it", stance="critique")
+    assert "sv-proposal-critique" not in render("en") and "sv-proposal-critique" not in render("en", stance="x")

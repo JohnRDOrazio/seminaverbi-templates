@@ -73,6 +73,20 @@ def test_a_cleared_work_is_published_though_its_score_holds_it():
     assert any(e["title"].endswith("Faustus") for e in en.edits)
 
 
+def test_critique_needs_the_flag_on_a_clearance_and_loses_to_never_propose():
+    cfg = {"sacred_cleared": [{"qid": "Q1", "name": "a", "note": "b", "critique": True},
+                              {"qid": "Q2", "name": "c", "note": "d"},
+                              {"qid": "Q9", "name": "e", "note": "f", "critique": True}],
+           "never_propose": [LISTED]}
+    assert [guard.critique(q, cfg) for q in ("Q1", "Q2", "Q9", "Q3")] == [True, False, False, False]
+
+
+def test_config_marks_the_works_cleared_to_critique():
+    cfg = json.loads((ROOT / "config" / "pipeline.json").read_text(encoding="utf-8"))
+    marked = {e["qid"] for e in cfg["sacred_cleared"] if guard.critique(e["qid"], cfg)}
+    assert marked == {"Q164543", "Q1971", "Q969635", "Q605342"}  # Russell, Imagine, Hallelujah, Sympathy
+
+
 def test_the_never_propose_list_wins_over_a_clearance():
     cfg = {"sacred_cleared": [{"qid": "Q9", "name": "x", "note": "y"}], "never_propose": [LISTED]}
     assert not guard.cleared("Q9", cfg) and guard.cleared("Q5", CLEARED)

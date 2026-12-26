@@ -130,6 +130,9 @@ function p.main(frame)
 		local name = CONNECTIONS[args.connection] and Util.msg('proposal_connection_' .. args.connection, lang) or plain(args.connection)
 		out[#out + 1] = '<div class="sv-proposal-row">' .. withPercent(name, args.connection_p) .. '</div>'
 	end
+	if args.stance == 'critique' then
+		out[#out + 1] = '<div class="sv-proposal-row sv-proposal-critique">' .. Util.msg('proposal_stance_critique', lang) .. '</div>'
+	end
 	if args.field then
 		out[#out + 1] = row(Util.msg('proposal_field', lang),
 			withPercent(nodeLabel(categories.fields, args.field, lang), args.field_p))
