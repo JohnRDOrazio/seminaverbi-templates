@@ -360,7 +360,11 @@ def test_approved_report(q):
 
 def test_a_critique_proposal_carries_its_stance_to_the_page_and_the_writer(q):
     r = add(q)
-    assert "|stance=critique" not in proposal_call(r, r.data[5]) and "stance:" not in approved_report(q)
+    assert "|stance=critique" not in proposal_call(r, r.data[5])
+    q.set_status("Q1", "approved")
+    report = approved_report(q)
+    assert "(Q1)" in report and "stance:" not in report
+    q.set_status("Q1", "declined")
     q.set_outcome("Q1", 5, "pass", {**result(), "stance": "critique"})
     r = q.row("Q1")
     assert "|stance=critique" in proposal_call(r, r.data[5]).splitlines()
@@ -368,7 +372,9 @@ def test_a_critique_proposal_carries_its_stance_to_the_page_and_the_writer(q):
     open_page(q, en, "Q2", "Two")
     q.set_outcome("Q2", 5, "pass", {**q.row("Q2").data[5], "stance": "critique"})
     q.set_status("Q2", "approved")
-    assert "  stance: critique (the author cleared it to be critiqued" in approved_report(q)
+    report = approved_report(q)
+    assert "(Q2)" in report and "(Q1)" not in report
+    assert "  stance: critique (the author cleared it to be critiqued" in report
 
 
 def test_page_declined_between_read_and_write_is_not_overwritten(q):
