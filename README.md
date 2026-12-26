@@ -155,8 +155,9 @@ python -m pipeline publish | votes | approved
 - An entry with `"critique": true` is a work cleared so that its article critiques it (*Imagine*, *Hallelujah*,
   *Sympathy for the Devil*, Russell's *Why I Am Not a Christian*): stage 5 stores `stance: critique` and an
   outline that opens with "What the work says" and "The Gospel's answer"; the proposal shows "To critique", and
-  `approved` tells the writer never to praise it (see `article-standard.md`). A ruling made after stage 5 needs
-  `redo 5 --qid Q…`.
+  `approved` tells the writer never to praise it (see `article-standard.md`). Such a work need not explore a
+  Gospel theme: with none at 0.50 it still passes, and its three best themes go to the author (status `author`,
+  whatever their score). A ruling made after stage 5 needs `redo 5 --qid Q…`.
 - A listed, held or not-yet-screened row is never written by `publish`, never approved by `votes` (its votes are
   still counted), and is left out of `approved`. Run `screen` once after upgrading, before `publish` or `votes`.
   A published row whose redo scores at or above 0.50 is held, never dropped.

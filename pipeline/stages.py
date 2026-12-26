@@ -115,6 +115,7 @@ def quick(row, judge, wikipedia_for) -> tuple[str, dict]:
 
 THEME_KEEP = 0.50  # a theme is proposed at this probability or above
 MAX_THEMES = 8  # the most themes one proposal lists, best first
+CRITIQUE_THEMES = 3  # a work to critique with no kept theme: this many of its best themes go to the author
 DIRECT_PASS = 0.80  # a direct Christian or biblical influence this probable is proposed even with no kept theme
 SACRED_DROP = 0.50  # a work this likely to mock, desecrate or degrade the sacred, or to be known for scandal, is dropped
 SACRED_HOLD = 0.25  # from here up to SACRED_DROP it is held: never published, listed for the author
@@ -213,7 +214,9 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
     from SACRED_HOLD it passes `held`, which publish never writes. Calibration rows pass with the score kept.
 
     A work the author cleared to critique (guard.critique) gets {"stance": "critique"} and an outline that
-    opens with what the work says and the Gospel's answer to it; a ruling made later needs `redo 5 --qid`."""
+    opens with what the work says and the Gospel's answer to it; a ruling made later needs `redo 5 --qid`.
+    Such a work need not explore a Gospel theme: with none kept, its CRITIQUE_THEMES best go to the author
+    (status author, whatever their probability), and it passes."""
     dossier = row.data.get(4, {"notes": [], "languages": {}})
     parts = _parts(dossier["notes"])
     text = _dossier_text(parts[0])
@@ -229,6 +232,11 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
     kept = sorted(((k, v, i) for k, (v, i) in best.items()
                    if v["status"] in ("applied", "author") and v["p"] >= THEME_KEEP and k in names),
                   key=lambda kvi: -kvi[1]["p"])[:MAX_THEMES]
+    cfg = load_config()
+    stance = "critique" if guard.critique(row.qid, cfg) else None
+    if stance and not kept:  # a work to critique need not explore a theme: its best ones go to the author
+        kept = sorted(((k, {**v, "status": "author"}, i) for k, (v, i) in best.items() if k in names),
+                      key=lambda kvi: -kvi[1]["p"])[:CRITIQUE_THEMES]
     themes = []
     for key, v, i in kept:
         evidence = {"url": None, "excerpt": ""}
@@ -239,8 +247,6 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
             if n.get("label"):  # a press note: its outlet, date and title, shown beside the URL
                 evidence["label"] = n["label"]
         themes.append({"key": key, "p": v["p"], "status": v["status"], "evidence": evidence})
-    cfg = load_config()
-    stance = "critique" if guard.critique(row.qid, cfg) else None
     opening = ["What the work says", "The Gospel's answer"] if stance else ["Story and the Gospel"]
     outline = (["Lead", *opening] + [f"Theme: {names[t['key']]}" for t in themes]
                + ["Discernment", "See also", "References"])
