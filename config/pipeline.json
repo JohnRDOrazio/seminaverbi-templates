@@ -194,6 +194,11 @@
       {"qid": "Q189534", "name": "Arvo Pärt"},
       {"qid": "Q730556", "name": "Marco Frisina"}
     ],
+    "texts": [
+      {"work": "Q643347", "text": "Q210080", "name": "Pergolesi, Stabat Mater: the Stabat Mater sequence"},
+      {"work": "Q207875", "text": "Q51616", "name": "Mozart, Requiem: the Requiem Mass"},
+      {"work": "Q379111", "text": "Q623306", "name": "Bach, St Matthew Passion: the Passion of Jesus"}
+    ],
     "benchmark": [
       {"qid": "Q1576091", "name": "Allegri, Miserere", "kind": "strong"},
       {"qid": "Q207732", "name": "Handel, Messiah", "kind": "strong"},
