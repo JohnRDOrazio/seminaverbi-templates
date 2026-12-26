@@ -167,7 +167,7 @@ def _stage_functions(domain, queue, cfg) -> dict:
 
     def dossier(row):
         outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
-        notes = _press(row) + _research(row)  # press first, then research, then the domain's own notes
+        notes = _research(row) + _press(row)  # research first (it fits whole in the first part), then the press
         if not notes:
             return outcome, data
         if outcome == "drop" and data.get("reason") == "empty dossier":  # press-only work: the press is its dossier

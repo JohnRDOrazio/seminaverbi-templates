@@ -220,15 +220,17 @@ Wikipedia is often not enough to judge a song or an album, so a work can have a 
 `data/research/<QID>.json` (beside the db, outside git). It holds a summary of what the lyrics say, in the
 researcher's own words, with at most 4 quoted lines of at most 25 words each and the link to the full text, and
 Christian commentaries (source, title, link, language, summary, an optional quote of at most 25 words, and the
-stance: `positive`, `critical` or `mixed`), at most 8 of them; each summary is at most 1,500 characters, so the
-research block always fits in the first part of the dossier, which the judge reads whole. A `critical`
+stance: `positive`, `critical` or `mixed`), at most 8 of them; each summary is at most 1,500 characters, and the
+rendered research block at most 16,000, so it always fits whole in the first part of the dossier, which the
+connection, sacred and field questions read. A `critical`
 commentary is read by the judge but never cited as a theme's evidence. A file over the limits, or naming another QID, is refused and never cut;
-full lyrics are never stored. Stage 4 adds the notes after the press notes and before the Wikipedia notes; like
+full lyrics are never stored. Stage 4 puts the notes first, before the press notes and the Wikipedia notes; like
 the press, they turn an empty dossier into one. A broken file is reported and the row goes on without it.
 
 `research todo` lists the live rows of `--domain` with a dossier and no file whose own notes are under 2,000
 characters, or whose stage 5 is near the line (best theme 0.35–0.50 with no direct pass, or a direct
-connection at 0.60–0.80 with no kept theme); `--calibration` lists every benchmark row instead. `research check`
+connection at 0.60–0.80 with no kept theme); `--calibration` lists the benchmark rows instead, with the same
+other filters (a dossier, no author skip or decline, no research file yet). `research check`
 validates every file. After researching a work, `redo 4 --qid Q…` and run the stages again.
 
 ### Catholic press

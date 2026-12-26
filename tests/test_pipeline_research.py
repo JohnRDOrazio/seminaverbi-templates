@@ -146,11 +146,11 @@ def stage4(tmp_path, monkeypatch, outcome="pass", data=None, press=False, file=N
     return cli._stage_functions(Dom, queue, {})[4](row)
 
 
-def test_research_notes_come_after_press_and_before_the_domain_notes(tmp_path, monkeypatch):
+def test_research_notes_come_before_the_press_and_the_domain_notes(tmp_path, monkeypatch):
     outcome, data = stage4(tmp_path, monkeypatch, press=True, file=json.dumps(valid()))
     assert outcome == "pass"
-    assert [n["url"] for n in data["notes"]] == ["http://press/1", "https://example.org/lyrics",
-                                                 "https://example.org/a", "https://en.wikipedia.org/wiki/F"]
+    assert [n["url"] for n in data["notes"]] == ["https://example.org/lyrics", "https://example.org/a",
+                                                 "http://press/1", "https://en.wikipedia.org/wiki/F"]
 
 
 def test_research_notes_save_an_empty_dossier(tmp_path, monkeypatch):
@@ -343,10 +343,42 @@ def test_omitted_sections_and_an_empty_commentary_list_stay_valid():
     assert problems(data, "Q1") == []
 
 
-def test_the_research_block_fits_in_the_first_part_of_the_dossier():
+def test_an_empty_lyrics_object_is_refused():
+    found = problems(valid(lyrics={}), "Q1")
+    assert {"lyrics: no summary", "lyrics: no url", "lyrics: no lang"} <= set(found)
+
+
+def largest(**over):
+    """Accepted research as large as the limits allow."""
+    words = " ".join(["word"] * research.MAX_WORDS)
+    c = {"source": "S" * 60, "title": "T" * 60, "url": "https://example.org/c", "lang": "en",
+         "summary": "x" * research.MAX_SUMMARY, "quote": words, "stance": "mixed"}
+    data = valid(lyrics={"summary": "y" * research.MAX_SUMMARY, "url": "https://example.org/l", "lang": "it",
+                         "lines": [words] * research.MAX_LINES},
+                 commentaries=[dict(c) for _ in range(research.MAX_COMMENTARIES)])
+    data.update(over)
+    return data
+
+
+def test_accepted_research_lands_whole_in_the_first_part_before_long_press():
     from pipeline import stages
-    most = research.MAX_SUMMARY * (1 + research.MAX_COMMENTARIES) + 2000
-    assert most < stages.MAX_DOSSIER_CHARS
+    data = largest()
+    assert problems(data, "Q1") == []
+    mine = research.notes(data)
+    press = [{"lang": "en", "url": f"http://press/{i}", "heading": "Press", "label": "Press", "text": "p" * 15_000}
+             for i in range(3)]
+    first = stages._parts(mine + press)[0]
+    assert first[:len(mine)] == mine
+
+
+def test_research_whose_rendered_block_would_not_fit_is_refused():
+    data = valid()
+    data["lyrics"]["lines"] = ["x" * 20_001]  # one word, so within the word limit
+    assert any("research block over" in p for p in problems(data, "Q1"))
+    long_source = largest()
+    for c in long_source["commentaries"]:
+        c["source"] = "S" * 2_000
+    assert any("research block over" in p for p in problems(long_source, "Q1"))
 
 
 def test_todo_keeps_a_curated_work_and_leaves_an_author_skip(tmp_path):

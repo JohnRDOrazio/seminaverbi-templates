@@ -39,7 +39,7 @@ works where the research can change the outcome.
   date), `title`, `url`, `lang`, `summary`, `quote` (optional), `stance` (`positive`, `critical`, `mixed`)).
   Loading checks the copyright limits (at most 4 lines, at most 25 words per line or quote) and refuses a
   file that exceeds them.
-- **Stage 4:** in the same wrapper that adds the press notes, research notes are added after the press
+- **Stage 4:** in the same wrapper that adds the press notes, research notes are added before the press
   notes and before the Wikipedia notes. They are headed "Lyrics (summary)" and "Commentary: <source>", with
   `label` (shown next to the evidence link, like a press note's). Like press notes, they turn an empty
   dossier into one.

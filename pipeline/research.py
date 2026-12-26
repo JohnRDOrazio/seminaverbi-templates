@@ -9,14 +9,16 @@ One file per work, `<directory of the db>/research/<QID>.json` (`data/research/`
 
 The summary is the researcher's own words, never the lyrics: at most MAX_LINES lines are quoted, of at most
 MAX_WORDS words each, and a commentary's quote is as short. A file over either limit is refused, not cut.
-Stage 4 adds the notes to the dossier after the press notes (see pipeline.__main__)."""
+Stage 4 puts the notes first in the dossier, before the press notes (see pipeline.__main__), and a file whose
+rendered notes pass MAX_BLOCK characters is refused, so the research always lands whole in the first part."""
 
 import json
 from pathlib import Path
 
 MAX_LINES = 4
 MAX_WORDS = 25
-MAX_SUMMARY = 1500  # characters per summary, so that the research block fits in the dossier's first part
+MAX_SUMMARY = 1500  # characters per summary
+MAX_BLOCK = 16_000  # characters of the rendered research notes: they fit whole in the dossier's first part
 MAX_COMMENTARIES = 8
 STANCES = ("positive", "critical", "mixed")
 LYRICS = "Lyrics (summary)"
@@ -56,7 +58,7 @@ def problems(data: dict, qid: str) -> list[str]:
         out.append("neither lyrics nor commentaries")
     if len(commentaries) > MAX_COMMENTARIES:
         out.append(f"{len(commentaries)} commentaries, at most {MAX_COMMENTARIES}")
-    if lyrics:
+    if lyrics is not None:
         for key in ("summary", "url", "lang"):
             if _blank(lyrics.get(key)):
                 out.append(f"lyrics: no {key}")
@@ -86,6 +88,11 @@ def problems(data: dict, qid: str) -> list[str]:
             out.append(f"commentary {i}: quote must be text")
         elif quote and _words(quote) > MAX_WORDS:
             out.append(f"commentary {i}: quote over {MAX_WORDS} words")
+    if not out:
+        from pipeline.stages import _note_text
+        size = len("\n\n".join(_note_text(n) for n in notes(data)))
+        if size > MAX_BLOCK:
+            out.append(f"research block over {MAX_BLOCK} characters ({size})")
     return out
 
 
