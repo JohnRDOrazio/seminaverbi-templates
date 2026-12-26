@@ -6,8 +6,9 @@ lack them (WikibaseImport's own script skips items that already have any stateme
 Install outside the docroot, next to the MediaWiki install, and run on the wiki that holds the Wikibase
 repository: `<repo-wiki>` below is the one `config/wikis.json` names, `data`.
 `<vhost-user>`/`<group>` are the web server's system user and group, `<tools-dir>` the install
-directory and `<mw-root>` the MediaWiki root (the script falls back to `../seminaverbi_1_44/w` from
-its own directory when `MW_INSTALL_PATH` is unset):
+directory and `<mw-root>` the MediaWiki root (when `MW_INSTALL_PATH` is unset the script picks the
+newest `../seminaverbi_<major>_<minor>/w` next to its own directory, so it follows MediaWiki upgrades
+without an edit; set `MW_INSTALL_PATH` to override):
 
 ```
 sudo install -d -o <vhost-user> -g <group> <tools-dir>

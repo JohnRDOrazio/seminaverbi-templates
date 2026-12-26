@@ -35,7 +35,37 @@ use Wikibase\DataModel\Statement\Statement;
 use Wikibase\Lib\Store\LookupConstants;
 use Wikibase\Repo\WikibaseRepo;
 
-$IP = getenv( 'MW_INSTALL_PATH' ) ?: dirname( __DIR__ ) . '/seminaverbi_1_44/w';
+/**
+ * The MediaWiki root to load: MW_INSTALL_PATH when set, otherwise the newest
+ * seminaverbi_<major>_<minor>/w next to this script's directory, so a MediaWiki upgrade (the new
+ * install living beside the old one) needs no edit here.
+ */
+if ( !function_exists( 'svFindMediaWikiRoot' ) ) {
+	function svFindMediaWikiRoot(): string {
+		$env = getenv( 'MW_INSTALL_PATH' );
+		if ( $env ) {
+			return $env;
+		}
+		$best = null;
+		$bestVersion = '0';
+		foreach ( glob( dirname( __DIR__ ) . '/seminaverbi_*_*/w/maintenance/Maintenance.php' ) ?: [] as $file ) {
+			if ( !preg_match( '#/seminaverbi_(\d+)_(\d+)/w/maintenance/#', $file, $m ) ) {
+				continue;
+			}
+			if ( version_compare( "$m[1].$m[2]", $bestVersion, '>' ) ) {
+				$best = dirname( $file, 2 );
+				$bestVersion = "$m[1].$m[2]";
+			}
+		}
+		if ( $best === null ) {
+			fwrite( STDERR, "No MediaWiki install found next to " . __DIR__ . " (expected seminaverbi_<major>_<minor>/w); set MW_INSTALL_PATH.\n" );
+			exit( 1 );
+		}
+		return $best;
+	}
+}
+
+$IP = svFindMediaWikiRoot();
 require_once "$IP/maintenance/Maintenance.php";
 
 class EnrichItems extends Maintenance {
