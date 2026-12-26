@@ -99,3 +99,62 @@ def notes(data: dict) -> list[dict]:
                     "label": f"{c['source']}: {c['title']}", "about": "research", "stance": c["stance"],
                     "text": text})
     return out
+
+
+# ---- which works to research ----
+
+THIN_CHARS = 2000  # a dossier whose own notes are shorter than this is worth researching
+NEAR_THEME = (0.35, 0.50)  # best theme in this range, no direct pass: near the line
+NEAR_DIRECT = (0.60, 0.80)  # direct connection in this range, no kept theme: near the line
+
+
+def _own_chars(notes: list[dict]) -> int:
+    """Characters of the notes about the work itself: not the Wikidata facts, a set text, the press or research."""
+    return sum(len(n.get("text", "")) for n in notes
+               if n.get("heading") != "Wikidata" and n.get("about") not in ("text", "research") and not n.get("label"))
+
+
+def _why(row) -> str | None:
+    chars = _own_chars((row.data.get(4) or {}).get("notes", []))
+    if chars < THIN_CHARS:
+        return f"thin dossier ({chars} chars)"
+    result = row.data.get(5)
+    if not result or result.get("themes") and any(t["p"] >= NEAR_THEME[1] for t in result["themes"]):
+        return None
+    connection = result.get("connection") or {}
+    direct = connection.get("probabilities", {}).get("direct", 0) if connection.get("choice") == "direct" else 0
+    best = max((result.get("theme_scores") or {}).values(), default=0)
+    if NEAR_THEME[0] <= best < NEAR_THEME[1] and direct < NEAR_DIRECT[1]:
+        return f"best theme {best:.2f}"
+    if NEAR_DIRECT[0] <= direct < NEAR_DIRECT[1]:
+        return f"direct {direct:.2f}"
+    return None
+
+
+def todo(queue, domain: str, directory: Path, calibration: bool = False) -> list[tuple]:
+    """(row, reason) for each row of `domain` with a dossier and no research file, worth researching: live rows
+    whose own notes are under THIN_CHARS or whose stage 5 is near the line; with `calibration`, every benchmark
+    row instead (reason "benchmark")."""
+    out = []
+    rows = queue.calibration_rows() if calibration else queue._rows("calibration=0", ())
+    for row in sorted(rows, key=lambda r: r.qid):
+        if row.domain != domain or 4 not in row.data or row.skipped or row.status == "declined":
+            continue
+        if (Path(directory) / f"{row.qid}.json").is_file():
+            continue
+        why = "benchmark" if calibration else _why(row)
+        if why:
+            out.append((row, why))
+    return out
+
+
+def check(directory: Path) -> tuple[int, list[str]]:
+    """(valid files, problems) over every research file."""
+    good, bad = 0, []
+    for path in sorted(Path(directory).glob("*.json")) if Path(directory).is_dir() else []:
+        try:
+            load(directory, path.stem)
+            good += 1
+        except ResearchError as exc:
+            bad.append(str(exc))
+    return good, bad

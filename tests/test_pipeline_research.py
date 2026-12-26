@@ -176,3 +176,94 @@ def test_languages_are_counted_over_the_merged_notes(tmp_path, monkeypatch):
 
 def test_no_research_file_leaves_the_domain_output_untouched(tmp_path, monkeypatch):
     assert stage4(tmp_path, monkeypatch) == ("pass", WIKI)
+
+
+# ---- research todo / check ----
+
+from pipeline.research import todo  # noqa: E402
+
+
+def own(chars):
+    return {"lang": "en", "url": "u", "heading": "Lead", "text": "x" * chars}
+
+
+def row_with(queue, qid, notes, stage5=None, calibration=False, domain="music"):
+    queue.add(qid, domain, "s", {"en": qid}, {}, calibration=calibration)
+    queue.set_outcome(qid, 4, "pass", {"notes": notes, "languages": {"en": len(notes)}})
+    if stage5 is not None:
+        queue.set_outcome(qid, 5, "pass", stage5)
+
+
+def s5(best=0.2, direct=0.1, kept=()):
+    return {"theme_scores": {"faith": best}, "themes": [{"key": k, "p": 0.9} for k in kept],
+            "connection": {"choice": "direct", "probabilities": {"direct": direct}}}
+
+
+def reasons(queue, tmp_path, **kw):
+    return [(r.qid, why) for r, why in todo(queue, "music", tmp_path, **kw)]
+
+
+def test_todo_lists_a_thin_dossier(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(1500), {"lang": "en", "url": "w", "heading": "Wikidata", "text": "x" * 900},
+                       {**own(900), "about": "text"}, {**own(900), "label": "press"}])
+    assert reasons(q, tmp_path) == [("Q1", "thin dossier (1500 chars)")]
+
+
+def test_todo_lists_a_best_theme_near_the_line_without_direct_pass(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(5000)], s5(best=0.42))
+    row_with(q, "Q2", [own(5000)], s5(best=0.42, direct=0.85))
+    assert reasons(q, tmp_path) == [("Q1", "best theme 0.42")]
+
+
+def test_todo_lists_a_direct_connection_near_the_line(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(5000)], s5(best=0.2, direct=0.68))
+    assert reasons(q, tmp_path) == [("Q1", "direct 0.68")]
+
+
+def test_todo_skips_a_researched_work_and_clear_cases(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(100)])
+    write(tmp_path, valid("Q1"))
+    row_with(q, "Q2", [own(5000)], s5(best=0.9, kept=("faith",)))
+    row_with(q, "Q3", [own(5000)], s5(best=0.1, direct=0.1))
+    row_with(q, "Q4", [own(100)], domain="film")
+    row_with(q, "Q5", [own(100)], calibration=True)
+    assert reasons(q, tmp_path) == []
+
+
+def test_todo_without_stage_5_uses_the_dossier_length_only(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(5000)])
+    row_with(q, "Q2", [own(10)])
+    assert reasons(q, tmp_path) == [("Q2", "thin dossier (10 chars)")]
+
+
+def test_todo_calibration_lists_every_benchmark_row_without_a_file(tmp_path):
+    q = Queue(":memory:")
+    row_with(q, "Q1", [own(5000)], s5(best=0.9, kept=("faith",)), calibration=True)
+    row_with(q, "Q2", [own(5000)], calibration=True)
+    write(tmp_path, valid("Q2"))
+    row_with(q, "Q3", [own(10)])
+    assert reasons(q, tmp_path, calibration=True) == [("Q1", "benchmark")]
+
+
+def test_check_returns_1_and_names_a_bad_file(tmp_path, capsys):
+    db = tmp_path / "pipeline.sqlite"
+    (tmp_path / "research").mkdir()
+    write(tmp_path / "research", valid("Q1"))
+    assert cli.main(["--db", str(db), "research", "check"]) == 0
+    assert "research check: 1 files valid" in capsys.readouterr().out
+    (tmp_path / "research" / "Q2.json").write_text("{", encoding="utf-8")
+    assert cli.main(["--db", str(db), "research", "check"]) == 1
+    assert "Q2.json" in capsys.readouterr().out
+
+
+def test_the_todo_command_prints_one_line_per_work_and_a_count(tmp_path, capsys):
+    db = tmp_path / "pipeline.sqlite"
+    row_with(Queue(db), "Q1", [own(10)])
+    assert cli.main(["--db", str(db), "--domain", "music", "research", "todo"]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out == ["Q1  Q1  thin dossier (10 chars)", "research todo: 1 works"]
