@@ -85,7 +85,7 @@ def _row_block(row, repo, props, keys, ancestors, quick_drop, cfg=None) -> str:
     if item:
         item_field = {keys.get(q, q) for q in repo.item_values(item, props["sv_field"])}
         item_themes = {keys.get(q, q) for q in repo.item_values(item, props["sv_theme"])}
-    lines.append(f"| verdict | {_verdict(row, result, quick_drop, cfg)} | |")
+    lines.append(f"| verdict | {_cell(_verdict(row, result, quick_drop, cfg))} | |")
     conn = result["connection"]
     p = conn.get("probabilities", {}).get(conn["choice"])
     lines.append(f"| connection | {conn['choice']}" + (f" ({p:.2f})" if p is not None else "") + " | |")

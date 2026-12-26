@@ -374,3 +374,9 @@ def test_benchmark_rows_are_held_when_the_first_candidate_query_fails(q, tmp_pat
     with pytest.raises(RuntimeError, match="timeout"):
         music.candidates(q, FailingFirst(), None, cfg)
     assert q.row("Q1").calibration and "Q1" not in [r.qid for r in q.open_rows("music")]
+
+
+def test_a_benchmark_qid_that_is_a_band_is_skipped(q, capsys):
+    sparql = FakeSparql({"VALUES ?item { wd:Q2 }": [item("Q2", "Band", 50, "Q215380")]})
+    assert music.add_calibration(q, sparql, [], benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}]) == 0
+    assert q.row("Q2") is None and "benchmark Q2 skipped" in capsys.readouterr().out

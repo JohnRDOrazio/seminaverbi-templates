@@ -317,6 +317,9 @@ def add_calibration(queue, sparql, qids: list[str], benchmark: list[dict] | None
         if qid not in found:
             print(f"music calibration: {qid} skipped (a person or group)")
     for row in (r for r in benchmark_code.listed(sparql, "music", list(kinds)) if r["item"] in kinds):
+        if _skippable(row):  # a band is no work here either; a work that is also of a group class stays
+            print(f"music calibration: benchmark {row['item']} skipped (a person or group)")
+            continue
         labels, sitelinks, data = common.row_data(row)
         data = {**data, "benchmark": True, "benchmark_kind": kinds[row["item"]]}
         added += queue.add(row["item"], "music", "calibration", labels, sitelinks, True, data)
