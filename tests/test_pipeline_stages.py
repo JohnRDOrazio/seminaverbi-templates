@@ -434,3 +434,33 @@ def test_a_cleared_work_without_the_flag_has_no_stance(q, monkeypatch):
     r = make_row(q, notes=[note()], languages={"en": 1})
     _, result = adjudicate(r, FakeJudge("direct", A_THEME, sacred=0.1), DATA)
     assert "stance" not in result and result["outline"][1] == "Story and the Gospel"
+
+
+def test_a_work_to_critique_with_no_kept_theme_passes_with_its_best_themes_for_the_author(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [
+        {"qid": "Q1", "name": "Sympathy", "note": "to critique", "critique": True}]})
+    low = {T1: {"p": 0.28, "status": "no"}, T2: {"p": 0.24, "status": "no"}, T3: {"p": 0.31, "status": "no"}}
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("seeds", low, sacred=0.1), DATA)
+    assert outcome == "pass" and result["stance"] == "critique"
+    assert [(t["key"], t["status"]) for t in result["themes"]] == [(T3, "author"), (T1, "author"), (T2, "author")]
+    assert [o for o in result["outline"] if o.startswith("Theme: ")] == [f"Theme: {EN[k]}" for k in (T3, T1, T2)]
+
+
+def test_a_work_to_critique_with_kept_themes_keeps_only_those(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [
+        {"qid": "Q1", "name": "Imagine", "note": "to critique", "critique": True}]})
+    themes = {T1: {"p": 0.9, "status": "applied"}, T2: {"p": 0.2, "status": "no"}}
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("seeds", themes, sacred=0.1), DATA)
+    assert outcome == "pass" and [t["key"] for t in result["themes"]] == [T1]
+
+
+def test_a_cleared_work_not_to_critique_with_no_theme_is_still_dropped(q, monkeypatch):
+    from pipeline import stages
+    monkeypatch.setattr(stages, "load_config", lambda: {"sacred_cleared": [{"qid": "Q1", "name": "x", "note": "y"}]})
+    r = make_row(q, notes=[note()], languages={"en": 1})
+    outcome, result = adjudicate(r, FakeJudge("seeds", {T1: {"p": 0.3, "status": "no"}}, sacred=0.1), DATA)
+    assert outcome == "drop" and result["themes"] == []

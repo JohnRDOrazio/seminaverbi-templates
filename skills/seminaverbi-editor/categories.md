@@ -18,7 +18,7 @@ Root: Seeds of the Word
     - Drama (`drama`): Plays and other dramatic works as written texts. Their staging belongs under Theatre.
     - Essays (`essays`): Non-fiction prose of literary value: essays, letters, memoirs, autobiographies, spiritual writings published as literature.
     - Children's literature (`childrens-literature`): Literature written for children and young readers, in any form.
-  - Performing arts (`performing-arts`): Arts performed live before an audience: music, theatre, dance and their combined forms.
+  - Performing arts (`performing-arts`): Arts of performance, live or recorded: music (songs, albums, recordings), theatre, dance and their combined forms.
     - Music (`music`): Musical works, songs, albums and performers. Studies about music belong under Musicology.
       - Classical music (`classical-music`): Art music of the Western tradition and its concert repertoire: symphonies, chamber music, concertos, art songs.
       - Sacred music (`sacred-music`): Music for worship or on religious texts: chant, masses, oratorios, hymns, gospel and contemporary Christian music.
@@ -63,7 +63,7 @@ Root: Seeds of the Word
   - Design (`design`): The design of objects and visual communication.
     - Graphic design (`graphic-design`): Visual communication by typography, images and layout.
     - Industrial design (`industrial-design`): The design of mass-produced objects.
-  - Audiovisual and interactive media (`audiovisual-media`): Works made to be watched, heard or played on a screen or broadcast: film, television, radio, animation, video games.
+  - Audiovisual and interactive media (`audiovisual-media`): Works made to be watched, heard or played on a screen or broadcast: film, television, radio, animation, video games. Recorded music (songs, albums, soundtracks, video game music) belongs under Music.
     - Film (`film`): Motion pictures released as films, and filmmakers. Genres are not categories; they go in the infobox.
       - Feature films (`feature-films`): Fiction films of full length.
       - Short films (`short-films`): Films of short length.

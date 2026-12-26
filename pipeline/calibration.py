@@ -65,6 +65,8 @@ def _verdict(row, result: dict, quick_drop: float, cfg: dict | None = None) -> s
     sacred = None if guard.cleared(row.qid, cfg or {}) else result.get("sacred")
     if sacred is not None and sacred >= SACRED_DROP:
         return f"would be dropped: desecrating {sacred:.2f}"
+    if result.get("stance") == "critique" and not _kept(result):
+        return "would be proposed (to critique: its best themes for the author)"
     if not _kept(result) and not direct(result.get("connection", {})):
         return f"would be dropped: no theme at {THEME_KEEP:.2f}"
     if sacred is not None and sacred >= SACRED_HOLD:
