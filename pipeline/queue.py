@@ -147,12 +147,18 @@ class Queue:
                         (qid, stage, outcome, json.dumps(data or {}), time.time()))
         self.db.commit()
 
-    def redo(self, stage: int, qid: str | None = None):
-        if qid is None:
-            self.db.execute("DELETE FROM outcomes WHERE stage>=?", (stage,))
+    def redo(self, stage: int, qid: str | None = None, domain: str | None = None) -> int:
+        """Clear the outcomes from `stage` on: of the row `qid`, or of every row of `domain`; never of every
+        domain at once. The number of outcomes cleared."""
+        if qid is not None:
+            cur = self.db.execute("DELETE FROM outcomes WHERE stage>=? AND qid=?", (stage, qid))
+        elif domain is not None:
+            cur = self.db.execute("DELETE FROM outcomes WHERE stage>=? AND qid IN "
+                                  "(SELECT qid FROM candidates WHERE domain=?)", (stage, domain))
         else:
-            self.db.execute("DELETE FROM outcomes WHERE stage>=? AND qid=?", (stage, qid))
+            raise ValueError("redo needs a qid or a domain")
         self.db.commit()
+        return cur.rowcount
 
     def jev_get(self, qid, qhash) -> dict | None:
         r = self.db.execute("SELECT answer_json FROM jev WHERE qid=? AND qhash=?",

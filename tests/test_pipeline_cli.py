@@ -384,6 +384,19 @@ def test_redo_with_db_before_the_command_clears_that_database(base, tmp_path):
     assert 1 not in Queue(other).row("Q1").outcomes
 
 
+def test_redo_without_a_qid_clears_only_the_domain_given(tmp_path, capsys):
+    path = tmp_path / "p.sqlite"
+    q = Queue(path)
+    q.add("Q1", "music", "s", {}, {}); q.add("Q2", "art", "s", {}, {}); q.add("Q3", "film", "s", {}, {})
+    for qid in ("Q1", "Q2", "Q3"):
+        q.set_outcome(qid, 4, "pass", {})
+    assert cli.main(["redo", "4", "--domain", "music", "--db", str(path)]) == 0
+    assert "the music rows (1 outcomes)" in capsys.readouterr().out
+    assert [4 in Queue(path).row(x).outcomes for x in ("Q1", "Q2", "Q3")] == [False, True, True]
+    assert cli.main(["redo", "4", "--db", str(path)]) == 0  # film, the default domain
+    assert [4 in Queue(path).row(x).outcomes for x in ("Q2", "Q3")] == [True, False]
+
+
 def test_readme_documents_the_timer_checkout_path_and_its_override():
     """CodeRabbit 4640187439: the unit hard-codes the checkout; the README must say so and how to override it."""
     import re

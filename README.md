@@ -130,7 +130,7 @@ Commands (options `--db PATH`, default `data/pipeline.sqlite`, and `--domain`, d
 python -m pipeline candidates|covered|triage|quick|dossier|adjudicate   # one stage
 python -m pipeline run [--publish]    # stages 0-5, at most max_new_per_run entering stage 3; publish only with the flag
 python -m pipeline calibrate          # add the articles SeminaVerbi already has, run stages 1-5 on them, print the report
-python -m pipeline redo STAGE [--qid Q]   # clear that stage and later ones (STAGE 0 is refused)
+python -m pipeline redo STAGE [--qid Q]   # clear that stage and later ones, of one row or of --domain's rows only (film by default; STAGE 0 is refused)
 python -m pipeline skip QID --reason TEXT # drop a row that breaks a stage, at its next stage without an outcome
 python -m pipeline release-benchmark QID [QID ...]   # music, art, architecture: turn held-back benchmark works into candidates
 python -m pipeline screen             # ask the sacred question of rows judged before the gate; list the held ones

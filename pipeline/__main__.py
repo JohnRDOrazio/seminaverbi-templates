@@ -279,8 +279,10 @@ def cmd_approved(args, queue, cfg):
 
 
 def cmd_redo(args, queue, cfg):
-    queue.redo(args.stage, args.qid)
-    print(f"redo: stages {args.stage}+ cleared" + (f" for {args.qid}" if args.qid else ""))
+    """Clear stages `stage`+ of one row (--qid) or of the rows of --domain (film by default): never of the other
+    domains."""
+    n = queue.redo(args.stage, args.qid, domain=args.domain)
+    print(f"redo: stages {args.stage}+ cleared for " + (args.qid or f"the {args.domain} rows") + f" ({n} outcomes)")
 
 
 PRESS_ACTIONS = ("discover", "filter", "link", "route", "enrich", "run", "outlets", "reinstate")
