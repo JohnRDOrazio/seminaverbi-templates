@@ -112,21 +112,21 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
     """Stage 0: add the form, genre, facet and seed-artist candidates to the queue; returns the rows added.
     Parts fold into their composition (never a song into its album); `wikipedia` and `wikidata` are unused. The
     queries keep only works at the floor of their source (the artist floor for the artists), as triage does."""
-    music = cfg["music"]
-    floors = {"artist": music["artist_sitelink_floor"]}
-    patterns: list[tuple[str, str, str]] = []
-    forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
-    patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
-    patterns.append(("genre", "genres",
-                     f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
-    patterns += [("facet", f"facet {d}", p) for d, p in common.facet_patterns(music) if d != "genres"]
-    artists = [a["qid"] for a in music["artists"]]
-    for i in range(0, len(artists), common.CHUNK):
-        chunk = common.values(artists[i:i + common.CHUNK])
-        patterns.append(("artist", f"artists {i // common.CHUNK + 1}",
-                         f"  VALUES ?a {{ {chunk} }}\n  ?item wdt:P175|wdt:P86|wdt:P676 ?a ."))
     added = 0
-    try:
+    try:  # from the first query: a failed one still holds the benchmark works already queued
+        music = cfg["music"]
+        floors = {"artist": music["artist_sitelink_floor"]}
+        patterns: list[tuple[str, str, str]] = []
+        forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
+        patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
+        patterns.append(("genre", "genres",
+                         f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
+        patterns += [("facet", f"facet {d}", p) for d, p in common.facet_patterns(music) if d != "genres"]
+        artists = [a["qid"] for a in music["artists"]]
+        for i in range(0, len(artists), common.CHUNK):
+            chunk = common.values(artists[i:i + common.CHUNK])
+            patterns.append(("artist", f"artists {i // common.CHUNK + 1}",
+                             f"  VALUES ?a {{ {chunk} }}\n  ?item wdt:P175|wdt:P86|wdt:P676 ?a ."))
         if covered is not None:
             common.recheck_pending(queue, "music", covered)
         for source, label, pattern in patterns:
@@ -297,7 +297,8 @@ def add_calibration(queue, sparql, qids: list[str], benchmark: list[dict] | None
     kinds = {qid: kind for qid, kind in kinds.items()
              if not common.other_domain(queue, qid, "music") and not benchmark_code.released(queue, qid)
              and not benchmark_code.settled(queue, "music", qid)}
-    qids = [qid for qid in qids if qid not in kinds and not common.other_domain(queue, qid, "music")]
+    every = {b["qid"] for b in benchmark}  # released and settled ones too: only the benchmark pass may touch them
+    qids = [qid for qid in qids if qid not in every and not common.other_domain(queue, qid, "music")]
     found: set[str] = set()
     added = 0
     for i in range(0, len(qids), common.CHUNK):

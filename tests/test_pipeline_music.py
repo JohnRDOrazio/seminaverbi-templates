@@ -337,3 +337,39 @@ def test_the_configured_benchmark_is_the_approved_list():
     assert kinds["Q575007"] == "control" and kinds["Q1971"] == "critique"  # Antichrist Superstar; Imagine, to critique
     assert "Q575007" in {w["qid"] for w in cfg["never_propose"]}
     assert "Q1971" in {w["qid"] for w in cfg["sacred_cleared"]}
+
+
+def test_a_released_benchmark_work_is_not_made_calibration_again(q):
+    bench = [{"qid": "Q2", "name": "x", "kind": "strong"}]
+    sparql = FakeSparql({"VALUES ?item": [item("Q2", "B", 50, "Q7366")]})
+    music.add_calibration(q, sparql, [], benchmark=bench)
+    for stage in (1, 2):
+        q.set_outcome("Q2", stage, "pass", {})
+    assert q.release_calibration("Q2")
+    assert music.add_calibration(q, sparql, ["Q2"], benchmark=bench) == 0  # also in a calibration category
+    row = q.row("Q2")
+    assert row.calibration is False and row.data[0]["released"]
+
+
+def test_a_settled_benchmark_work_is_left_out_of_the_ordinary_calibration(q):
+    q.add("Q2", "music", "form", {"en": "B"}, {"enwiki": "B"}, data={"count": 30})
+    q.set_status("Q2", "open")
+    music.add_calibration(q, FakeSparql({"VALUES ?item": [item("Q2", "B", 50, "Q7366")]}), ["Q2"],
+                          benchmark=[{"qid": "Q2", "name": "x", "kind": "strong"}])
+    assert q.row("Q2").calibration is False
+
+
+class FailingFirst(FakeSparql):
+    def select(self, query):
+        self.queries.append(query)
+        raise RuntimeError("timeout")
+
+
+def test_benchmark_rows_are_held_when_the_first_candidate_query_fails(q, tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")
+    q.add("Q1", "music", "form", {"en": "A"}, {"enwiki": "A"}, data={"count": 30})
+    cfg = load_config()
+    cfg["music"]["benchmark"] = [{"qid": "Q1", "name": "x", "kind": "strong"}]
+    with pytest.raises(RuntimeError, match="timeout"):
+        music.candidates(q, FailingFirst(), None, cfg)
+    assert q.row("Q1").calibration and "Q1" not in [r.qid for r in q.open_rows("music")]

@@ -101,3 +101,14 @@ def test_the_calibration_verdict_honours_a_clearance():
     result = {**q.row("Q5").data[5], "sacred": 0.9, "held": False}
     assert _verdict(q.row("Q5"), result, 0.25, CLEARED) == "would be proposed"
     assert _verdict(q.row("Q5"), result, 0.25, {}).startswith("would be dropped: desecrating")
+
+
+def test_the_calibration_verdict_applies_the_never_propose_list():
+    from pipeline.calibration import _verdict
+    q = Queue(":memory:")
+    add(q, "Q5", "Faustus", calibration=True)
+    q.set_outcome("Q5", 3, "pass", {"p": 0.9})
+    result = {**q.row("Q5").data[5], "sacred": 0.0, "held": False}
+    listed = {"never_propose": [{"qid": "Q5", "name": "Faustus", "reason": "desecrating"}]}
+    assert _verdict(q.row("Q5"), result, 0.25, listed) == "would be dropped: never propose (desecrating)"
+    assert _verdict(q.row("Q5"), result, 0.25, {}) == "would be proposed"
