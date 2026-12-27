@@ -19,7 +19,7 @@ import sys
 
 from typesafe_sdk import TypeSafeError
 
-from pipeline import calibration, guard, load_config, stages
+from pipeline import calibration, guard, load_config, research, stages
 from pipeline.domains import DOMAINS, hold_benchmarks
 from pipeline.domains.common import domain_config
 from pipeline.publish import approved_report, display_name, publish, sync_votes
@@ -141,17 +141,33 @@ def _stage_functions(domain, queue, cfg) -> dict:
     def wiki_for(lang, project="wikipedia"):
         return _wikipedia(lang, project)
 
-    def dossier(row):
-        outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
+    def _press(row) -> list[dict]:
         store = PressStore.of(queue)
         if not store.mentions(qid=row.qid):
-            return outcome, data
+            return []
         if "outlets" not in lazy:
             try:
                 lazy["outlets"] = {o["id"]: o["name"] for o in load_press_config()["outlets"]}
             except (OSError, ValueError, KeyError):
                 lazy["outlets"] = {}
-        notes = press_notes(store, row.qid, lazy["outlets"])
+        return press_notes(store, row.qid, lazy["outlets"])
+
+    def _research(row) -> list[dict]:
+        path = getattr(queue, "path", ":memory:")
+        if str(path) == ":memory:":
+            return []
+        directory = research.research_dir(path)
+        try:
+            found = research.load(directory, row.qid)
+            return research.notes(found) if found else []
+        except Exception as exc:  # noqa: BLE001 - reported; the row goes on without its research
+            where = str(exc) if isinstance(exc, research.ResearchError) else f"{directory / row.qid}.json: {exc!r}"
+            print(f"research: {where}", file=sys.stderr)
+            return []
+
+    def dossier(row):
+        outcome, data = domain.dossier_stage(row, cfg, wiki_for, lazy.setdefault("wikidata", _wikidata()))
+        notes = _research(row) + _press(row)  # research first (it fits whole in the first part), then the press
         if not notes:
             return outcome, data
         if outcome == "drop" and data.get("reason") == "empty dossier":  # press-only work: the press is its dossier
@@ -160,8 +176,8 @@ def _stage_functions(domain, queue, cfg) -> dict:
         elif outcome == "drop":
             return outcome, data
         data["notes"] = notes + data.get("notes", [])
-        languages = dict.fromkeys(data.get("languages") or {}, 0)  # counted again over the merged notes
-        for n in data["notes"]:
+        languages = dict(data.get("languages") or {})  # the domain's own counts (its rule), plus the new notes
+        for n in notes:
             languages[n["lang"]] = languages.get(n["lang"], 0) + 1
         data["languages"] = languages
         return outcome, data
@@ -416,6 +432,22 @@ def cmd_release_benchmark(args, queue, cfg):
     return 1 if refused else 0
 
 
+def cmd_research(args, queue, cfg):
+    """List the works worth researching (todo), or validate every research file (check)."""
+    directory = research.research_dir(args.db)
+    if args.action == "check":
+        good, bad = research.check(directory)
+        for problem in bad:
+            print(problem)
+        print(f"research check: {good} files valid" + (f", {len(bad)} refused" if bad else ""))
+        return 1 if bad else 0
+    found = research.todo(queue, args.domain, directory, calibration=args.calibration)
+    for row, why in found:
+        print(f"{row.qid}  {display_name(row)}  {why}")
+    print(f"research todo: {len(found)} works")
+    return 0
+
+
 def cmd_screen(args, queue, cfg):
     """Ask the sacred question of the domain's rows already past stage 5 (open proposals included) and list the
     ones held for the author. Nothing published is withdrawn."""
@@ -451,6 +483,9 @@ def build_parser() -> argparse.ArgumentParser:
     press.add_argument("action", choices=PRESS_ACTIONS)
     press.add_argument("outlet", nargs="?", help="the outlet's id (reinstate only)")
     press.add_argument("--dry-run", action="store_true")
+    res = sub.add_parser("research", parents=[common])
+    res.add_argument("action", choices=("todo", "check"))
+    res.add_argument("--calibration", action="store_true", help="todo: every benchmark row without a file")
     release = sub.add_parser("release-benchmark", parents=[common])
     release.add_argument("qids", nargs="+", metavar="QID")
     return parser
@@ -470,7 +505,7 @@ def parse_args(argv=None, parser=None) -> argparse.Namespace:
 
 COMMANDS = {"candidates": cmd_candidates, "publish": cmd_publish, "run": cmd_run, "calibrate": cmd_calibrate,
             "votes": cmd_votes, "approved": cmd_approved, "redo": cmd_redo, "skip": cmd_skip, "press": cmd_press,
-            "release-benchmark": cmd_release_benchmark, "screen": cmd_screen,
+            "release-benchmark": cmd_release_benchmark, "screen": cmd_screen, "research": cmd_research,
             **{n: cmd_stage for n in NAMES.values()}}
 
 

@@ -48,6 +48,7 @@ class Queue:
     def __init__(self, path: Path | str):
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)  # data/ is git-ignored, absent on a fresh checkout
+        self.path = path  # the research files sit beside the db (pipeline.research.research_dir)
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)

@@ -240,7 +240,7 @@ def adjudicate(row, judge, data) -> tuple[str, dict]:
     themes = []
     for key, v, i in kept:
         evidence = {"url": None, "excerpt": ""}
-        paragraphs = _paragraphs(parts[i])
+        paragraphs = [(p, n) for p, n in _paragraphs(parts[i]) if n.get("evidence", True)]  # never a critic
         if paragraphs:
             paragraph, n = paragraphs[judge.evidence(row, key, [p for p, _ in paragraphs])]
             evidence = {"url": n["url"], "excerpt": _excerpt(paragraph)}

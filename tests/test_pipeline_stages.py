@@ -464,3 +464,12 @@ def test_a_cleared_work_not_to_critique_with_no_theme_is_still_dropped(q, monkey
     r = make_row(q, notes=[note()], languages={"en": 1})
     outcome, result = adjudicate(r, FakeJudge("seeds", {T1: {"p": 0.3, "status": "no"}}, sacred=0.1), DATA)
     assert outcome == "drop" and result["themes"] == []
+
+
+def test_a_note_marked_not_evidence_is_judged_but_never_cited(q):
+    critic = {**note(), "url": "http://critic", "text": "a critic condemns it", "evidence": False}
+    r = make_row(q, notes=[critic, {**note(), "url": "http://w"}], languages={"en": 2})
+    judge = FakeJudge("direct", A_THEME, sacred=0.1)
+    _, result = adjudicate(r, judge, DATA)
+    assert "a critic condemns it" in judge.text
+    assert result["themes"][0]["evidence"]["url"] == "http://w"

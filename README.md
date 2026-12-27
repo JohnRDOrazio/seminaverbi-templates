@@ -135,6 +135,7 @@ python -m pipeline skip QID --reason TEXT # drop a row that breaks a stage, at i
 python -m pipeline release-benchmark QID [QID ...]   # music, art, architecture: turn held-back benchmark works into candidates
 python -m pipeline screen             # ask the sacred question of rows judged before the gate; list the held ones
 python -m pipeline publish | votes | approved
+python -m pipeline research todo [--calibration] | check   # works worth researching by hand; validate the research files
 ```
 
 **Nothing scandalous or desecrating is proposed** (the author's ruling of 2026-12-24, in every domain):
@@ -212,6 +213,25 @@ logged out, `loginctl enable-linger $USER`.
 **Sources and licences.** Wikidata (CC0) supplies the candidates. Wikipedia and Wikiquote are read as notes for the
 writer and Jev, never copied into articles. IMDb and TMDb are not used. The Arts & Faith Top 100 was dropped: it has
 no machine-readable list.
+
+### Research notes
+
+Wikipedia is often not enough to judge a song or an album, so a work can have a research file, written by hand:
+`data/research/<QID>.json` (beside the db, outside git). It holds a summary of what the lyrics say, in the
+researcher's own words, with at most 4 quoted lines of at most 25 words each and the link to the full text, and
+Christian commentaries (source, title, link, language, summary, an optional quote of at most 25 words, and the
+stance: `positive`, `critical` or `mixed`), at most 8 of them; each summary is at most 1,500 characters, and the
+rendered research block at most 16,000, so it always fits whole in the first part of the dossier, which the
+connection, sacred and field questions read. A `critical`
+commentary is read by the judge but never cited as a theme's evidence. A file over the limits, or naming another QID, is refused and never cut;
+full lyrics are never stored. Stage 4 puts the notes first, before the press notes and the Wikipedia notes; like
+the press, they turn an empty dossier into one. A broken file is reported and the row goes on without it.
+
+`research todo` lists the live rows of `--domain` with a dossier and no file whose own notes are under 2,000
+characters, or whose stage 5 is near the line (best theme 0.35–0.50 with no direct pass, or a direct
+connection at 0.60–0.80 with no kept theme); `--calibration` lists the benchmark rows instead, with the same
+other filters (a dossier, no author skip or decline, no research file yet). `research check`
+validates every file. After researching a work, `redo 4 --qid Q…` and run the stages again.
 
 ### Catholic press
 
