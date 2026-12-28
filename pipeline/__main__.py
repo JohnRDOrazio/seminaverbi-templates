@@ -234,7 +234,8 @@ def _limit(stage: int, cfg) -> int | None:
 
 def _before_triage(domain, queue, cfg) -> None:
     """The domain's `before_triage(queue, sparql, cfg)`, if it has one: run right before stage 2, after every row
-    the candidates command and the press could add, so a rule it records holds whatever source added the row."""
+    the candidates command and the press could add, so a rule it records holds whatever source added the row; and
+    before publish, so it also holds for a pass made before the rule."""
     hook = getattr(domain, "before_triage", None)
     if hook is not None:
         hook(queue, _sparql(), cfg)
@@ -254,6 +255,7 @@ def cmd_stage(args, queue, cfg):
 def cmd_publish(args, queue, cfg, editor=None):
     editor = editor or _editor()
     hold_benchmarks(queue, cfg)
+    _before_triage(DOMAINS[args.domain], queue, cfg)  # the rule also holds for passes made before it existed
     print(f"publish: {publish(queue, editor, cfg, domain=args.domain)} pages written")
 
 

@@ -69,7 +69,7 @@ generic anthems are not forms (`music.excluded_forms`), except coronation anthem
 (`music.kept_forms`). Triage drops every work whose "instance of" has one of those anthem classes, however it
 was found (a genre, facet or artist query, or a form that stays, such as hymn), unless it is on the curated list
 (`music.works`: Jerusalem, Lift Every Voice and Sing, Nkosi Sikelel' iAfrika, the Vatican anthem…). Right before triage
-(`triage` or `run`, after the press mentions are released) the open rows are rechecked: an unlisted anthem that passed goes back to triage, and so does an anthem drop whose
+(`triage` or `run`, after the press mentions are released) and before `publish` the open rows are rechecked: an unlisted anthem that passed goes back to triage, and so does an anthem drop whose
 work has joined the list. The curated list adds works by QID; they need no floor and skip the quick check. Rows from facets and genres need 10 sitelinks, rows whose
 only source is an artist need 20 (`music.sitelink_floor`, `music.artist_sitelink_floor`); a part (a movement, an
 act) is folded into its whole. A music dossier reads the sections holding the work's words (lyrics, text, words,

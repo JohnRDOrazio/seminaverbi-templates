@@ -581,3 +581,11 @@ def test_before_triage_marks_a_genre_anthem(q, tmp_path, monkeypatch):
     sparql = FakeSparql({"wd:Q48727903": [{"sub": "Q23691"}], "wd:": []})
     assert music.before_triage(q, sparql, load_config()) == 1
     assert q.row("Q7").data[0]["anthem"] is True and 2 not in q.row("Q7").outcomes
+
+
+def test_mark_anthems_reopens_an_anthem_taken_off_the_list(q):
+    _staged(q, "Q7", ["Q23691"], "pass")
+    q.set_outcome("Q7", 3, "pass", {"skipped": "curated list"})  # the quick check's marker, not the author's skip
+    assert not q.row("Q7").skipped
+    assert music.mark_anthems(q, ANTHEMS, {"works": []}) == 1
+    assert 2 not in q.row("Q7").outcomes
