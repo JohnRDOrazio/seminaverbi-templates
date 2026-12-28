@@ -467,3 +467,32 @@ def test_the_configured_text_is_only_a_fallback_for_wikidata():
     cfg = {**DC, "music": {"texts": [{"work": "Q1", "text": "T2", "name": "test"}]}}
     d = music.dossier(drow({"enwiki": "M"}), cfg, wiki_for_pages(pages), wd)
     assert [n["heading"] for n in d["notes"] if n["heading"] != "Wikidata"] == ["Text set: Psalm 51"]
+
+
+# --- anthems: secular hymns are not a form of their own ---
+
+def _form_values(sparql):
+    query = next(x for x in sparql.queries if "VALUES ?f" in x)
+    return set(re.findall(r"wd:(Q\d+)", query.split("VALUES ?f", 1)[1].split("}", 1)[0]))
+
+
+def test_the_anthem_classes_leave_the_forms_but_the_kept_ones_stay(q):
+    closure = {  # hymn > secular hymn > national anthem; hymn > anthem > coronation anthem
+        "wd:Q484692 .": [{"sub": s} for s in ("Q484692", "Q48727903", "Q23691", "Q541947", "Q1134562", "Q856713")],
+        "wd:Q48727903 .": [{"sub": s} for s in ("Q48727903", "Q23691")],
+        "wd:Q541947 .": [{"sub": s} for s in ("Q541947", "Q1134562")],
+        "wd:Q1134562 .": [{"sub": "Q1134562"}],
+    }
+    sparql = FakeSparql(closure)
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "excluded_forms": ["Q48727903", "Q541947"], "kept_forms": ["Q1134562"]}
+    music.candidates(q, sparql, None, cfg)
+    values = _form_values(sparql)
+    assert {"Q484692", "Q856713", "Q1134562"} <= values
+    assert not values & {"Q48727903", "Q23691", "Q541947"}
+
+
+def test_the_config_leaves_out_secular_hymns_and_anthems_and_keeps_coronation_and_freedom_songs():
+    music_cfg = load_config()["music"]
+    assert set(music_cfg["excluded_forms"]) == {"Q48727903", "Q541947", "Q10811025", "Q9184793"}
+    assert set(music_cfg["kept_forms"]) == {"Q1134562", "Q5124548"}

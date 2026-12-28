@@ -64,7 +64,9 @@ adds Wikisource pages to the proposal's sources as links only (they are never re
 
 Music (`--domain music`) and art (`--domain art`) run the same stages. Music candidates come from the work classes
 (songs, hymns, masses, oratorios, operas and the like, found through the class closure), genres, facets and artists;
-bands and groups are reported and skipped, as are people. Rows from facets and genres need 10 sitelinks, rows whose
+bands and groups are reported and skipped, as are people. Secular hymns (national, regional and team anthems) and
+generic anthems are not forms (`music.excluded_forms`), except coronation anthems and freedom songs
+(`music.kept_forms`): an anthem comes in only when Wikidata also gives it a form that stays, such as hymn. Rows from facets and genres need 10 sitelinks, rows whose
 only source is an artist need 20 (`music.sitelink_floor`, `music.artist_sitelink_floor`); a part (a movement, an
 act) is folded into its whole. A music dossier reads the sections holding the work's words (lyrics, text, words,
 poem, libretto) and skips lists of recordings; for a work that sets a text it also reads that text's page, from

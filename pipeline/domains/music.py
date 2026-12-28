@@ -108,6 +108,15 @@ def _gather(sparql, pattern: str, label: str, floor: int) -> list[dict]:
     return list(found.values())
 
 
+def _forms(sparql, music: dict) -> set[str]:
+    """The forms and their subclasses, less the excluded classes (secular hymns: national and regional anthems)
+    and their subclasses, except the kept ones (a coronation anthem, a freedom song). A work left out this way
+    still comes in when it also has a form that stays (a national anthem that is also a hymn)."""
+    left_out = common.class_closure(sparql, music.get("excluded_forms", []))
+    kept = common.class_closure(sparql, music.get("kept_forms", []))
+    return common.class_closure(sparql, music["forms"]) - (left_out - kept)
+
+
 def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None) -> int:
     """Stage 0: add the form, genre, facet and seed-artist candidates to the queue; returns the rows added.
     Parts fold into their composition (never a song into its album); `wikipedia` and `wikidata` are unused. The
@@ -117,7 +126,7 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
         music = cfg["music"]
         floors = {"artist": music["artist_sitelink_floor"]}
         patterns: list[tuple[str, str, str]] = []
-        forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
+        forms = common.values(sorted(_forms(sparql, music)))
         patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
         patterns.append(("genre", "genres",
                          f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
