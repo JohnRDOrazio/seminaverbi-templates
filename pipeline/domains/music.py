@@ -144,6 +144,7 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
                                         recheck=covered)
         listed = benchmark_code.listed(sparql, "music", [w["qid"] for w in music.get("works", [])])
         added += common.fold_parts(queue, sparql, listed, "list", "music", FOLD_WHOLES, FOLD_STOP, recheck=covered)
+        common.retriage(queue, "music", triage, common.domain_config(cfg, "music"))  # a floor drop now on the list
     finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
         hold_benchmark(queue, cfg)
     return added

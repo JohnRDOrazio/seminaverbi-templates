@@ -516,3 +516,15 @@ def test_listed_music_works_are_queued_by_qid(q):
 def test_the_religious_anthems_are_on_the_music_list():
     works = {w["qid"] for w in load_config()["music"]["works"]}
     assert {"Q2436991", "Q1991711", "Q190226", "Q17069020", "Q489607"} <= works
+
+
+def test_a_floor_drop_that_joins_the_list_is_triaged_again(q):
+    q.add("Q7", "music", "artist", {}, {}, False, {"count": 3, "instance_of": ["Q7366"]})
+    q.set_outcome("Q7", 1, "pass")
+    q.set_outcome("Q7", 2, "drop", {"reason": "3 sitelinks, under the floor of 20"})
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "works": [{"qid": "Q7", "name": "x"}]}
+    sparql = FakeSparql({"wdt:P361": [], "VALUES ?item { wd:Q7 }": [item("Q7", "Listed", 3, "Q7366")]})
+    music.candidates(q, sparql, None, cfg)
+    row = q.row("Q7")
+    assert "list" in row.sources and 2 not in row.outcomes and row.outcomes[1] == "pass"
