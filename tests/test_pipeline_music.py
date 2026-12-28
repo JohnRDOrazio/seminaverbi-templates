@@ -496,3 +496,23 @@ def test_the_config_leaves_out_secular_hymns_and_anthems_and_keeps_coronation_an
     music_cfg = load_config()["music"]
     assert set(music_cfg["excluded_forms"]) == {"Q48727903", "Q541947", "Q10811025", "Q9184793"}
     assert set(music_cfg["kept_forms"]) == {"Q1134562", "Q5124548"}
+
+
+# --- the curated works ---
+
+def test_a_listed_work_passes_triage_under_the_floor():
+    assert music.triage(mrow(["list"], 2), CFG)[0] == "pass"
+    assert music.triage(mrow(["list", "form"], 2), CFG)[0] == "pass"
+
+
+def test_listed_music_works_are_queued_by_qid(q):
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "works": [{"qid": "Q7", "name": "x"}]}
+    sparql = FakeSparql({"wdt:P361": [], "VALUES ?item { wd:Q7 }": [item("Q7", "Listed", 3, "Q7366")]})
+    music.candidates(q, sparql, None, cfg)
+    assert q.row("Q7").sources == ["list"]
+
+
+def test_the_religious_anthems_are_on_the_music_list():
+    works = {w["qid"] for w in load_config()["music"]["works"]}
+    assert {"Q2436991", "Q1991711", "Q190226", "Q17069020", "Q489607"} <= works

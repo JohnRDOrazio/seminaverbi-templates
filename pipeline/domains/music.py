@@ -63,7 +63,7 @@ def owns(instance_of: Iterable[str], sparql, cache: Path | None = None) -> bool:
 def triage(row, cfg: dict) -> tuple[str, str]:
     """Stage 2: ('drop', reason) for a person or group, a recording or edition, a part folded into its whole, or a
     row under the sitelink floor (the artist floor when the artist is the only source; none for a kept press
-    mention). Calibration always passes."""
+    mention or a curated `list` work). Calibration always passes."""
     if row.calibration:
         return "pass", "calibration"
     data = row.data.get(0, {})
@@ -77,7 +77,7 @@ def triage(row, cfg: dict) -> tuple[str, str]:
         return "drop", "a recording or edition, not a work of its own"
     if data.get("folded_into"):
         return "drop", f"folded into {data['folded_into']}"
-    if common.press_exempt(row):
+    if common.press_exempt(row) or "list" in row.sources:  # a curated work needs no floor
         return "pass", ""
     # the artist floor is music's own key: domain_config lifts only the keys the top level has (the sitelink floor)
     artist_only = set(row.sources) == {"artist"}
@@ -142,6 +142,8 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
             rows = _gather(sparql, pattern, label, floors.get(source, music["sitelink_floor"]))
             added += common.fold_parts(queue, sparql, rows, source, "music", FOLD_WHOLES, FOLD_STOP,
                                         recheck=covered)
+        listed = benchmark_code.listed(sparql, "music", [w["qid"] for w in music.get("works", [])])
+        added += common.fold_parts(queue, sparql, listed, "list", "music", FOLD_WHOLES, FOLD_STOP, recheck=covered)
     finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
         hold_benchmark(queue, cfg)
     return added
