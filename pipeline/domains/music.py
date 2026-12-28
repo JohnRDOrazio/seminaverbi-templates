@@ -2,7 +2,7 @@
 
 Sources, tagged on each queue row: ``form`` (sacred forms), ``genre``, ``facet`` (subjects), ``artist`` (works of
 the configured artists) and ``calibration``. Stage-0 data on a row: ``count`` (sitelinks), ``instance_of`` (P31
-QIDs) and ``folded_into`` (the composition QID a part was folded into).
+QIDs), ``folded_into`` (the composition QID a part was folded into) and ``anthem`` (P31 has an anthem class).
 """
 from __future__ import annotations
 
@@ -61,9 +61,10 @@ def owns(instance_of: Iterable[str], sparql, cache: Path | None = None) -> bool:
 
 
 def triage(row, cfg: dict) -> tuple[str, str]:
-    """Stage 2: ('drop', reason) for a person or group, a recording or edition, a part folded into its whole, or a
-    row under the sitelink floor (the artist floor when the artist is the only source; none for a kept press
-    mention or a curated `list` work). Calibration always passes."""
+    """Stage 2: ('drop', reason) for a person or group, a recording or edition, a part folded into its whole, an
+    anthem not on the curated list (stage-0 `anthem`, set by `mark_anthems`), or a row under the sitelink floor
+    (the artist floor when the artist is the only source; none for a kept press mention or a curated `list` work).
+    Calibration always passes."""
     if row.calibration:
         return "pass", "calibration"
     data = row.data.get(0, {})
@@ -77,6 +78,8 @@ def triage(row, cfg: dict) -> tuple[str, str]:
         return "drop", "a recording or edition, not a work of its own"
     if data.get("folded_into"):
         return "drop", f"folded into {data['folded_into']}"
+    if data.get("anthem") and row.qid not in _listed_qids(cfg["music"]):
+        return "drop", ANTHEM_REASON
     if common.press_exempt(row) or "list" in row.sources:  # a curated work needs no floor
         return "pass", ""
     # the artist floor is music's own key: domain_config lifts only the keys the top level has (the sitelink floor)
@@ -108,13 +111,46 @@ def _gather(sparql, pattern: str, label: str, floor: int) -> list[dict]:
     return list(found.values())
 
 
-def _forms(sparql, music: dict) -> set[str]:
-    """The forms and their subclasses, less the excluded classes (secular hymns: national and regional anthems)
-    and their subclasses, except the kept ones (a coronation anthem, a freedom song). A work left out this way
-    still comes in when it also has a form that stays (a national anthem that is also a hymn)."""
+def _anthems(sparql, music: dict) -> set[str]:
+    """The excluded classes (secular hymns: national and regional anthems) and their subclasses, except the kept
+    ones (a coronation anthem, a freedom song) and theirs."""
     left_out = common.class_closure(sparql, music.get("excluded_forms", []))
-    kept = common.class_closure(sparql, music.get("kept_forms", []))
-    return common.class_closure(sparql, music["forms"]) - (left_out - kept)
+    return left_out - common.class_closure(sparql, music.get("kept_forms", []))
+
+
+def _forms(sparql, music: dict) -> set[str]:
+    """The forms and their subclasses, less the anthem classes (`_anthems`). A work of an anthem class that another
+    query finds still comes in, and triage drops it unless it is on the curated list (`mark_anthems`)."""
+    return common.class_closure(sparql, music["forms"]) - _anthems(sparql, music)
+
+
+ANTHEM_REASON = "a national or regional anthem (not a music form)"
+
+
+def _listed_qids(music: dict) -> set[str]:
+    return {w["qid"] for w in music.get("works", [])}
+
+
+def mark_anthems(queue, anthems: set[str], music: dict) -> int:
+    """Record on every open music row whether its P31 has an anthem class (stage-0 `anthem`), and send to triage
+    again an unlisted anthem that stage 2 did not drop as one, and an anthem drop that is now on the curated list.
+    An anthem drop of a row that is no longer an anthem class stays (a hand drop of an untyped anthem has the same
+    reason); a row skipped by hand is never touched. Returns the rows reopened."""
+    listed = _listed_qids(music)
+    reopened = 0
+    for row in queue.open_rows("music"):
+        if row.skipped or 0 not in row.outcomes:
+            continue
+        data = row.data.get(0, {})
+        anthem = bool(set(data.get("instance_of", [])) & anthems)
+        if bool(data.get("anthem")) != anthem:
+            queue.set_outcome(row.qid, 0, row.outcomes[0], {**data, "anthem": anthem})
+        dropped_as_anthem = row.outcomes.get(2) == "drop" and row.data.get(2, {}).get("reason") == ANTHEM_REASON
+        should_drop = anthem and row.qid not in listed
+        if 2 in row.outcomes and ((should_drop and not dropped_as_anthem) or (dropped_as_anthem and row.qid in listed)):
+            queue.redo(2, row.qid)
+            reopened += 1
+    return reopened
 
 
 def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None) -> int:
@@ -145,6 +181,7 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
         listed = benchmark_code.listed(sparql, "music", [w["qid"] for w in music.get("works", [])])
         added += common.fold_parts(queue, sparql, listed, "list", "music", FOLD_WHOLES, FOLD_STOP, recheck=covered)
         common.retriage(queue, "music", triage, common.domain_config(cfg, "music"))  # a floor drop now on the list
+        mark_anthems(queue, _anthems(sparql, music), music)
     finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
         hold_benchmark(queue, cfg)
     return added
