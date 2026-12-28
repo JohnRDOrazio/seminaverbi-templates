@@ -94,6 +94,21 @@ def test_run_does_not_publish_without_flag(wired):
     assert calls["publish"] == 1
 
 
+def test_before_triage_runs_after_candidates_and_before_stage_2(wired, monkeypatch):
+    path, _ = wired
+    seen = []
+
+    def before_triage(queue, sparql, cfg):
+        seen.append((queue.db.execute("SELECT COUNT(*) FROM candidates").fetchone()[0],
+                     queue.db.execute("SELECT COUNT(*) FROM outcomes WHERE stage=2").fetchone()[0]))
+
+    monkeypatch.setattr(film, "before_triage", before_triage, raising=False)
+    cli.main(["run", "--db", str(path)])
+    assert seen == [(5, 0)]
+    cli.main(["triage", "--db", str(path)])
+    assert len(seen) == 2
+
+
 def test_queue_creates_missing_parent_directory(tmp_path):
     path = tmp_path / "a" / "b" / "q.sqlite"
     Queue(path)

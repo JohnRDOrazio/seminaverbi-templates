@@ -232,11 +232,21 @@ def _limit(stage: int, cfg) -> int | None:
     return cfg["max_new_per_run"] if stage == 3 else None
 
 
+def _before_triage(domain, queue, cfg) -> None:
+    """The domain's `before_triage(queue, sparql, cfg)`, if it has one: run right before stage 2, after every row
+    the candidates command and the press could add, so a rule it records holds whatever source added the row."""
+    hook = getattr(domain, "before_triage", None)
+    if hook is not None:
+        hook(queue, _sparql(), cfg)
+
+
 def cmd_stage(args, queue, cfg):
     stage = next(n for n, name in NAMES.items() if name == args.command)
     if stage == 4:
         _require(args, "dossier_stage")
     hold_benchmarks(queue, cfg)
+    if stage == 2:
+        _before_triage(DOMAINS[args.domain], queue, cfg)
     fn = _stage_functions(DOMAINS[args.domain], queue, cfg)[stage]
     _show(args.command, stages.run_stage(queue, stage, fn, limit=_limit(stage, cfg), domain=args.domain))
 
@@ -254,6 +264,8 @@ def cmd_run(args, queue, cfg):
     hold_benchmarks(queue, cfg)
     fns = _stage_functions(DOMAINS[args.domain], queue, cfg)
     for stage in (1, 2, 3, 4, 5):
+        if stage == 2:
+            _before_triage(DOMAINS[args.domain], queue, cfg)
         _show(NAMES[stage], stages.run_stage(queue, stage, fns[stage], limit=_limit(stage, cfg),
                                              domain=args.domain))
     if args.publish:

@@ -62,7 +62,7 @@ def owns(instance_of: Iterable[str], sparql, cache: Path | None = None) -> bool:
 
 def triage(row, cfg: dict) -> tuple[str, str]:
     """Stage 2: ('drop', reason) for a person or group, a recording or edition, a part folded into its whole, an
-    anthem not on the curated list (stage-0 `anthem`, set by `mark_anthems`), or a row under the sitelink floor
+    anthem not on the curated list (stage-0 `anthem`, set by `before_triage`), or a row under the sitelink floor
     (the artist floor when the artist is the only source; none for a kept press mention or a curated `list` work).
     Calibration always passes."""
     if row.calibration:
@@ -120,7 +120,7 @@ def _anthems(sparql, music: dict) -> set[str]:
 
 def _forms(sparql, music: dict) -> set[str]:
     """The forms and their subclasses, less the anthem classes (`_anthems`). A work of an anthem class that another
-    query finds still comes in, and triage drops it unless it is on the curated list (`mark_anthems`)."""
+    query finds still comes in, and triage drops it unless it is on the curated list (`before_triage`)."""
     return common.class_closure(sparql, music["forms"]) - _anthems(sparql, music)
 
 
@@ -129,6 +129,11 @@ ANTHEM_REASON = "a national or regional anthem (not a music form)"
 
 def _listed_qids(music: dict) -> set[str]:
     return {w["qid"] for w in music.get("works", [])}
+
+
+def before_triage(queue, sparql, cfg: dict) -> int:
+    """Run by the command line right before stage 2 (after candidates and the press have added their rows)."""
+    return mark_anthems(queue, _anthems(sparql, cfg["music"]), cfg["music"])
 
 
 def mark_anthems(queue, anthems: set[str], music: dict) -> int:
@@ -181,7 +186,6 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
         listed = benchmark_code.listed(sparql, "music", [w["qid"] for w in music.get("works", [])])
         added += common.fold_parts(queue, sparql, listed, "list", "music", FOLD_WHOLES, FOLD_STOP, recheck=covered)
         common.retriage(queue, "music", triage, common.domain_config(cfg, "music"))  # a floor drop now on the list
-        mark_anthems(queue, _anthems(sparql, music), music)
     finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
         hold_benchmark(queue, cfg)
     return added

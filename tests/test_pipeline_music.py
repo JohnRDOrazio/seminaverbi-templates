@@ -573,11 +573,11 @@ def test_mark_anthems_leaves_a_hand_drop_of_an_untyped_anthem_and_a_skip(q):
     assert q.row("Q9").data[0]["anthem"] is True
 
 
-def test_candidates_mark_a_genre_anthem_for_triage(q):
-    cfg = load_config()
+def test_before_triage_marks_a_genre_anthem(q, tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")
     q.add("Q7", "music", "genre", {}, {}, False, {"count": 50, "instance_of": ["Q105543609", "Q23691"]})
     q.set_outcome("Q7", 1, "pass")
     q.set_outcome("Q7", 2, "pass")
-    sparql = FakeSparql({"wdt:P361": [], "wdt:P279* wd:Q48727903": [{"sub": "Q23691"}]})
-    music.candidates(q, sparql, None, cfg)
+    sparql = FakeSparql({"wd:Q48727903": [{"sub": "Q23691"}], "wd:": []})
+    assert music.before_triage(q, sparql, load_config()) == 1
     assert q.row("Q7").data[0]["anthem"] is True and 2 not in q.row("Q7").outcomes
