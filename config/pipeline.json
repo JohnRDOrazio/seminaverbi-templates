@@ -173,7 +173,8 @@
       {"qid": "Q1991711", "name": "Dio vi salvi Regina"},
       {"qid": "Q190226", "name": "Inno e Marcia Pontificale"},
       {"qid": "Q17069020", "name": "Lift Every Voice and Sing"},
-      {"qid": "Q489607", "name": "Jerusalem"}
+      {"qid": "Q489607", "name": "Jerusalem"},
+      {"qid": "Q1148469", "name": "Nkosi Sikelel' iAfrika"}
     ],
     "genres": ["Q180268", "Q1379958", "Q6452410", "Q753520"],
     "subjects": ["Q302", "Q345", "Q1845", "Q5043"],

@@ -41,7 +41,8 @@ class Row:
     @property
     def skipped(self) -> bool:
         """The author has skipped the row (`skip`), at whatever stage it was."""
-        return any(stage and data.get("skipped") for stage, data in self.data.items())
+        # `skip` writes True; the quick check's "curated list" marker is no skip
+        return any(stage and data.get("skipped") is True for stage, data in self.data.items())
 
 
 class Queue:

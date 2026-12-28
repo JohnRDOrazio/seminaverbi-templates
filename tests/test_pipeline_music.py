@@ -515,7 +515,7 @@ def test_listed_music_works_are_queued_by_qid(q):
 
 def test_the_religious_anthems_are_on_the_music_list():
     works = {w["qid"] for w in load_config()["music"]["works"]}
-    assert {"Q2436991", "Q1991711", "Q190226", "Q17069020", "Q489607"} <= works
+    assert {"Q2436991", "Q1991711", "Q190226", "Q17069020", "Q489607", "Q1148469"} <= works
 
 
 def test_a_floor_drop_that_joins_the_list_is_triaged_again(q):
@@ -528,3 +528,64 @@ def test_a_floor_drop_that_joins_the_list_is_triaged_again(q):
     music.candidates(q, sparql, None, cfg)
     row = q.row("Q7")
     assert "list" in row.sources and 2 not in row.outcomes and row.outcomes[1] == "pass"
+
+
+ANTHEMS = {"Q23691"}
+ANTHEM = music.ANTHEM_REASON
+
+
+def test_an_anthem_is_dropped_at_triage_unless_listed():
+    assert music.triage(mrow(["genre"], 50, ("Q105543609", "Q23691"), anthem=True), CFG) == ("drop", ANTHEM)
+    listed = {**CFG, "music": {**CFG["music"], "works": [{"qid": "Q1", "name": "x"}]}}
+    assert music.triage(mrow(["genre"], 50, ("Q105543609", "Q23691"), anthem=True), listed)[0] == "pass"
+    assert music.triage(mrow(["genre"], 50, ("Q105543609",)), CFG)[0] == "pass"
+
+
+def _staged(q, qid, instance_of, stage2=None, reason=""):
+    q.add(qid, "music", "genre", {}, {}, False, {"count": 50, "instance_of": instance_of})
+    q.set_outcome(qid, 1, "pass")
+    if stage2:
+        q.set_outcome(qid, 2, stage2, {"reason": reason})
+        q.set_outcome(qid, 3, "pass")
+
+
+def test_mark_anthems_flags_and_reopens_a_passed_anthem(q):
+    _staged(q, "Q7", ["Q105543609", "Q23691"], "pass")
+    assert music.mark_anthems(q, ANTHEMS, {"works": []}) == 1
+    row = q.row("Q7")
+    assert row.data[0]["anthem"] is True and 2 not in row.outcomes and 3 not in row.outcomes
+    assert music.triage(row, CFG) == ("drop", ANTHEM)
+
+
+def test_mark_anthems_reopens_an_anthem_drop_that_is_now_listed(q):
+    _staged(q, "Q7", ["Q23691"], "drop", ANTHEM)
+    assert music.mark_anthems(q, ANTHEMS, {"works": [{"qid": "Q7", "name": "x"}]}) == 1
+    assert 2 not in q.row("Q7").outcomes
+
+
+def test_mark_anthems_leaves_a_hand_drop_of_an_untyped_anthem_and_a_skip(q):
+    _staged(q, "Q7", ["Q105543609"], "drop", ANTHEM)
+    _staged(q, "Q8", ["Q23691"], "pass")
+    q.set_outcome("Q8", 2, "drop", {"reason": "x", "skipped": True})
+    _staged(q, "Q9", ["Q23691"], "drop", ANTHEM)
+    assert music.mark_anthems(q, ANTHEMS, {"works": []}) == 0
+    assert q.row("Q7").outcomes[2] == "drop" and q.row("Q8").outcomes[2] == "drop"
+    assert q.row("Q9").data[0]["anthem"] is True
+
+
+def test_before_triage_marks_a_genre_anthem(q, tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")
+    q.add("Q7", "music", "genre", {}, {}, False, {"count": 50, "instance_of": ["Q105543609", "Q23691"]})
+    q.set_outcome("Q7", 1, "pass")
+    q.set_outcome("Q7", 2, "pass")
+    sparql = FakeSparql({"wd:Q48727903": [{"sub": "Q23691"}], "wd:": []})
+    assert music.before_triage(q, sparql, load_config()) == 1
+    assert q.row("Q7").data[0]["anthem"] is True and 2 not in q.row("Q7").outcomes
+
+
+def test_mark_anthems_reopens_an_anthem_taken_off_the_list(q):
+    _staged(q, "Q7", ["Q23691"], "pass")
+    q.set_outcome("Q7", 3, "pass", {"skipped": "curated list"})  # the quick check's marker, not the author's skip
+    assert not q.row("Q7").skipped
+    assert music.mark_anthems(q, ANTHEMS, {"works": []}) == 1
+    assert 2 not in q.row("Q7").outcomes

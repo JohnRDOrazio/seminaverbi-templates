@@ -94,6 +94,23 @@ def test_run_does_not_publish_without_flag(wired):
     assert calls["publish"] == 1
 
 
+def test_before_triage_runs_after_candidates_and_before_stage_2(wired, monkeypatch):
+    path, _ = wired
+    seen = []
+
+    def before_triage(queue, sparql, cfg):
+        seen.append((queue.db.execute("SELECT COUNT(*) FROM candidates").fetchone()[0],
+                     queue.db.execute("SELECT COUNT(*) FROM outcomes WHERE stage=2").fetchone()[0]))
+
+    monkeypatch.setattr(film, "before_triage", before_triage, raising=False)
+    cli.main(["run", "--db", str(path)])
+    assert seen == [(5, 0)]
+    cli.main(["triage", "--db", str(path)])
+    assert len(seen) == 2
+    cli.main(["publish", "--db", str(path)])  # a pass from before the rule is rechecked before any page is written
+    assert len(seen) == 3
+
+
 def test_queue_creates_missing_parent_directory(tmp_path):
     path = tmp_path / "a" / "b" / "q.sqlite"
     Queue(path)
@@ -648,8 +665,11 @@ def test_run_takes_a_candidate_to_a_proposal(domain, monkeypatch, tmp_path):
     monkeypatch.setattr(module, "candidates", candidates)
     monkeypatch.setattr(stages, "covered", lambda row, repo, wikis: ("pass", {}))
     monkeypatch.setattr(module, "covered", lambda row, repo, wikis: ("pass", {}), raising=False)
+    from pipeline.domains import common
+    from test_pipeline_film import FakeSparql
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")  # music's anthem check before triage
     monkeypatch.setattr(cli, "load_config", load_config)
-    monkeypatch.setattr(cli, "_sparql", lambda: None)
+    monkeypatch.setattr(cli, "_sparql", FakeSparql)
     monkeypatch.setattr(cli, "_wikidata", DomainWikidata)
     monkeypatch.setattr(cli, "_wikipedia", DomainWikipedia)
     monkeypatch.setattr(cli, "_wikis", lambda: {lang: object() for lang in cli.LANGS})
@@ -673,7 +693,11 @@ def test_triage_reads_the_real_config_for_the_domain(domain, source, passing, dr
                                                      capsys):
     from pipeline import load_config
     from pipeline.domains import DOMAINS
+    from pipeline.domains import common
+    from test_pipeline_film import FakeSparql
     module, path = DOMAINS[domain], tmp_path / "data" / "pipeline.sqlite"
+    monkeypatch.setattr(common, "CLOSURE_CACHE", tmp_path / "closure.json")  # music's anthem check before triage
+    monkeypatch.setattr(cli, "_sparql", FakeSparql)
     monkeypatch.setattr(cli, "load_config", load_config)
     monkeypatch.setattr(module, "covered", lambda row, repo, wikis: ("pass", {}), raising=False)
     monkeypatch.setattr(stages, "covered", lambda row, repo, wikis: ("pass", {}))
