@@ -467,3 +467,64 @@ def test_the_configured_text_is_only_a_fallback_for_wikidata():
     cfg = {**DC, "music": {"texts": [{"work": "Q1", "text": "T2", "name": "test"}]}}
     d = music.dossier(drow({"enwiki": "M"}), cfg, wiki_for_pages(pages), wd)
     assert [n["heading"] for n in d["notes"] if n["heading"] != "Wikidata"] == ["Text set: Psalm 51"]
+
+
+# --- anthems: secular hymns are not a form of their own ---
+
+def _form_values(sparql):
+    query = next(x for x in sparql.queries if "VALUES ?f" in x)
+    return set(re.findall(r"wd:(Q\d+)", query.split("VALUES ?f", 1)[1].split("}", 1)[0]))
+
+
+def test_the_anthem_classes_leave_the_forms_but_the_kept_ones_stay(q):
+    closure = {  # hymn > secular hymn > national anthem; hymn > anthem > coronation anthem
+        "wd:Q484692 .": [{"sub": s} for s in ("Q484692", "Q48727903", "Q23691", "Q541947", "Q1134562", "Q856713")],
+        "wd:Q48727903 .": [{"sub": s} for s in ("Q48727903", "Q23691")],
+        "wd:Q541947 .": [{"sub": s} for s in ("Q541947", "Q1134562")],
+        "wd:Q1134562 .": [{"sub": "Q1134562"}],
+    }
+    sparql = FakeSparql(closure)
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "excluded_forms": ["Q48727903", "Q541947"], "kept_forms": ["Q1134562"]}
+    music.candidates(q, sparql, None, cfg)
+    values = _form_values(sparql)
+    assert {"Q484692", "Q856713", "Q1134562"} <= values
+    assert not values & {"Q48727903", "Q23691", "Q541947"}
+
+
+def test_the_config_leaves_out_secular_hymns_and_anthems_and_keeps_coronation_and_freedom_songs():
+    music_cfg = load_config()["music"]
+    assert set(music_cfg["excluded_forms"]) == {"Q48727903", "Q541947", "Q10811025", "Q9184793"}
+    assert set(music_cfg["kept_forms"]) == {"Q1134562", "Q5124548"}
+
+
+# --- the curated works ---
+
+def test_a_listed_work_passes_triage_under_the_floor():
+    assert music.triage(mrow(["list"], 2), CFG)[0] == "pass"
+    assert music.triage(mrow(["list", "form"], 2), CFG)[0] == "pass"
+
+
+def test_listed_music_works_are_queued_by_qid(q):
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "works": [{"qid": "Q7", "name": "x"}]}
+    sparql = FakeSparql({"wdt:P361": [], "VALUES ?item { wd:Q7 }": [item("Q7", "Listed", 3, "Q7366")]})
+    music.candidates(q, sparql, None, cfg)
+    assert q.row("Q7").sources == ["list"]
+
+
+def test_the_religious_anthems_are_on_the_music_list():
+    works = {w["qid"] for w in load_config()["music"]["works"]}
+    assert {"Q2436991", "Q1991711", "Q190226", "Q17069020", "Q489607"} <= works
+
+
+def test_a_floor_drop_that_joins_the_list_is_triaged_again(q):
+    q.add("Q7", "music", "artist", {}, {}, False, {"count": 3, "instance_of": ["Q7366"]})
+    q.set_outcome("Q7", 1, "pass")
+    q.set_outcome("Q7", 2, "drop", {"reason": "3 sitelinks, under the floor of 20"})
+    cfg = load_config()
+    cfg["music"] = {**cfg["music"], "works": [{"qid": "Q7", "name": "x"}]}
+    sparql = FakeSparql({"wdt:P361": [], "VALUES ?item { wd:Q7 }": [item("Q7", "Listed", 3, "Q7366")]})
+    music.candidates(q, sparql, None, cfg)
+    row = q.row("Q7")
+    assert "list" in row.sources and 2 not in row.outcomes and row.outcomes[1] == "pass"

@@ -63,7 +63,7 @@ def owns(instance_of: Iterable[str], sparql, cache: Path | None = None) -> bool:
 def triage(row, cfg: dict) -> tuple[str, str]:
     """Stage 2: ('drop', reason) for a person or group, a recording or edition, a part folded into its whole, or a
     row under the sitelink floor (the artist floor when the artist is the only source; none for a kept press
-    mention). Calibration always passes."""
+    mention or a curated `list` work). Calibration always passes."""
     if row.calibration:
         return "pass", "calibration"
     data = row.data.get(0, {})
@@ -77,7 +77,7 @@ def triage(row, cfg: dict) -> tuple[str, str]:
         return "drop", "a recording or edition, not a work of its own"
     if data.get("folded_into"):
         return "drop", f"folded into {data['folded_into']}"
-    if common.press_exempt(row):
+    if common.press_exempt(row) or "list" in row.sources:  # a curated work needs no floor
         return "pass", ""
     # the artist floor is music's own key: domain_config lifts only the keys the top level has (the sitelink floor)
     artist_only = set(row.sources) == {"artist"}
@@ -108,6 +108,15 @@ def _gather(sparql, pattern: str, label: str, floor: int) -> list[dict]:
     return list(found.values())
 
 
+def _forms(sparql, music: dict) -> set[str]:
+    """The forms and their subclasses, less the excluded classes (secular hymns: national and regional anthems)
+    and their subclasses, except the kept ones (a coronation anthem, a freedom song). A work left out this way
+    still comes in when it also has a form that stays (a national anthem that is also a hymn)."""
+    left_out = common.class_closure(sparql, music.get("excluded_forms", []))
+    kept = common.class_closure(sparql, music.get("kept_forms", []))
+    return common.class_closure(sparql, music["forms"]) - (left_out - kept)
+
+
 def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None) -> int:
     """Stage 0: add the form, genre, facet and seed-artist candidates to the queue; returns the rows added.
     Parts fold into their composition (never a song into its album); `wikipedia` and `wikidata` are unused. The
@@ -117,7 +126,7 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
         music = cfg["music"]
         floors = {"artist": music["artist_sitelink_floor"]}
         patterns: list[tuple[str, str, str]] = []
-        forms = common.values(sorted(common.class_closure(sparql, music["forms"])))
+        forms = common.values(sorted(_forms(sparql, music)))
         patterns.append(("form", "forms", f"  VALUES ?f {{ {forms} }}\n  ?item wdt:P7937|wdt:P136|wdt:P31 ?f ."))
         patterns.append(("genre", "genres",
                          f"  VALUES ?genre {{ {common.values(music['genres'])} }}\n  ?item wdt:P136 ?genre ."))
@@ -133,6 +142,9 @@ def candidates(queue, sparql, wikipedia, cfg: dict, wikidata=None, covered=None)
             rows = _gather(sparql, pattern, label, floors.get(source, music["sitelink_floor"]))
             added += common.fold_parts(queue, sparql, rows, source, "music", FOLD_WHOLES, FOLD_STOP,
                                         recheck=covered)
+        listed = benchmark_code.listed(sparql, "music", [w["qid"] for w in music.get("works", [])])
+        added += common.fold_parts(queue, sparql, listed, "list", "music", FOLD_WHOLES, FOLD_STOP, recheck=covered)
+        common.retriage(queue, "music", triage, common.domain_config(cfg, "music"))  # a floor drop now on the list
     finally:  # a failed source keeps the rows already written: the benchmark works among them are held all the same
         hold_benchmark(queue, cfg)
     return added
